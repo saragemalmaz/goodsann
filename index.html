@@ -1618,7 +1618,7 @@
     ------------------------------------------------------------ */
     (function () {
       const t = servicesData.find(s => s.slug === 'tekmer');
-      const cfg = {"short": "KOSGEB destekli TEKMER'lerde girişimler için vergi avantajları, kuluçka hizmetleri ve Türkiye'deki güncel TEKMER listesi.", "full": "TEKMER'ler, KOSGEB tarafından desteklenen ve 5746 sayılı Kanun kapsamında faaliyet gösteren Teknoloji Geliştirme Merkezleridir. Girişimcilere ve teknoloji odaklı işletmelere ön kuluçka, kuluçka ve kuluçka sonrası hizmetler sunar; bünyesindeki firmalara gelir vergisi, sigorta primi, damga ve gümrük vergisi avantajları sağlar. Doğru TEKMER'in seçimi, başvuru ve kabul sürecinin yönetimi ile KOSGEB TEKMER Destek Programı'ndan yararlanma konusunda destek veriyoruz.", "tags": ["TEKMER", "5746 Sayılı Kanun", "Kuluçka", "Vergi Avantajı", "KOSGEB"], "who": "TEKMER'ler ve TEKMER'de yer alan girişimler / işletmeler", "criteria": ["Ar-Ge, yenilik veya teknoloji odaklı bir girişim ya da işletme olmak", "Başvuru ve değerlendirme sürecinden sonra TEKMER'e kabul edilmek", "5746 sayılı Kanun teşvikleri için TEKMER'de şube açmak veya adres taşımak", "TEKMER destek programında kapasite geliştirme için işliklerde %70 doluluk ve 200 m² ek alan şartını sağlamak (TEKMER işleticisi için)"]};
+      const cfg = {"short": "KOSGEB destekli TEKMER'lerde girişimler için vergi avantajları, kuluçka hizmetleri ve Türkiye'deki güncel TEKMER listesi.", "full": "TEKMER'ler, KOSGEB tarafından desteklenen ve 5746 sayılı Kanun kapsamında faaliyet gösteren Teknoloji Geliştirme Merkezleridir. Girişimcilere ve teknoloji odaklı işletmelere ön kuluçka, kuluçka ve kuluçka sonrası hizmetler sunar; bünyesindeki firmalara gelir vergisi, sigorta primi, damga ve gümrük vergisi avantajları sağlar. Doğru TEKMER'in seçimi, başvuru ve kabul sürecinin yönetimi ile KOSGEB TEKMER Destek Programı'ndan yararlanma konusunda destek veriyoruz.", "tags": ["TEKMER", "5746 Sayılı Kanun", "Kuluçka", "Vergi Avantajı", "KOSGEB"], "who": "TEKMER'ler ve TEKMER'de yer alan girişimler / işletmeler", "criteria": ["Ar-Ge, yenilik veya teknoloji odaklı bir girişim ya da işletme olmak", "Başvuru ve değerlendirme sürecinden sonra TEKMER'e kabul edilmek", "5746 sayılı Kanun teşvikleri için TEKMER'de şube açmak veya adres taşımak", "TEKMER'lerdeki uygun temalarda faaliyet göstermek"]};
       t.shortDesc = cfg.short; t.fullDesc = cfg.full; t.tags = cfg.tags; t.criteria = cfg.criteria;
       t.benefits = Object.assign({}, t.benefits, { who: cfg.who });
       t.programGroups.push(...[{"groupName": "5746 Sayılı Kanun Kapsamında Vergi ve Sigorta Avantajları", "items": [{"code": "Gelir V.", "name": "Gelir Vergisi Stopajı Desteği", "desc": "Ar-Ge ve tasarım personelinin ücretleri üzerinden hesaplanan gelir vergisi stopajının belirli oranı istisnadır.", "rate": "%80 – %95", "details": ["Doktoralı personelde %95, yüksek lisanslı personelde %90, lisans ve altı personelde %80 oranında istisna uygulanır"]}, {"code": "SGK", "name": "Sigorta Primi İşveren Hissesi Desteği", "desc": "Personelin normal ücretinden doğan sigorta primi işveren hissesinin yarısı Hazine tarafından karşılanır.", "rate": "%50", "details": ["Destek, ilgili kanunda belirtilen süre boyunca (31.12.2028'e kadar) uygulanır"]}, {"code": "Kurumlar V.", "name": "Kurumlar Vergisi İndirimi", "desc": "Ar-Ge ve yenilik faaliyetlerine yönelik harcamaların tamamı kurumlar vergisi matrahından indirilebilir.", "rate": "%100 İndirim"}, {"code": "Damga V.", "name": "Damga Vergisi İstisnası", "desc": "Personel ücretlerinden doğan damga vergisi ile Ar-Ge faaliyetleri kapsamında düzenlenen kâğıtlar istisnadır.", "rate": "%100 İstisna"}, {"code": "Gümrük", "name": "Gümrük Vergisi İstisnası", "desc": "Ar-Ge projeleri kapsamında ithal edilen ürünler gümrük vergisi ve diğer fonlardan muaftır.", "rate": "%100 İstisna"}]}, {"groupName": "TEKMER'lerde Sunulan Hizmetler", "items": [{"code": "Altyapı", "name": "Fiziksel Altyapı", "desc": "Açık ve kapalı ofis alanları, toplantı odaları, etkinlik salonu, podcast ve video alanı, yüksek hızlı internet.", "rate": "Üyeliğe göre"}, {"code": "Eğitim", "name": "Eğitim ve Mentorluk", "desc": "Girişimcilik, proje yönetimi, finans, patent ve fikri mülkiyet ile proje yazım eğitimleri; bireysel mentorluk.", "rate": "Üyeliğe göre"}, {"code": "Danışmanlık", "name": "İş Geliştirme ve Kurumsal Danışmanlık", "desc": "Şirket kuruluşu, hukuk, muhasebe, teşvikli bordro, marka-patent tescili ve KOSGEB ile diğer ulusal-uluslararası fon başvuruları.", "rate": "Üyeliğe göre"}, {"code": "Yatırım", "name": "Yatırımcı ve Fon İlişkileri", "desc": "Yatırımcıya hazırlık, yatırımcı ağına erişim, finansal model oluşturma ve demo day katılımı.", "rate": "Üyeliğe göre"}, {"code": "Ağ", "name": "Ekosistem ve Networking", "desc": "Ulusal ve uluslararası etkinlikler, ekosistem buluşmaları, kurumsal iş birlikleri ve yurt dışı networking programları.", "rate": "Üyeliğe göre"}, {"code": "Odak", "name": "Tematik Odak Alanları", "desc": "Yapay zeka, siber güvenlik, fintech, blockchain, oyun teknolojileri, akıllı şehirler, e-ticaret, dijitalleşme, sağlık teknolojileri ve yeşil enerji gibi alanlar TEKMER'e göre değişir.", "rate": "TEKMER'e göre"}]}, {"groupName": "Başvuru ve Kabul Süreci", "items": [{"code": "Adım 1", "name": "Ön Başvuru", "desc": "TEKMER'in web sitesindeki çevrim içi başvuru formu doldurulur; proje fikri ön değerlendirmeye alınır.", "rate": "Çevrim içi"}, {"code": "Adım 2", "name": "Ön Değerlendirme", "desc": "Başvuru uygunluk ve ön yeterlilik açısından incelenir; başvuru sahibiyle görüşme yapılır.", "rate": "Görüşme"}, {"code": "Adım 3", "name": "Proje Değerlendirme", "desc": "Proje dosyası ek belgelerle iletilir; sunum ve hakem değerlendirmesiyle teknik, bilimsel ve ticari potansiyel incelenir.", "rate": "Hakem / Kurul"}, {"code": "Adım 4", "name": "Kurul Kararı", "desc": "Proje Değerlendirme Kurulu kabul kararını verir; sonuç başvuru sahibine bildirilir. Olumsuz sonuçta fikir revize edilip sonraki dönemde yeniden başvurulabilir.", "rate": "Karar"}, {"code": "Adım 5", "name": "Kabul ve Yerleşme", "desc": "TEKMER hizmet sözleşmesi imzalanır; firma TEKMER'de şube açar veya adres taşır (yönetim kurulu kararı, ticaret sicil tescili, vergi dairesi ve SGK bildirimleri). 5746 teşviklerinden yararlanmak için muafiyet yazısı iletilir.", "rate": "Sözleşme"}]}]);
@@ -2453,6 +2453,7 @@
                     </div>
                   </div>
 
+                  ${s.slug !== 'tekmer' ? `
                   <!-- Örnek Faydalar Kutusu -->
                   <div class="lg:col-span-5 bg-brand-bg rounded-xl border border-brand-border p-5">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-3">ÖRNEK FAYDALAR</span>
@@ -2475,6 +2476,7 @@
                       </div>
                     </dl>
                   </div>
+                  ` : ''}
                 </div>
               `).join('')}
             </div>
@@ -2523,7 +2525,7 @@
           <!-- Uygunluk & Örnek Faydalar -->
           <section id="detay-uygunluk" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div class="lg:col-span-7 space-y-4">
+              <div class="${s.slug === 'tekmer' ? 'lg:col-span-12' : 'lg:col-span-7'} space-y-4">
                 <h2 class="text-2xl font-bold text-brand-dark">Bu destek size uygun mu?</h2>
                 <ul class="space-y-3 pt-2">
                   ${s.criteria.map(c => `
@@ -2539,6 +2541,7 @@
                 </ul>
                 <p class="text-xs text-brand-muted pt-2">Çoğu maddeye uyuyorsanız güçlü bir adaysınız. Emin değilseniz projenizi birlikte değerlendirelim.</p>
               </div>
+              ${s.slug !== 'tekmer' ? `
               <div class="lg:col-span-5 bg-brand-bg rounded-2xl border border-brand-border p-6">
                 <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-4">ÖRNEK FAYDALAR</span>
                 <dl class="space-y-3 text-sm">
@@ -2560,6 +2563,7 @@
                   </div>
                 </dl>
               </div>
+              ` : ''}
             </div>
           </section>
 
