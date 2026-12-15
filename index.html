@@ -697,6 +697,484 @@
     ];
 
     /* -----------------------------------------------------------
+       3B. DESTEK DETAYLARI (Destek ve Teşvik Programları içerik belgesinden)
+    ------------------------------------------------------------ */
+    const serviceExtras = {
+ "tubitak": {
+  "benefits": {
+   "rate": "%75 (KOBİ) / %60 (büyük ölçekli)",
+   "limit": "Programa göre; 1501'de limitsiz",
+   "duration": "6 – 36 Ay",
+   "period": "Sürekli veya çağrı bazlı"
+  },
+  "items": {
+   "1501": {
+    "desc": "Sanayi kuruluşlarının yeni ürün, süreç ve teknoloji geliştirme projeleri. Programa yalnızca KOBİ ölçeğindeki işletmeler başvurabilir.",
+    "rate": "%75 Hibe",
+    "details": [
+     "Destek oranı %75; yerli malı belgeli alet, teçhizat ve yazılımda %15 ek destek",
+     "Proje bütçesinde üst limit yok, proje süresi en fazla 36 ay",
+     "Yılda iki kez açılan bütçe esaslı çağrılarla yürütülür; kuruluş bazlı ön kayıt bir kez yapılır",
+     "Ekonomik Fizibilite Raporu hazırlama hizmeti 125.000 TL'ye kadar desteklenir; bütçesi 25 milyon TL ve üzeri projelerde rapor zorunludur",
+     "Teminat mektubu karşılığı bütçenin %30'u (en fazla 60 milyon TL) transfer ödemesi olarak alınabilir",
+     "Proje sonunda Sonuç Raporu ve Ticarileşme Planı sunulur; 1., 3. ve 5. yıl sonunda mali müşavir onaylı Ticarileşme Raporu istenir"
+    ]
+   },
+   "1505": {
+    "rate": "%75 KOBİ / %60 Büyük",
+    "details": [
+     "Üniversite veya eğitim ve araştırma hastanesi yürütücülüğünde, sermaye şirketi (müşteri kuruluş) ortaklığıyla sunulur",
+     "Başvurular yılın her günü açıktır; başvurudan önce TÜBİTAK'ın asgari şartlarını içeren iş birliği sözleşmesi imzalanır",
+     "TÜBİTAK tarafından karşılanacak kısım en fazla 2.300.000 TL, proje süresi en fazla 24 ay"
+    ]
+   },
+   "1507": {
+    "details": [
+     "Yalnızca KOBİ'ler başvurabilir; çağrılar yılda iki dönem (Ocak-Şubat ve Temmuz-Ağustos) açılır",
+     "Destek oranı %75, yerli malı alımlarda %15 ek destek",
+     "Proje bütçesi en fazla 3.500.000 TL, süre en fazla 18 ay",
+     "Proje önerisi ve mali rapor doküman hazırlatma giderleri 75.000 TL'ye, Ekonomik Fizibilite Raporu 125.000 TL'ye kadar desteklenir",
+     "Bir firma en az 2'si ortaklı olmak üzere en fazla 5 KOBİ Ar-Ge projesi yapabilir"
+    ]
+   },
+   "1511": {
+    "name": "TEKNOHAMLE — Öncelikli Alanlar Ar-Ge ve Yenilik Projeleri (Teknoloji Odaklı Sanayi Hamlesi)",
+    "rate": "%75 KOBİ / %60 Büyük",
+    "details": [
+     "Öncelikli alanlarda hedef ve ihtiyaç odaklı, izlenebilir sonuçları olan projeler desteklenir",
+     "Destek oranı KOBİ'lerde %75, büyük işletmelerde %60; yerli malı alımlarında %15 ek destek, çağrı kapsamında %10 genel gider desteği",
+     "Bütçe limiti ve süre çağrı bilgi dokümanında belirlenir (2021 sonrası çağrılarda süre en fazla 36 ay)",
+     "Ekonomik Fizibilite Raporu 125.000 TL'ye, Bağımsız Değerlendirme Raporu 150.000 TL'ye kadar desteklenir"
+    ]
+   },
+   "1515": {
+    "rate": "Hibe",
+    "details": [
+     "Kuracağınız Ar-Ge laboratuvarlarının belirli giderleri geri ödemesiz (hibe) desteklenir",
+     "Destek süresi 5 yıl (en fazla 5 yıl daha uzatılabilir), yıllık bütçe üst limiti 25 milyon TL",
+     "Türk uyruklu personelde %75; yurt dışından dönen Türk uyruklu personelde %100'e kadar destek",
+     "Sürekli başvuruya açıktır; senetle ön ödeme yapılmaz"
+    ]
+   },
+   "1602": {
+    "desc": "Uluslararası (PCT) patent başvuruları; başvuru, inceleme raporu ve tescil ödülü destekleri.",
+    "rate": "Uluslararası patent",
+    "details": [
+     "TÜRKPATENT üzerinden WIPO'ya yapılan PCT başvuruları ile sonraki ülke girişleri desteklenir; tescilde ödül verilir",
+     "Ulusal patent destek ve ödülleri 2019'dan itibaren başvuruya kapalıdır",
+     "Bir takvim yılında gerçek kişiler en fazla 5, tüzel kişiler en fazla 20 başvuru için destek alabilir"
+    ]
+   },
+   "1707": {
+    "rate": "%40 TÜBİTAK + %40 müşteri",
+    "details": [
+     "Bir müşteri kuruluş (KOBİ veya büyük) ile en az bir tedarikçi kuruluşun (KOBİ) ortaklığında yürütülür",
+     "Kabul edilen harcamanın %40'ı TÜBİTAK hibesi, %40'ı müşteri kuruluş katkısıdır; kalan %20'yi tedarikçi karşılar",
+     "Bütçe üst sınırı çağrı duyurusunda belirlenir (son çağrılarda 10 milyon TL), süre en fazla 24 ay",
+     "Ön ödeme yapılmaz; Ekonomik Fizibilite Raporu 125.000 TL'ye kadar desteklenir"
+    ]
+   },
+   "1831": {
+    "rate": "%90 Hibe",
+    "details": [
+     "Yetkilendirilmiş çözüm ortaklarından alınan teknoloji danışmanlığı, durum analizi ve yol haritası hizmetlerinin %90'ı karşılanır",
+     "Destek süresi en fazla 6 ay, üst limit 210.000 TL (güncel çağrı duyurusu esas alınır)",
+     "Sermaye şirketi niteliğindeki tüm KOBİ'ler başvurabilir"
+    ]
+   },
+   "1832": {
+    "desc": "Ar-Ge çalışması yapılmış yeşil dönüşüm ürün ve süreçlerinin ileri geliştirme, validasyon, sertifikasyon ve demonstrasyon çalışmaları.",
+    "rate": "Faizsiz geri ödemeli",
+    "details": [
+     "THS 5-9 aralığındaki projeler desteklenir; tescil tarihi 2 yıl ve üzeri sermaye şirketleri başvurabilir (spin-off'lar ve 1512/1812 destekli şirketler hariç)",
+     "Süre en fazla 24 ay; bütçe üst limitleri mikro/küçük ölçekte 8,5 milyon TL, orta ölçekte 13 milyon TL, büyük ölçekte 25 milyon TL",
+     "Destek faizsiz geri ödemelidir; Yeşil Dönüşüm Göstergelerinin karşılanma durumuna göre geri ödemenin bir kısmı hibeye dönüştürülebilir",
+     "Geri ödeme proje bitişinden 1 yıl sonra başlar"
+    ]
+   },
+   "1833": {
+    "rate": "%60 – %100",
+    "details": [
+     "Özel sektör öncülüğünde, üniversite ve kamu iş birliğiyle Ar-Ge ve yenilik platformları ile ürünleştirme programları desteklenir",
+     "Program süresi 36 ay; platform başına bütçe üst limiti 300 milyon TL",
+     "Üst limitler: KOBİ 15 milyon TL, büyük ölçekli 60 milyon TL, üniversite ve araştırma kurumları 10 milyon TL",
+     "Destek oranı KOBİ %75, büyük ölçekli %60, üniversite ve kamu araştırma kurumları %100"
+    ]
+   },
+   "1005": {
+    "rate": "Hibe",
+    "details": [
+     "Teknolojik dışa bağımlılığı azaltacak yeni ürün, süreç, yöntem veya model geliştirmeye yönelik uygulamalı araştırma projeleri",
+     "Süre en fazla 18 ay, bütçe 950.000 TL (burs dahil, 11 Kasım 2024'ten geçerli; güncel ARDEB çağrısı esas alınır)",
+     "Yıl boyunca sürekli başvuruya açıktır"
+    ]
+   }
+  },
+  "add": [
+   {
+    "group": "TEYDEB Programları",
+    "after": "1507",
+    "item": {
+     "code": "1509",
+     "name": "Uluslararası Sanayi Ar-Ge Projeleri Destekleme Programı",
+     "desc": "EUREKA, Eurostars ve ERA-NET gibi programlara sunulan uluslararası ortaklı Ar-Ge projeleri.",
+     "rate": "%75 KOBİ / %60 Büyük",
+     "details": [
+      "Türkiye'de yerleşik, katma değer yaratan tüm sermaye şirketleri başvurabilir",
+      "Proje bütçesinde üst limit yoktur; bütçe ve süre uluslararası programda tanımlanana göre belirlenir",
+      "Yerli malı alımlarında %15 ek destek; Ekonomik Fizibilite Raporu 125.000 TL'ye kadar desteklenir"
+     ]
+    }
+   }
+  ],
+  "ourServices": [
+   {
+    "title": "TÜBİTAK TEYDEB Başvuru Danışmanlığı",
+    "items": [
+     "Ön değerlendirme: proje ve şirket bilgileriyle destek mekanizması uygunluk incelemesi",
+     "Finansal destek analizi: uygun fonlar ve destek detayları",
+     "Proje kurgu danışmanlığı",
+     "Proje yazımı ve başvurusu: proje formları, bütçe modelleme ve nakit akış planı",
+     "Hakem görüşmeleri: sunum hazırlığı ve teknik/idari sorulara yönlendirme"
+    ]
+   },
+   {
+    "title": "Teknik Rapor, Gider Formları ve Sonuç Raporu",
+    "items": [
+     "Teknik ilerleme raporu, gider formları ve proje sonu sonuç raporunun hazırlanması",
+     "Raporların PRODİS üzerinden gönderimi ve güncel mevzuat desteği",
+     "Fon sağlayıcı kurumla iletişim ve süreç yönetimi"
+    ]
+   },
+   {
+    "title": "Ekonomik Fizibilite Raporu",
+    "items": [
+     "İşletme analizi: mevcut durum, faaliyet alanları ve ürün bilgileri",
+     "Proje fikri analizi: sosyoekonomik ihtiyaç, uyumluluk ve pazar analizi",
+     "Pazar stratejisi: talep tahmini, müşteri hedefleme ve pazarlama",
+     "Üretim ve finansman: kapasite, tedarikçiler, finansman ve ödeme planı"
+    ]
+   },
+   {
+    "title": "Ticarileşme Planı ve Raporu",
+    "items": [
+     "Başvuru ve izleme sürecinde talep tahmini, müşteri hedefleme, pazarlama ve ticarileşme stratejisinin raporlanması"
+    ]
+   }
+  ]
+ },
+ "uluslararasi": {
+  "items": {
+   "1509": {
+    "rate": "%75 KOBİ / %60 Büyük",
+    "details": [
+     "Türkiye'de yerleşik tüm sermaye şirketleri başvurabilir",
+     "Bütçede üst limit yoktur; bütçe ve süre uluslararası programda tanımlanana göre belirlenir",
+     "Yerli malı alımlarında %15 ek destek; Ekonomik Fizibilite Raporu 125.000 TL'ye kadar desteklenir"
+    ]
+   },
+   "Horizon": {
+    "details": [
+     "2021-2027 döneminde 95,5 milyar Avro bütçeyle bilimsel mükemmeliyet, küresel sorunlar ve endüstriyel rekabet bileşenlerinde bilim ve yenilik projelerini destekler"
+    ]
+   },
+   "1709": {
+    "name": "EUREKA-Eurostars Programı",
+    "desc": "En az bir Türk ve bir Eurostars üye ülkesi ortağıyla pazara yönelik yenilikçi ürün, süreç ve hizmet geliştirme.",
+    "rate": "%75 KOBİ / %60 Büyük",
+    "details": [
+     "Eurostars-3 ulusal çağrı bütçesi 4 milyon Avro; Türk ortakların proje bütçesi 600.000 Avro'yu geçemez",
+     "Süre en fazla 36 ay; KOBİ %75, büyük ölçekli %60, üniversite ve kamu araştırma kurumları %100",
+     "Ekonomik Fizibilite ve Teknoloji Değerleme Raporları 125.000 TL'ye kadar desteklenir",
+     "Genel gider desteği koordinatörlükte %20, diğer sermaye şirketlerinde %10"
+    ]
+   },
+   "1719": {
+    "name": "EUREKA Network Çağrıları",
+    "rate": "%75 KOBİ / %60 Büyük",
+    "details": [
+     "En az iki EUREKA üyesi ülkeden kuruluşun yer aldığı uluslararası Ar-Ge konsorsiyumları desteklenir",
+     "Seyahat desteği 1.500 Avro; proje yazma-sunma eğitimi ve proje yazdırma desteği yurt içinde 150.000 TL, yurt dışında 5.000 Avro",
+     "Ulusal başvurular PRODİS üzerinden iki aşamalı yapılır; projeler 6 aylık dönemlerle izlenir"
+    ]
+   }
+  }
+ },
+ "kosgeb": {
+  "items": {
+   "Girişimci": {
+    "name": "Girişimci Destek Programı",
+    "desc": "Yeni kurulan işletmeler için iş kurma ve iş geliştirme destekleri.",
+    "rate": "%80 Geri ödemeli",
+    "details": [
+     "İş kurma desteği: kuruluş desteği (gerçek kişi 10.000 TL, sermaye şirketi 20.000 TL, geri ödemesiz) ve 3 yıl boyunca personel gideri desteği",
+     "İş geliştirme desteği: imalat, telekomünikasyon, bilgisayar programlama, bilgi hizmetleri ve bilimsel Ar-Ge sektörlerindeki işletmeler başvurabilir",
+     "Personel, makine-teçhizat, kalıp, yazılım ve hizmet alımı giderleri için en fazla 1.500.000 TL, %80 oranında geri ödemeli destek; süre 36 ay",
+     "Genç, kadın, engelli, gazi veya birinci derece şehit yakını girişimcilere ek destek verilir"
+    ]
+   },
+   "Yeşil": {
+    "name": "Yeşil Sanayi Destek Programı (Sanayide Temiz ve Döngüsel Ekonomi)",
+    "desc": "Dünya Bankası destekli Türkiye Yeşil Sanayi Projesi kapsamında imalatçı KOBİ'lerin enerji ve kaynak verimliliği ile güneş enerjisi yatırımları.",
+    "rate": "%70 Geri ödemeli",
+    "details": [
+     "Destek üst limiti 4.000.000 TL, destek oranı %70 (deprem bölgesindeki hasarlı işletmelerde il/ilçe bazında %80 ve %90)",
+     "Proje süresi en az 8, en fazla 12 ay",
+     "Personel, makine-teçhizat, yazılım ve hizmet alımı giderleri desteklenir"
+    ]
+   },
+   "TEKNO": {
+    "details": [
+     "Ar-Ge/Ür-Ge sonucu ortaya çıkan ve orta-yüksek/yüksek teknoloji alanındaki ürünlerin üretimi ve ticarileştirilmesi desteklenir; süre en fazla 36 ay",
+     "Düşük ve orta-düşük teknoloji: toplam 2 milyon TL (1,4 milyon TL geri ödemeli + 600.000 TL geri ödemesiz)",
+     "Orta-yüksek ve yüksek teknoloji: toplam 10 milyon TL (7 milyon TL geri ödemeli + 3 milyon TL geri ödemesiz)",
+     "Makine-teçhizat ve yazılımda %60 (yerli malında geri ödemesiz orana %15 ilave), personel giderlerinde %100 geri ödemesiz"
+    ]
+   },
+   "Stratejik": {
+    "desc": "Teknoloji Odaklı Sanayi Hamlesi kapsamında kesin başvuruya davet edilen sermaye şirketlerinin yatırım projeleri.",
+    "rate": "%80 Geri ödemeli",
+    "details": [
+     "Proje süresi en fazla 24 ay",
+     "Personel giderleri için 10 milyon TL'ye kadar %80 geri ödemeli destek",
+     "Bağımsız Değerlendirme Raporu için 50.000 TL (%100 geri ödemesiz)"
+    ]
+   }
+  },
+  "add": [
+   {
+    "group": "KOSGEB Ana Destek Programları",
+    "item": {
+     "code": "Dijital",
+     "name": "KOBİ Dijital Dönüşüm Destek Programı",
+     "desc": "İmalat KOBİ'lerinin makine, teçhizat, yazılım ve donanım yatırımları için bankalar aracılığıyla kredi desteği.",
+     "rate": "Kredi desteği",
+     "details": [
+      "İşletme başına kredi 1 milyon TL – 20 milyon TL; program süresi 24 ay, azami kredi vadesi 36 ay",
+      "TÜSSİDE (DDX) veya MEXT (SIRI) onaylı dijital olgunluk değerlendirme raporu gerekir",
+      "Protokole taraf bankalar: TEB ve Türkiye İş Bankası"
+     ]
+    }
+   },
+   {
+    "group": "KOSGEB Ana Destek Programları",
+    "item": {
+     "code": "YÖNDE",
+     "name": "YÖNDE — Yönderlik ve Değerlendirme Destek Programı",
+     "desc": "Dijital dönüşüm, sürdürülebilirlik ve yalın olgunluk değerlendirme hizmetleri.",
+     "rate": "%80 Hibe",
+     "details": [
+      "Dijital dönüşüm değerlendirme analizi ve yol haritası: 40.000 TL",
+      "Sürdürülebilirlik raporlaması: 200.000 TL",
+      "Yalın Olgunluk Değerlendirme Analizi (YODA): 40.000 TL"
+     ]
+    }
+   },
+   {
+    "group": "KOSGEB Ana Destek Programları",
+    "item": {
+     "code": "TEKMER",
+     "name": "TEKMER Destek Programı",
+     "desc": "TEKMER'lerin mobilya, ortak kullanım makine-yazılım, personel, eğitim ve kapasite geliştirme giderleri.",
+     "rate": "%75 Destek",
+     "details": [
+      "Mobilya ve donanım 2 milyon TL; ortak kullanım makine-teçhizat ve yazılım 2 milyon TL (hibe) ve 2 milyon TL (geri ödemeli)",
+      "Personel giderleri 3 milyon TL; eğitim, danışmanlık, organizasyon ve tanıtım 1 milyon TL; kapasite geliştirme 4 milyon TL",
+      "Yerli malı alımlarında destek oranına %15 ilave edilir"
+     ]
+    }
+   }
+  ]
+ },
+ "yatirim-bolgesel": {
+  "items": {
+   "YTB": {
+    "details": [
+     "Başvurular E-TUYS üzerinden elektronik olarak yürütülür",
+     "Genel teşvikte KDV istisnası ve gümrük vergisi muafiyeti; bölgesel, öncelikli ve stratejik yatırımlarda ayrıca vergi indirimi, SGK işveren ve işçi hissesi desteği, faiz veya kâr payı desteği ve yatırım yeri tahsisi",
+     "Stratejik yatırımlarda ek olarak KDV iadesi sağlanır"
+    ]
+   },
+   "HAMLE": {
+    "desc": "Ar-Ge ve yatırım teşviklerinin tek pencereden yönetildiği bütüncül destek programı.",
+    "rate": "Stratejik teşvik",
+    "details": [
+     "Yalnızca Türkiye'de yerleşik sermaye şirketleri başvurabilir; Öncelikli Ürün Listesi, yenilikçi teknoloji alanları ve kritik hammaddeler kapsanır",
+     "Toplam yatırım büyüklüğü en az 30 milyon TL (salt yazılım projelerinde 10 milyon TL)",
+     "Ar-Ge aşamasında TÜBİTAK 1511, yatırım aşamasında KOSGEB Stratejik Ürün Destek Programı veya stratejik/proje bazlı yatırım teşvikleri tek başvuruyla kullandırılır"
+    ]
+   },
+   "KA": {
+    "details": [
+     "26 Düzey 2 bölgesinde faaliyet gösteren 26 kalkınma ajansı teknik ve mali destek programları yürütür",
+     "Güncel çağrı duyuruları ka.gov.tr/destekler adresinden takip edilir"
+    ]
+   }
+  },
+  "add": [
+   {
+    "group": "Yatırım ve Bölgesel Teşvikler",
+    "after": "HAMLE",
+    "item": {
+     "code": "Teknokent",
+     "name": "Teknokent (Teknoloji Geliştirme Bölgeleri) Destekleri — 4691 sayılı Kanun",
+     "desc": "Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetleri için vergi ve sigorta avantajları.",
+     "rate": "%100 Vergi istisnası",
+     "details": [
+      "Kazançlar gelir ve kurumlar vergisinden %100 istisnadır (31.12.2028'e kadar geçerli)",
+      "Ar-Ge, yazılım, tasarım ve destek personelinin ücretleri gelir ve damga vergisinden istisnadır",
+      "SGK işveren hissesinin %50'si Hazine ve Maliye Bakanlığınca karşılanır",
+      "Bölgede üretilen yazılımların teslimi ve makine-teçhizat alımları KDV'den, ithal araştırma eşyaları gümrük ve damga vergisinden istisnadır"
+     ]
+    }
+   }
+  ],
+  "ourServices": [
+   {
+    "title": "Yatırım Teşvik Belgesi",
+    "items": [
+     "Başvuru: E-TUYS yetkilendirme evrakları, ürün detayları, yerli/ithal makine listeleri ve Bakanlık onay sürecinin takibi",
+     "Belge sürdürme ve revize: makine ekleme/çıkarma, süre ve yatırım yeri revizeleri, fatura kontrolleri ve sisteme giriş",
+     "Raporlama ve tamamlama vizesi: evrak hazırlığı, kapama işlemleri ve gerekirse YMM raporu",
+     "Takip danışmanlığı: belge özel şartları analizi ve firmaya özel belge kullanım kılavuzu"
+    ]
+   },
+   {
+    "title": "Teknokent (4691)",
+    "items": [
+     "Teknopark uyumluluk analizi: teknik ve mali uygunluk, faaliyetlerin Ar-Ge projesi olarak yapılandırılması",
+     "Giriş süreci ve proje yazımı: ön değerlendirme, başvuru dosyası, tutarlılık kontrolleri ve komisyon sunum hazırlığı",
+     "Ön fizibilite raporu: gereksinimler, ticarileştirme stratejisi, Ar-Ge girdileri ve finansman projeksiyonları",
+     "Teknik ve mali sürdürme: aylık dönem raporları, portal güncellemeleri, bölge dışı çalışma süresi takibi, vergi muafiyeti ve SGK teşviklerinin bordro/muhasebe uyumu"
+    ]
+   }
+  ]
+ },
+ "dijital-donusum": {
+  "items": {
+   "DDP": {
+    "desc": "İmalat sanayinde en az 5 yıldır faaliyet gösteren işletmelerin dijital olgunluk yatırımlarının 5. Bölge desteklerinden yararlandırılması.",
+    "rate": "5. Bölge teşviki",
+    "details": [
+     "KOBİ ve büyük işletmeler başvurabilir; yatırımın yerinden bağımsız olarak 5. Bölge destekleri uygulanır",
+     "Başvuru tarihinde en az 5 yıldır faaliyette ve imalat sanayinde (US-97 D, 15-37 kodları) olmak",
+     "Asgari sabit yatırım tutarı 30 milyon TL",
+     "Son 6 ay içinde TÜSSİDE (KOBİ) veya MEXT (büyük işletme) tarafından hazırlanmış dijital olgunluk değerlendirmesi, en az 5 yıllık yol haritası ve yatırım planı"
+    ]
+   },
+   "KOSGEB": {
+    "details": [
+     "Son 3 mali yıl faaliyet karı veya son mali yıl öz kaynaklar toplamı negatif olmayan imalat KOBİ'leri başvurabilir",
+     "İşletme başına 1 – 20 milyon TL kredi; program süresi 24 ay, azami vade 36 ay",
+     "Makine, teçhizat, yazılım ve donanım giderleri desteklenir"
+    ]
+   },
+   "UDHAM": {
+    "rate": "%75 – %100",
+    "details": [
+     "Ulaştırma, elektronik haberleşme, havacılık, bilişim, uydu ve uydu yer hizmetleri alanlarındaki bilimsel Ar-Ge faaliyetleri desteklenir",
+     "Kamu kurumları hariç başvuru tarihinde en az 1 yıldır faaliyette olmak ve proje personelinin en az üçte birini 1 yıldır çalıştırmak gerekir",
+     "Bir başvuru döneminde her sektör için en fazla 1 proje başvurusu yapılabilir"
+    ]
+   }
+  }
+ },
+ "arge-tasarim-merkezi": {
+  "benefits": {
+   "rate": "%100 Ar-Ge indirimi, %80–95 stopaj, %50 SGK",
+   "limit": "Sürekli vergi ve sigorta avantajı",
+   "duration": "Sürekli",
+   "period": "Sürekli"
+  },
+  "add": [
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "İndirim",
+     "name": "Ar-Ge / Tasarım İndirimi",
+     "desc": "Merkezde yapılan harcamaların tamamı kurumlar vergisi matrahından indirilir.",
+     "rate": "%100"
+    }
+   },
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "Stopaj",
+     "name": "Gelir Vergisi Stopajı Teşviki",
+     "desc": "Doktoralı ve desteklenen programlardan yüksek lisans mezunlarında %95; yüksek lisans ve desteklenen programlardan lisans mezunlarında %90; diğer mezunlarda %80.",
+     "rate": "%80 – %95"
+    }
+   },
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "SGK",
+     "name": "SGK İşveren Hissesi Desteği",
+     "desc": "Sigorta primi işveren hissesinin yarısı Hazine ve Maliye Bakanlığı bütçesinden karşılanır.",
+     "rate": "%50"
+    }
+   },
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "İstisna",
+     "name": "Damga, Gümrük Vergisi ve KDV İstisnaları",
+     "desc": "Kâğıtlarda damga vergisi alınmaz; ithal araştırma eşyaları gümrük vergisi, fon, damga vergisi ve harçtan istisnadır; makine-teçhizat alımlarında KDV istisnası uygulanır.",
+     "rate": "%100"
+    }
+   },
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "Destek",
+     "name": "Desteklenen Programlar Desteği (yalnızca Ar-Ge Merkezleri)",
+     "desc": "Matematik, fizik, kimya, biyoloji, moleküler biyoloji ve genetik, metalurji ve malzeme, endüstriyel tasarım bölümlerinden en az lisans mezunu ve firmada ilk kez istihdam edilen Ar-Ge personelinin (TZE'nin %10'una kadar) aylık brüt asgari ücret tutarındaki maaşı 2 yıl Bakanlıkça karşılanır.",
+     "rate": "2 yıl maaş desteği"
+    }
+   },
+   {
+    "group": "Sağlanan Vergi ve Sigorta Teşvikleri",
+    "item": {
+     "code": "İlave",
+     "name": "İlave Ar-Ge / Tasarım İndirimi",
+     "desc": "Belirlenen performans kriterlerinden herhangi birinde bir önceki yıla göre en az %20 artış sağlayan merkezlerde, harcama artış tutarının %50'si 31.12.2028'e kadar kurum kazancından ilave olarak indirilir.",
+     "rate": "%50 ilave"
+    }
+   }
+  ],
+  "ourServices": [
+   {
+    "title": "Ar-Ge / Tasarım Merkezi (5746)",
+    "items": [
+     "Teknik uygunluk analizi: faaliyetlerin Ar-Ge/Tasarım tanımına uygunluğu, asgari gereklilikler, uygun fiziki alan önerileri ve Firma Analiz Raporu",
+     "Mali uygunluk analizi: merkezin mali şartları, vergi planlaması, mali fizibilite ve personel vergi teşvikleri için uygun yapı",
+     "Başvuru danışmanlığı: eylem planı, proje havuzu ve yönetim sistematiği, başvuru dosyası ve komisyon süreci yönetimi",
+     "Teknik sürdürme: üç ayda bir yol haritası güncellemesi, proje çalıştayları, personel/proje/adam-ay takibi ve Yıllık Faaliyet Raporunun teknik bölümleri",
+     "Mali sürdürme: giriş-çıkış ve TZE hesaplama sistemi, bordro parametreleri ve muhtasar kontrolleri, SGK/stopaj teşvikleri ve Ar-Ge indirimi hesaplamaları"
+    ]
+   }
+  ]
+ }
+};
+    serviceExtras_apply();
+    function serviceExtras_apply() {
+      servicesData.forEach(s => {
+        const ex = serviceExtras[s.slug];
+        if (!ex) return;
+        if (ex.benefits) Object.assign(s.benefits, ex.benefits);
+        const find = code => { for (const g of s.programGroups) { const it = g.items.find(i => i.code === code); if (it) return it; } return null; };
+        Object.entries(ex.items || {}).forEach(([code, patch]) => { const it = find(code); if (it) Object.assign(it, patch); });
+        (ex.add || []).forEach(a => {
+          let g = s.programGroups.find(x => x.groupName === a.group);
+          if (!g) { g = { groupName: a.group, items: [] }; s.programGroups.push(g); }
+          const idx = a.after ? g.items.findIndex(i => i.code === a.after) : -1;
+          if (idx >= 0) g.items.splice(idx + 1, 0, a.item); else g.items.push(a.item);
+        });
+        if (ex.ourServices) s.ourServices = ex.ourServices;
+      });
+    }
+
+    /* -----------------------------------------------------------
        4. ÇÖZÜM ORTAKLARI HİZMETLERİ (9 ADET)
     ------------------------------------------------------------ */
     const partnerServices = [
@@ -1657,6 +2135,13 @@
                           <div>
                             <h3 class="text-sm sm:text-base font-bold text-brand-dark">${p.name}</h3>
                             <p class="text-xs sm:text-sm text-brand-muted mt-0.5">${p.desc}</p>
+                            ${p.details ? `
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  ${p.details.map(d => `<li>${d}</li>`).join('')}
+                                </ul>
+                              </details>` : ''}
                           </div>
                         </div>
                         <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
@@ -1673,6 +2158,24 @@
               `).join('')}
             </div>
           </section>
+
+          ${s.ourServices ? `
+          <section id="detay-hizmetlerimiz" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">İNOMAX HİZMETLERİMİZ</span>
+              <h2 class="text-2xl font-bold text-brand-dark mt-2 mb-8">Bu destek alanında yaptıklarımız</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${s.ourServices.map(sv => `
+                  <div class="p-6 rounded-2xl bg-brand-bg border border-brand-border">
+                    <h3 class="text-base font-bold text-brand-dark">${sv.title}</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                      ${sv.items.map(i => `<li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span><span>${i}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>` : ''}
 
           <!-- 5 Adımlı Süreç -->
           <section id="detay-surec" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
