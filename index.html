@@ -693,7 +693,7 @@
         image: 'https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1200',
         accent: 'bg-teal-600/90 text-white',
         shortDesc: 'Ar-Ge ve Tasarım Merkezi kuruluş ve süreç danışmanlığı.',
-        fullDesc: '5746 sayılı Kanun kapsamında Ar-Ge ve Tasarım Merkezi kuruluşu, bakanlık belgelendirme süreçleri, yıllık faaliyet raporu hazırlığı ve merkez faaliyetlerinin yürütülmesinde uçtan uca danışmanlık.',
+        fullDesc: 'Ar-Ge ve Tasarım Merkezleri, Sanayi ve Teknoloji Bakanlığı destekli bir programdır. 5746 sayılı Kanun kapsamında merkez kuruluşu, bakanlık belgelendirme süreçleri, yıllık faaliyet raporu hazırlığı ve merkez faaliyetlerinin yürütülmesinde uçtan uca danışmanlık veriyoruz.',
         tags: ['Ar-Ge Merkezi Danışmanlığı', 'Tasarım Merkezi Danışmanlığı', '5746 Sayılı Kanun'],
         benefits: { rate: '%100 Ar-Ge İndirimi & Gelir Vergisi Stopajı', limit: 'Sürekli Vergi Avantajı', duration: 'Sürekli', who: '15+ Ar-Ge veya 10+ Tasarım Personelli Firmalar', period: 'Sürekli' },
         criteria: [
@@ -1702,6 +1702,11 @@
         out.innerHTML = 'Girdiğiniz değerlere göre <b>KOBİ tanımının dışında</b> kalıyorsunuz; <b>büyük ölçekli işletme</b> olarak değerlendirilirsiniz. KOSGEB destekleri yalnızca KOBİ\'lere yönelik olduğundan, büyük ölçekli firmalar için uygun bir destek programından (ör. TÜBİTAK 1832, 1833, 1707, 1505, 1005 vb.) ilerleyebiliriz.';
       }
     }
+
+    /* Ar-Ge ve Tasarım Merkezleri: genel istatistik özeti */
+    (function () {
+      servicesData.find(s => s.slug === 'arge-tasarim-merkezi').programGroups.push({"groupName": "Rakamlarla Ar-Ge ve Tasarım Merkezleri", "items": [{"code": "Merkez", "name": "Faaliyetteki merkez sayısı", "desc": "Türkiye'de 1.300'den fazla Ar-Ge Merkezi ve 300'ün üzerinde Tasarım Merkezi faaliyet göstermektedir.", "rate": "1.300+ Ar-Ge / 300+ Tasarım"}, {"code": "Personel", "name": "Çalışan personel", "desc": "Ar-Ge Merkezlerinde 90 binin üzerinde, Tasarım Merkezlerinde 8 binin üzerinde kişi çalışmaktadır; Ar-Ge Merkezi personelinin yaklaşık beşte biri lisansüstü eğitimlidir.", "rate": "90 bin+ / 8 bin+"}, {"code": "Proje", "name": "Tamamlanan projeler", "desc": "Ar-Ge Merkezlerinde 80 binin, Tasarım Merkezlerinde 16 binin üzerinde proje tamamlanmıştır; binlerce proje de devam etmektedir.", "rate": "80 bin+ / 16 bin+"}, {"code": "Patent", "name": "Patent portföyü", "desc": "Ar-Ge Merkezlerinin patent portföyü 48 binin, Tasarım Merkezlerinin ise 1.000'in üzerindedir; yabancı veya yabancı ortaklı işletmeler de merkez kurmaktadır.", "rate": "Tescilli + başvuru"}, {"code": "Sektör", "name": "Sektörel dağılım", "desc": "Ar-Ge Merkezlerinde makine ve teçhizat imalatı, otomotiv yan sanayi, yazılım, bilgisayar ve iletişim teknolojileri ile kimya öne çıkar. Tasarım Merkezlerinde tekstil, mühendislik/mimarlık, imalat sanayi ve makine ve teçhizat imalatı ilk sıralardadır.", "rate": "Çok sektörlü"}, {"code": "Coğrafya", "name": "İl dağılımı", "desc": "Ar-Ge Merkezleri 50'den fazla ilde bulunur; İstanbul, Ankara, Kocaeli, Bursa ve İzmir toplamın yaklaşık yüzde 70'ini oluşturur. Tasarım Merkezleri 30'a yakın ilde yer alır ve İstanbul tek başına yaklaşık yüzde 44'e sahiptir.", "rate": "Yoğun: Marmara"}, {"code": "Not", "name": "Verilerin güncelliği", "desc": "Bu rakamlar genel ifadelerle verilmiştir; merkez sayıları ve istatistikler her ay değişmektedir. Güncel veriler Sanayi ve Teknoloji Bakanlığı tarafından yayımlanır.", "rate": "Aylık güncellenir"}]});
+    })();
 
     function filterTekmerList(il) {
       document.querySelectorAll('[data-tekmer-il]').forEach(el => {
