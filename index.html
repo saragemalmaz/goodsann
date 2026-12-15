@@ -217,7 +217,6 @@
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'biz-kimiz'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Biz Kimiz?</a>
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'kurucu'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Kurucu — Sara Gemalmaz</a>
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Referanslarımız</a>
-                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'is-birlikleri'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">İş Birliklerimiz</a>
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'cozum-ortaklari'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Çözüm Ortaklarımız</a>
               </div>
             </div>
@@ -2762,7 +2761,7 @@
             </div>
           </section>
 
-          <!-- REFERANSLAR & İŞ BİRLİKLERİ -->
+          <!-- REFERANSLAR -->
           <section id="referanslar" class="scroll-mt-24 py-16 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
               <div>
@@ -2799,24 +2798,6 @@
                 </div>
               </div>
 
-              <div id="is-birlikleri" class="scroll-mt-24 pt-10 border-t border-brand-border">
-                <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">İŞ BİRLİKLERİMİZ</span>
-                <h2 class="text-2xl font-extrabold text-brand-dark mt-2">Teknoparklar ve kurumlar</h2>
-                <p class="text-sm text-brand-muted mt-2 mb-8">Eğitim, etkinlik ve proje iş birliği yaptığımız teknoparklar ve kurumlar.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  ${[
-                    { name: 'Gazi Teknopark', role: 'Eğitim ve mentörlük iş birliği' },
-                    { name: 'Ankara Sanayi Odası', role: 'Eğitim ve bilgilendirme iş birliği' },
-                    { name: 'Teknopark Ankara', role: 'Proje ve ekosistem iş birliği' },
-                    { name: 'Üniversite TTO\'ları', role: 'Üniversite-sanayi proje ortaklıkları' }
-                  ].map(coop => `
-                    <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
-                      <div class="font-bold text-brand-dark text-sm">${coop.name}</div>
-                      <div class="text-xs text-brand-muted mt-1">${coop.role}</div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
             </div>
           </section>
 
