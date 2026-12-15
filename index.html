@@ -456,28 +456,41 @@
         summary: 'Sanayi kuruluşlarının yeşil dönüşüm, karbon ayak izi azaltımı ve enerji verimliliği odaklı Ar-Ge projelerine yönelik yüksek oranlı destek programı.'
       },
       {
-        id: 'kosgeb-yesil',
-        shortTitle: 'KOSGEB Yeşil Sanayi',
-        badge: '21 gün kaldı',
-        daysLeft: '21 gün kaldı',
-        title: 'KOSGEB Yeşil Sanayi Destek Programı',
-        eligibility: 'İmalat Sanayi KOBİ\'leri • 7 Milyon TL\'ye Kadar Destek',
-        deadline: '15.12.2026',
+        id: 'kosgeb-istihdam-finansman',
+        shortTitle: 'İstihdam Taahhütlü Finansman',
+        badge: '', daysLeft: '',
+        deadlineDate: '2026-12-31',
+        title: 'KOSGEB İstihdam Taahhütlü KOBİ Finansman Destek Programı',
+        eligibility: 'KOBİ\'ler • Faiz / Kâr Payı Desteği',
+        deadline: '31.12.2026',
         serviceSlug: 'kosgeb',
-        summary: 'KOBİ\'lerin güneş enerjisi yatırımları, temiz üretim ve enerji verimliliği dönüşüm projelerini kapsayan uzun vadeli faizsiz destek.'
+        summary: 'Yeni personel istihdam taahhüdü veren KOBİ\'lere, kullanacakları kredilerde KOSGEB tarafından geri ödemesiz faiz veya kâr payı desteği sağlayan program.'
       },
       {
-        id: 'kalkinma-ajansi',
-        shortTitle: 'Kalkınma Ajansı',
-        badge: '45 gün kaldı',
-        daysLeft: '45 gün kaldı',
-        title: 'Kalkınma Ajansı Mali Destek Programı',
-        eligibility: 'Bölgesel Üreticiler & Teknoloji Firmaları • %50 - %75 Hibe',
-        deadline: '08.01.2027',
-        serviceSlug: 'kalkinma-ajansi',
-        summary: 'Bölgesel kalkınmayı hızlandıran makine-teçhizat, dijitalleşme ve katma değerli üretim altyapısı projelerine yönelik hibe çağrısı.'
+        id: 'kosgeb-yapay-zeka-kredisi',
+        shortTitle: 'Yapay Zeka Kredisi',
+        badge: '', daysLeft: '',
+        deadlineDate: '2026-12-31',
+        title: 'KOSGEB Yapay Zeka Kredisi',
+        eligibility: 'Teknogirişim Rozeti Sahibi İşletmeler • 500 Bin – 5 Milyon TL Faizsiz Kredi',
+        deadline: '31.12.2026',
+        serviceSlug: 'kosgeb',
+        summary: 'GPU/CPU işlem gücü, güvenli veri depolama ve yapay zekâ araçları gibi giderler için GO Dijital Cüzdan üzerinden kullandırılan faizsiz ve komisyonsuz kredi.'
       }
     ];
+
+    // Son başvuru tarihine göre kalan günü otomatik hesapla; süresi dolan çağrıları listeden çıkar
+    (function () {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      for (let i = activeCalls.length - 1; i >= 0; i--) {
+        const c = activeCalls[i];
+        if (!c.deadlineDate) continue;
+        const days = Math.round((new Date(c.deadlineDate + 'T00:00:00') - today) / 86400000);
+        if (days < 0) { activeCalls.splice(i, 1); continue; }
+        c.daysLeft = days === 0 ? 'Son gün' : days + ' gün kaldı';
+        c.badge = c.daysLeft;
+      }
+    })();
 
     /* -----------------------------------------------------------
        3. 7 ANA HİZMET VERİSİ (GENEL & DETAY SAYFALARI)
