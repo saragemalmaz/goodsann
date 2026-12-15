@@ -218,7 +218,7 @@
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'kurucu'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Kurucu — Sara Gemalmaz</a>
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Referanslarımız</a>
                 <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'is-birlikleri'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">İş Birliklerimiz</a>
-                <a href="#hizmetlerimiz" onclick="navigateTo('hizmetlerimiz', 'cozum-ortaklari'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Çözüm Ortaklarımız</a>
+                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'cozum-ortaklari'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Çözüm Ortaklarımız</a>
               </div>
             </div>
           </div>
@@ -1616,15 +1616,15 @@
        4. ÇÖZÜM ORTAKLARI HİZMETLERİ (9 ADET)
     ------------------------------------------------------------ */
     const partnerServices = [
-      'Marka, tasarım ve patent başvuruları',
-      'Patent ihlali analizleri',
-      'Şirket kuruluşu danışmanlığı',
-      'Birleşme, bölünme, satın alma ve tür değişikliği',
-      'Ar-Ge / Tasarım Merkezi mali danışmanlık',
-      'Teknopark mali danışmanlık',
-      'Bordrolama hizmetleri',
-      'Mali müşavirlik ve muhasebe',
-      'Kalite belgelendirme'
+      'Marka, Tasarım ve Patent Başvuruları',
+      'Patent İhlali Analizleri',
+      'Şirket Birleşme, Bölünme, Satın Alma ve Tür Değişikliği İşlemleri',
+      'Şirket Kuruluşu Danışmanlığı',
+      'Ar-Ge Tasarım Merkezi Mali Danışmanlık',
+      'Teknopark Mali Danışmanlık',
+      'Bordrolama Hizmetleri',
+      'Mali Müşavirlik ve Muhasebe Hizmetleri',
+      'Kalite Belgelendirme Hizmetleri'
     ];
 
     const referenceLogos = [
@@ -2415,29 +2415,6 @@
             </div>
           </section>
 
-          <!-- ÇÖZÜM ORTAKLARIMIZ (3x3 GRID) -->
-          <section id="cozum-ortaklari" class="scroll-mt-24 py-16 lg:py-20 bg-brand-bg border-t border-brand-border">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div class="max-w-2xl mb-10 reveal">
-                <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">ÇÖZÜM ORTAKLARIMIZ</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Çözüm ortaklarımızla sunduğumuz hizmetler</h2>
-                <p class="text-brand-muted mt-3">Ar-Ge ve hibe süreçlerini tamamlayan hukuki, mali ve sınai mülkiyet hizmetlerini güvenilir iş ortaklarımızla sunuyoruz.</p>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
-                ${partnerServices.map(item => `
-                  <div class="p-5 rounded-xl bg-white border border-brand-border flex items-center gap-3.5 shadow-card">
-                    <span class="w-8 h-8 rounded-lg bg-brand-soft text-brand-blue flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
-                    <span class="text-sm font-semibold text-brand-dark">${item}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-
           ${renderBottomCtaBanner('Hangi destek size uygun?')}
         </div>
       `;
@@ -2810,6 +2787,29 @@
             </div>
           </section>
 
+          <!-- ÇÖZÜM ORTAKLARIMIZ (3x3 GRID) -->
+          <section id="cozum-ortaklari" class="scroll-mt-24 py-16 lg:py-20 bg-brand-bg border-t border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-2xl mb-10 reveal">
+                <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">ÇÖZÜM ORTAKLARIMIZ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Çözüm Ortaklarımız</h2>
+                <p class="text-brand-muted mt-3">Ar-Ge ve hibe süreçlerini tamamlayan hukuki, mali ve sınai mülkiyet hizmetlerini güvenilir iş ortaklarımızla sunuyoruz.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
+                ${partnerServices.map(item => `
+                  <div class="p-5 rounded-xl bg-white border border-brand-border flex items-center gap-3.5 shadow-card">
+                    <span class="w-8 h-8 rounded-lg bg-brand-soft text-brand-blue flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span class="text-sm font-semibold text-brand-dark">${item}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
           ${renderBottomCtaBanner('Birlikte çalışalım')}
         </div>
       `;
@@ -2827,7 +2827,7 @@
           <section class="bg-brand-bg border-b border-brand-border py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">AKTİVİTELER</span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Etkinlikler, duyurular ve yazılar</h1>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Etkinliklerimiz</h1>
               <p class="text-brand-muted mt-3 max-w-2xl">Eğitim ve etkinliklerimiz, açılan destek çağrıları, program bilgi notları ve blog yazılarımız.</p>
 
               <!-- Kategori Filtre Sekmeleri -->
