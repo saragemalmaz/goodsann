@@ -1651,6 +1651,32 @@
       servicesData.find(s => s.slug === 'tekmer').ourServices = [{"title": "TEKMER Proje Başvuru Danışmanlığı", "items": ["Girişim veya işletmenin TEKMER'e başvuru uygunluğunun değerlendirilmesi", "Proje dosyasının hazırlanması, başvurunun yürütülmesi ve değerlendirme sürecinin takibi", "Doğru TEKMER'in seçimi ve kabul sonrası yerleşme (şube açma, adres taşıma) süreçlerinde destek"]}, {"title": "TEKMER Sürdürme Danışmanlığı", "items": ["TEKMER'de yer alan firmalar için 5746 sayılı Kanun teşviklerinden yararlanma sürecinin yönetimi", "Proje faaliyetlerinin izlenmesi, raporlama ve mevzuata uyumun sürdürülmesi", "KOSGEB TEKMER destekleri ile diğer ulusal destek programlarına başvuru ve takip"]}];
     })();
 
+    function kobiTestiCalistir() {
+      const c = parseFloat(document.getElementById('kobi-calisan').value);
+      const r = parseFloat(document.getElementById('kobi-hasilat').value);
+      const b = parseFloat(document.getElementById('kobi-bilanco').value);
+      const out = document.getElementById('kobi-sonuc');
+      out.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900');
+      if (isNaN(c) || (isNaN(r) && isNaN(b))) {
+        out.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+        out.textContent = 'Lütfen çalışan sayısını ve net satış hasılatı ile mali bilançodan en az birini girin.';
+        return;
+      }
+      const tiers = [
+        { ad: 'Mikro işletme', c: 10, m: 10 },
+        { ad: 'Küçük işletme', c: 50, m: 100 },
+        { ad: 'Orta büyüklükte işletme', c: 250, m: 1000 }
+      ];
+      const t = tiers.find(x => c < x.c && ((!isNaN(r) && r <= x.m) || (!isNaN(b) && b <= x.m)));
+      if (t) {
+        out.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        out.innerHTML = '<b>' + t.ad + '</b> kapsamındasınız; KOBİ olarak KOSGEB destek programlarına başvurabilirsiniz. Hangi programın size uygun olduğunu birlikte belirleyelim.';
+      } else {
+        out.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+        out.innerHTML = 'Girdiğiniz değerlere göre <b>KOBİ tanımının dışında</b> görünüyorsunuz (250 veya daha fazla çalışan ya da 1 milyar TL üzeri mali büyüklük). Bu durumda TÜBİTAK, yatırım teşvikleri ve diğer programlar daha uygun olabilir; sizinle değerlendirelim.';
+      }
+    }
+
     function filterTekmerList(il) {
       document.querySelectorAll('[data-tekmer-il]').forEach(el => {
         el.style.display = (!il || el.dataset.tekmerIl === il) ? '' : 'none';
@@ -2534,6 +2560,38 @@
               </div>
             </div>
           </section>
+
+          ${s.slug === 'kosgeb' ? `
+          <!-- KOBİ misiniz testi -->
+          <section id="kobi-testi" class="scroll-mt-24 py-14 bg-brand-bg border-b border-brand-border/70">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-2">ÖN KONTROL</span>
+              <h2 class="text-2xl font-bold text-brand-dark">KOBİ misiniz?</h2>
+              <p class="text-sm text-slate-600 mt-2">KOSGEB destekleri yalnızca KOBİ'lere yöneliktir. İşletmenizin bilgilerini girerek ölçeğinizi test edin.</p>
+              <div class="mt-6 bg-white rounded-2xl border border-brand-border p-6 shadow-card">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <label class="block text-sm font-medium text-brand-dark">Yıllık çalışan sayısı
+                    <input id="kobi-calisan" type="number" min="0" step="1" inputmode="numeric" placeholder="örn. 35" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                  <label class="block text-sm font-medium text-brand-dark">Yıllık net satış hasılatı (milyon TL)
+                    <input id="kobi-hasilat" type="number" min="0" step="any" inputmode="decimal" placeholder="örn. 45" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                  <label class="block text-sm font-medium text-brand-dark">Mali bilanço toplamı (milyon TL)
+                    <input id="kobi-bilanco" type="number" min="0" step="any" inputmode="decimal" placeholder="örn. 60" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                </div>
+                <button type="button" onclick="kobiTestiCalistir()" class="mt-5 inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold transition-colors">Test Et</button>
+                <div id="kobi-sonuc" class="mt-5 hidden rounded-xl border p-4 text-sm" aria-live="polite"></div>
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Mikro işletme</b>10'dan az çalışan; net satış hasılatı veya mali bilanço 10 milyon TL'yi aşmayan</div>
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Küçük işletme</b>50'den az çalışan; net satış hasılatı veya mali bilanço 100 milyon TL'yi aşmayan</div>
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Orta büyüklükte işletme</b>250'den az çalışan; net satış hasılatı veya mali bilanço 1 milyar TL'yi aşmayan</div>
+                </div>
+                <p class="text-xs text-brand-muted mt-4">Bu test ön bilgilendirme amaçlıdır. Ortaklık veya bağlılık ilişkisi bulunan işletmelerde değerlendirme farklılaşabilir; kesin sonuç için bizimle iletişime geçin.</p>
+              </div>
+            </div>
+          </section>
+          ` : ''}
 
           <!-- Uygunluk & Örnek Faydalar -->
           <section id="detay-uygunluk" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
