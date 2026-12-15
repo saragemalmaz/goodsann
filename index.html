@@ -1712,9 +1712,17 @@
     /* Teknoparklar: uygunluk soruları ve genel istatistik özeti */
     (function () {
       const t = servicesData.find(s => s.slug === 'teknoparklar');
+      t.benefitRows = [["Personel gelir vergisi", "%100 istisna"], ["Personel damga vergisi", "%100 istisna"], ["SGK işveren hissesi", "%50 Hazine tarafından karşılanır"], ["Gelir ve kurumlar vergisi (kazanç)", "%100 istisna (31.12.2028'e kadar)"], ["KDV", "Yazılım teslimi ve makine-teçhizat alımlarında istisna"], ["Gümrük ve damga vergisi", "İthal araştırma eşyalarında %100 istisna"]];
+      t.programGroups = t.programGroups.filter(g => g.groupName !== 'Teknokent ve Ar-Ge Merkezi Karşılaştırması');
       t.criteria = ["<b>Proje:</b> Ne geliştirmek istiyorsunuz, çözdüğünüz teknik sorun ne ve mevcut çözümlerden farkı ne? Şu an hangi aşamadasınız (fikir, prototip, çalışan ürün)?", "<b>Ekip:</b> Kimlerle çalışacaksınız, hangi alanlardan mezunlar? Ekipte akademisyen, kamu personeli veya yurt dışında yaşayan biri var mı?", "<b>Şirket durumu:</b> Şirket kuruldu mu, kurulacaksa kimler ortak olacak? Daha önce bu fikirle veya firmayla destek ya da hibe aldınız mı?", "<b>Kaynak ve zaman:</b> Projeyi nasıl finanse etmeyi planlıyorsunuz (öz kaynak, yatırımcı, kamu desteği)? Ne zaman, kaç kişiyle ve hangi Teknopark'ta başlamayı düşünüyorsunuz?"];
       t.programGroups.push({"groupName": "Rakamlarla Teknoparklar", "items": [{"code": "Bölge", "name": "Teknoloji Geliştirme Bölgesi sayısı", "desc": "Türkiye'de 110'dan fazla Teknoloji Geliştirme Bölgesi (Teknopark) kurulmuştur.", "rate": "110+ bölge"}, {"code": "Durum", "name": "Faal ve yapım aşamasındaki bölgeler", "desc": "Bölgelerin büyük çoğunluğu faaldir; bir kısmında altyapı çalışmaları sürmektedir.", "rate": "Çoğu faal"}, {"code": "Firma", "name": "Teknoparklardaki firmalar", "desc": "Teknoparklarda on binin üzerinde firma faaliyet göstermektedir.", "rate": "10 bin+ firma"}, {"code": "Dağılım", "name": "İllere göre dağılım", "desc": "İstanbul ve Ankara en çok bölgeye sahip illerdir; Kocaeli ve İzmir de öne çıkar.", "rate": "Marmara ve Ankara yoğun"}, {"code": "Not", "name": "Verilerin güncelliği", "desc": "Rakamlar genel ifadelerle verilmiştir; bölge ve firma sayıları her ay değişmektedir. Güncel veriler Sanayi ve Teknoloji Bakanlığı tarafından yayımlanır.", "rate": "Aylık güncellenir"}]});
     })();
+
+    function renderBenefitRows(rows) {
+      return '<dl class="space-y-2.5 text-sm">' + rows.map((r, i) =>
+        '<div class="flex justify-between gap-4' + (i < rows.length - 1 ? ' pb-2 border-b border-brand-border/70' : '') + '">' +
+        '<dt class="text-brand-muted">' + r[0] + '</dt><dd class="font-semibold text-brand-dark text-right">' + r[1] + '</dd></div>').join('') + '</dl>';
+    }
 
     function filterTekmerList(il) {
       document.querySelectorAll('[data-tekmer-il]').forEach(el => {
@@ -2535,7 +2543,7 @@
                   <!-- Örnek Faydalar Kutusu -->
                   <div class="lg:col-span-5 bg-brand-bg rounded-xl border border-brand-border p-5">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-3">ÖRNEK FAYDALAR</span>
-                    <dl class="space-y-2.5 text-sm">
+                    ${s.benefitRows ? renderBenefitRows(s.benefitRows) : `<dl class="space-y-2.5 text-sm">
                       <div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70">
                         <dt class="text-brand-muted">Destek oranı</dt>
                         <dd class="font-semibold text-brand-dark text-right">${s.benefits.rate}</dd>
@@ -2552,7 +2560,7 @@
                         <dt class="text-brand-muted">Kimler başvurabilir</dt>
                         <dd class="font-semibold text-brand-dark text-right">${s.benefits.who}</dd>
                       </div>
-                    </dl>
+                    </dl>`}
                   </div>
                   ` : ''}
                 </div>
@@ -2654,7 +2662,7 @@
               ${!['tekmer','kosgeb'].includes(s.slug) ? `
               <div class="lg:col-span-5 bg-brand-bg rounded-2xl border border-brand-border p-6">
                 <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-4">ÖRNEK FAYDALAR</span>
-                <dl class="space-y-3 text-sm">
+                ${s.benefitRows ? renderBenefitRows(s.benefitRows) : `<dl class="space-y-3 text-sm">
                   <div class="flex justify-between pb-2.5 border-b border-brand-border">
                     <dt class="text-brand-muted">Destek oranı</dt>
                     <dd class="font-bold text-brand-dark">${s.benefits.rate}</dd>
@@ -2671,7 +2679,7 @@
                     <dt class="text-brand-muted">Başvuru dönemi</dt>
                     <dd class="font-bold text-brand-dark">${s.benefits.period}</dd>
                   </div>
-                </dl>
+                </dl>`}
               </div>
               ` : ''}
             </div>
