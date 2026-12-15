@@ -235,6 +235,7 @@
             <div class="nav-dropdown absolute left-0 top-full pt-2 w-56 z-50">
               <div class="bg-white rounded-2xl shadow-dropdown border border-brand-border p-2 space-y-0.5">
                 <a href="#aktiviteler" onclick="navigateToActivities('Etkinlik'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Etkinlikler</a>
+                <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Eğitimler</a>
                 <a href="#aktiviteler" onclick="navigateTo('blog'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Blog Yazıları</a>
               </div>
             </div>
@@ -282,6 +283,7 @@
             <a href="#aktiviteler" onclick="navigateToActivities('Tümü'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Aktiviteler</a>
             <div class="pl-5 pr-2 py-1 space-y-1 border-l-2 border-brand-border ml-4">
               <a href="#aktiviteler" onclick="navigateToActivities('Etkinlik'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Etkinlikler</a>
+              <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Eğitimler</a>
               <a href="#aktiviteler" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Blog Yazıları</a>
             </div>
           </div>
@@ -1667,6 +1669,37 @@
       }
     ];
 
+
+    /* -----------------------------------------------------------
+       5B. GEÇMİŞ EĞİTİMLER (POSTERLER)
+    ------------------------------------------------------------ */
+    const trainingsData = [
+      { img: '2026-09-aso-teknopark', date: '23 Eylül 2026', title: "Ar-Ge'den Ticarileşmeye: TÜBİTAK TEYDEB 1501–1507–1707 Destek Programları Yol Haritası", org: 'ASO Teknopark', place: 'Yüz yüze · ASO Teknopark Seminer Salonu' },
+      { img: '2026-09-teknokent-kahramanmaras', date: '10 Eylül 2026', title: 'TÜBİTAK TEYDEB Yol Haritası: 1501, 1507 ve 1707 Ar-Ge Proje Hazırlama, Sunum ve Yönetim Eğitimi', org: 'Teknokent Kahramanmaraş', place: 'Çevrimiçi' },
+      { img: '2026-09-gazi-teknopark-1707-1711', date: '2 Eylül 2026', title: "Ar-Ge'den Ticarileşmeye: TÜBİTAK TEYDEB 1707-1711 Destek Programları Yol Haritası", org: 'Gazi Teknopark', place: 'Çevrim içi' },
+      { img: '2026-07-aso-arge-proje-yonetimi', date: '30 Temmuz 2026', title: 'Ar-Ge Proje Süreçleri ve Yönetimi Eğitimi', org: 'Ankara Sanayi Odası', place: 'Çevrim içi · Zoom' },
+      { img: '2026-03-tudam-tobb', date: '31 Mart 2026', title: "Ar-Ge'den Ticarileşmeye: Güncel Ulusal Destek Programları Yol Haritası", org: 'TÜDAM Sürdürülebilirlik Sohbetleri ve Üye İstişare Toplantısı', place: 'TOBB Sosyal Tesisleri, Ankara' },
+      { img: '2026-02-ostim-teknopark', date: '17 Şubat 2026', title: "Ar-Ge'den Ticarileşmeye: TÜBİTAK TEYDEB 1501–1507–1707 Destek Programları Yol Haritası", org: 'OSTİM Teknopark', place: 'Çevrim içi' },
+      { img: '2026-02-depark-izmir', date: '16 Şubat 2026', title: "Ar-Ge'den Ticarileşmeye: TÜBİTAK TEYDEB Destek Programları Yol Haritası", org: 'DEPARK · NineUp', place: 'BAMBU GO Girişim Ofisi, Buca / İzmir' },
+      { img: '2026-01-gazi-teknopark', date: '23 Ocak 2026', title: 'TÜBİTAK TEYDEB 1501–1507 Programları Kapsamında Ar-Ge Projesi Geliştirme, Yazım ve Değerlendirme Süreçleri', org: 'Gazi Teknopark', place: 'Online' },
+      { img: '2025-08-aso-teknopark', date: '6 Ağustos 2025', title: 'TÜBİTAK TEYDEB Destekleri Stratejik Başvuru Yol Haritası', org: 'Ankara Sanayi Odası · ASO Teknopark', place: 'Yüz yüze · ASO Teknopark Seminer Salonu' },
+      { img: '2025-05-aso-tasarim-merkezi', date: '7 Mayıs 2025', title: 'Ar-Ge ve Tasarım Merkezlerinin Kurulumu ve Faaliyet Raporu Hazırlama Eğitimi', org: 'Ankara Sanayi Odası', place: 'Yüz yüze · ASO Nüksak Eğitim Salonu' },
+      { img: '2025-04-gazi-yesil-sanayi', date: '16 Nisan 2025', title: 'Yeşil Sanayi Destekleri Eğitimi (TÜBİTAK 1831, 1832, 1833)', org: 'Gazi Teknopark', place: 'Online' },
+      { img: '2025-02-ostim-teknopark', date: '4 Şubat 2025', title: 'TÜBİTAK Ar-Ge Projelerinde Başarıya Giden Yol: Yazımdan Ticarileşmeye Kritik İpuçları', org: 'OSTİM Teknopark', place: 'INNO:14 Toplantı Salonu' },
+      { img: '2024-12-gazi-teknopark', date: '26 Aralık 2024', title: 'Ulusal Ar-Ge Fonlarına Erişim: Başarılı Proje Hazırlamada Kilit Yaklaşımlar', org: 'Gazi Teknopark', place: 'Çevrimiçi' }
+    ];
+
+    function openTrainingPoster(i) {
+      const t = trainingsData[i]; if (!t) return;
+      const old = document.getElementById('training-lightbox'); if (old) old.remove();
+      const el = document.createElement('div');
+      el.id = 'training-lightbox';
+      el.className = 'fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4';
+      el.onclick = () => el.remove();
+      el.innerHTML = `<button type="button" aria-label="Kapat" class="absolute top-4 right-5 text-white text-4xl leading-none">&times;</button><img src="egitimler/${t.img}.jpg" alt="${t.title}" class="max-h-full max-w-full rounded-xl shadow-2xl" />`;
+      document.body.appendChild(el);
+    }
+
     /* -----------------------------------------------------------
        6. GENEL SSS VERİSİ (İLETİŞİM SAYFASI)
     ------------------------------------------------------------ */
@@ -2817,18 +2850,42 @@
 
     // --- 5. AKTİVİTELER ---
     function renderActivitiesPage() {
-      const categories = ['Tümü', 'Etkinlik'];
+      const categories = ['Tümü', 'Etkinlik', 'Eğitimler'];
+      const showEvents = activeActivityFilter !== 'Eğitimler';
+      const showTrainings = activeActivityFilter !== 'Etkinlik';
       const filtered = activeActivityFilter === 'Tümü'
         ? activitiesData
         : activitiesData.filter(a => a.category === activeActivityFilter);
+      const trainingsHtml = `
+          <section id="egitimler" class="scroll-mt-24 py-14 bg-brand-bg border-t border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">EĞİTİMLER</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Verdiğimiz eğitimler</h2>
+              <p class="text-brand-muted mt-3 mb-8 max-w-2xl">Teknoparklar, sanayi odaları ve kurumlarda verdiğimiz Ar-Ge, hibe ve teşvik eğitimleri. Büyütmek için posterlere tıklayın.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${trainingsData.map((t, i) => `
+                  <article class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover transition-all flex flex-col">
+                    <button type="button" onclick="openTrainingPoster(${i})" class="block bg-brand-bg h-72 overflow-hidden" aria-label="Posteri büyüt">
+                      <img src="egitimler/${t.img}.jpg" alt="${t.title}" loading="lazy" class="w-full h-full object-contain" />
+                    </button>
+                    <div class="p-5 flex-1 flex flex-col">
+                      <div class="text-xs font-semibold text-brand-blue mb-2">${t.date} • ${t.org}</div>
+                      <h3 class="text-sm font-bold text-brand-dark leading-snug flex-1">${t.title}</h3>
+                      <div class="text-xs text-brand-muted mt-3">${t.place}</div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
 
       return `
         <div class="page-animate">
           <section class="bg-brand-bg border-b border-brand-border py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">AKTİVİTELER</span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Etkinliklerimiz</h1>
-              <p class="text-brand-muted mt-3 max-w-2xl">Eğitim ve etkinliklerimiz, açılan destek çağrıları, program bilgi notları ve blog yazılarımız.</p>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Etkinlik ve eğitimlerimiz</h1>
+              <p class="text-brand-muted mt-3 max-w-2xl">Yaklaşan etkinliklerimiz ve geçmiş eğitimlerimiz.</p>
 
               <!-- Kategori Filtre Sekmeleri -->
               <div class="flex flex-wrap gap-2 mt-8">
@@ -2842,7 +2899,7 @@
             </div>
           </section>
 
-          <section class="py-14 bg-white">
+          ${showEvents ? `<section class="py-14 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 ${filtered.map(act => `
@@ -2865,7 +2922,8 @@
                 `).join('')}
               </div>
             </div>
-          </section>
+          </section>` : ''}
+          ${showTrainings ? trainingsHtml : ''}
         </div>
       `;
     }
