@@ -160,6 +160,15 @@
       animation: pageFadeIn 0.3s ease-out forwards;
     }
   </style>
+<style>
+@media (min-width:768px){
+  .persona-grid{grid-template-rows:auto auto 1fr}
+  .persona-card{display:grid!important;grid-row:span 3;grid-template-rows:subgrid}
+  .persona-body{display:contents!important}
+  .persona-text{padding:1.5rem 1.5rem 0}
+  .persona-links{margin:0 1.5rem 1.5rem}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-brand-dark selection:bg-brand-soft selection:text-brand-blue">
 
@@ -2245,14 +2254,14 @@
                 <p class="text-brand-muted mt-3">Program kodlarını bilmeniz gerekmez: firma tipinizi seçin, size uygun destek alanlarını görün.</p>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal persona-grid">
                 <!-- Kart 1 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
                   <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Yazılım ve teknokent firmaları" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Yazilim+ve+Teknokent'" class="w-full h-44 object-cover" />
-                  <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="text-lg font-bold text-brand-dark mb-2">Yazılım ve teknokent firmaları</h3>
-                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Yeni ürün, yazılım ve teknoloji geliştirme projeleri; uluslararası ortaklı Ar-Ge ve dijital dönüşüm.</p>
-                    <div class="mt-auto pt-4 border-t border-brand-border/70">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Yazılım ve teknokent firmaları</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Yeni ürün, yazılım ve teknoloji geliştirme projeleri; uluslararası ortaklı Ar-Ge ve dijital dönüşüm.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
                       <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK &rarr;</button>
@@ -2264,12 +2273,12 @@
                 </div>
 
                 <!-- Kart 2 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
                   <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Sanayi kuruluşları ve üreticiler" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Sanayi+ve+Uretim'" class="w-full h-44 object-cover" />
-                  <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="text-lg font-bold text-brand-dark mb-2">Sanayi kuruluşları ve üreticiler</h3>
-                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ürün ve süreç geliştirme, makine-teçhizat yatırımı, yeşil dönüşüm ve ihracat projeleri.</p>
-                    <div class="mt-auto pt-4 border-t border-brand-border/70">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Sanayi kuruluşları ve üreticiler</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ürün ve süreç geliştirme, makine-teçhizat yatırımı, yeşil dönüşüm ve ihracat projeleri.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
                       <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'kosgeb')" class="text-left hover:underline">KOSGEB &rarr;</button>
@@ -2282,12 +2291,12 @@
                 </div>
 
                 <!-- Kart 3 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Teknokentler ve Ar-Ge merkezleri" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Ar-Ge+Merkezleri'" class="w-full h-44 object-cover" />
-                  <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="text-lg font-bold text-brand-dark mb-2">Teknokentler ve Ar-Ge merkezleri</h3>
-                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ar-Ge ve Tasarım Merkezi kuruluşu ve belgelendirme, teknokent avantajları ve kurumsal kapasite.</p>
-                    <div class="mt-auto pt-4 border-t border-brand-border/70">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Teknokentler ve Ar-Ge merkezleri</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ar-Ge ve Tasarım Merkezi kuruluşu ve belgelendirme, teknokent avantajları ve kurumsal kapasite.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
                       <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'arge-tasarim-merkezi')" class="text-left hover:underline">Ar-Ge ve Tasarım Merkezi &rarr;</button>
