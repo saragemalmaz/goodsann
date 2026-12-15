@@ -592,9 +592,8 @@
         benefits: { rate: '%60 – %80', limit: '20 Milyon TL\'ye Kadar', duration: '12 – 36 Ay', who: 'KOBİ ve Yeni Girişimciler', period: 'Sürekli / Çağrı Bazlı' },
         criteria: [
           'KOSGEB veri tabanına kayıtlı ve güncel KOBİ beyannamesine sahip olmak',
-          'İmalat, yazılım veya teknoloji tabanlı NACE kodlarında faaliyet göstermek',
-          'Yatırım, makine-teçhizat veya ticarileşme odaklı somut iş planı sunmak',
-          'SGK ve vergi borcu yapılandırma/temizlik şartlarını sağlamak'
+          'Çağrı konusunda uygun NACE kodu faaliyet alanına sahip olmak',
+          'SGK ve vergi borcu bulunmaması şartını sağlamak'
         ],
         programGroups: [
           {
@@ -722,7 +721,7 @@
  "tubitak": {
   "benefits": {
    "rate": "%75 (KOBİ) / %60 (büyük ölçekli)",
-   "limit": "Programa göre; 1501'de limitsiz",
+   "limit": "Üst limit çağrıya ve programa göre değişkenlik gösterir",
    "duration": "12 – 36 Ay",
    "period": "Sürekli veya çağrı bazlı"
   },
@@ -2519,7 +2518,7 @@
                     </div>
                   </div>
 
-                  ${s.slug !== 'tekmer' ? `
+                  ${!['tekmer','kosgeb'].includes(s.slug) ? `
                   <!-- Örnek Faydalar Kutusu -->
                   <div class="lg:col-span-5 bg-brand-bg rounded-xl border border-brand-border p-5">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-3">ÖRNEK FAYDALAR</span>
@@ -2623,7 +2622,7 @@
           <!-- Uygunluk & Örnek Faydalar -->
           <section id="detay-uygunluk" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div class="${s.slug === 'tekmer' ? 'lg:col-span-12' : 'lg:col-span-7'} space-y-4">
+              <div class="${['tekmer','kosgeb'].includes(s.slug) ? 'lg:col-span-12' : 'lg:col-span-7'} space-y-4">
                 <h2 class="text-2xl font-bold text-brand-dark">Bu destek size uygun mu?</h2>
                 <ul class="space-y-3 pt-2">
                   ${s.criteria.map(c => `
@@ -2639,7 +2638,7 @@
                 </ul>
                 <p class="text-xs text-brand-muted pt-2">Çoğu maddeye uyuyorsanız güçlü bir adaysınız. Emin değilseniz projenizi birlikte değerlendirelim.</p>
               </div>
-              ${s.slug !== 'tekmer' ? `
+              ${!['tekmer','kosgeb'].includes(s.slug) ? `
               <div class="lg:col-span-5 bg-brand-bg rounded-2xl border border-brand-border p-6">
                 <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-4">ÖRNEK FAYDALAR</span>
                 <dl class="space-y-3 text-sm">
