@@ -242,7 +242,6 @@
             </button>
             <div class="nav-dropdown absolute left-0 top-full pt-2 w-56 z-50">
               <div class="bg-white rounded-2xl shadow-dropdown border border-brand-border p-2 space-y-0.5">
-                <a href="#aktiviteler" onclick="navigateToActivities('Etkinlik'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Etkinlikler</a>
                 <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Eğitimler</a>
                 <a href="#aktiviteler" onclick="navigateTo('blog'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Blog Yazıları</a>
               </div>
@@ -290,7 +289,6 @@
           <div class="pt-1">
             <a href="#aktiviteler" onclick="navigateToActivities('Tümü'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Aktiviteler</a>
             <div class="pl-5 pr-2 py-1 space-y-1 border-l-2 border-brand-border ml-4">
-              <a href="#aktiviteler" onclick="navigateToActivities('Etkinlik'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Etkinlikler</a>
               <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Eğitimler</a>
               <a href="#aktiviteler" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Blog Yazıları</a>
             </div>
@@ -1797,20 +1795,7 @@
     /* -----------------------------------------------------------
        5. AKTİVİTELER VERİSİ
     ------------------------------------------------------------ */
-    const activitiesData = [
-      {
-        id: 'act-1',
-        category: 'Etkinlik',
-        tag: 'TÜBİTAK',
-        title: 'TÜBİTAK 1832 Sanayide Yeşil Dönüşüm Çağrısı Bilgilendirme Semineri',
-        summary: 'Sanayi kuruluşları için yeşil dönüşüm proje kurgusu, bütçe planlaması ve değerlendirme kriterlerini uygulamalı örneklerle ele alıyoruz.',
-        date: '18.12.2026',
-        meta: 'Online (Zoom)',
-        actionLabel: 'Kayıt ol',
-        image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
-        content: 'Bu çevrimiçi seminerde TÜBİTAK 1832 çağrısının başvuru koşulları, uygun harcama kalemleri, karbon ayak izi azaltım metrikleri ve hakem değerlendirme sürecinde dikkat edilmesi gereken kritik noktalar Sara Gemalmaz, PMP® tarafından aktarılacaktır.'
-      }
-    ];
+    const activitiesData = [];
 
 
     /* -----------------------------------------------------------
@@ -2472,37 +2457,6 @@
             </div>
           </section>
 
-          <!-- SON AKTİVİTELER -->
-          <section class="py-18 lg:py-24 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
-                <div>
-                  <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">GÜNCEL</span>
-                  <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Son aktiviteler</h2>
-                </div>
-                <button type="button" onclick="navigateTo('aktiviteler')" class="text-sm font-semibold text-brand-blue hover:text-brand-blueHover">
-                  Tüm aktiviteler &rarr;
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-                ${activitiesData.slice(0, 3).map(act => `
-                  <article onclick="openActivityModal('${act.id}')" class="group cursor-pointer bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col">
-                    <img src="${act.image}" alt="${act.title}" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=%C4%B0NOMAX'" class="w-full h-44 object-cover" />
-                    <div class="p-5 flex-1 flex flex-col">
-                      <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-full bg-brand-dark text-white text-[11px] font-semibold">${act.category}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-blue text-[11px] font-semibold">${act.tag}</span>
-                      </div>
-                      <h3 class="text-base font-bold text-brand-dark group-hover:text-brand-blue transition-colors mb-2 line-clamp-2">${act.title}</h3>
-                      <p class="text-xs text-brand-muted mt-auto pt-3 border-t border-brand-border/60">${act.date} • ${act.meta}</p>
-                    </div>
-                  </article>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-
           <!-- ALT CTA BANNER -->
           ${renderBottomCtaBanner('Projeniz hangi desteğe uygun?')}
         </div>
@@ -3040,18 +2994,10 @@
 
     // --- 5. AKTİVİTELER ---
     function renderActivitiesPage() {
-      const categories = ['Tümü', 'Etkinlik', 'Eğitimler'];
-      const showEvents = activeActivityFilter !== 'Eğitimler';
-      const showTrainings = activeActivityFilter !== 'Etkinlik';
-      const filtered = activeActivityFilter === 'Tümü'
-        ? activitiesData
-        : activitiesData.filter(a => a.category === activeActivityFilter);
       const trainingsHtml = `
           <section id="egitimler" class="scroll-mt-24 py-14 bg-brand-bg border-t border-brand-border">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">EĞİTİMLER</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Verdiğimiz eğitimler</h2>
-              <p class="text-brand-muted mt-3 mb-8 max-w-2xl">Teknoparklar, sanayi odaları ve kurumlarda verdiğimiz Ar-Ge, hibe ve teşvik eğitimleri. Büyütmek için posterlere tıklayın.</p>
+              <p class="text-brand-muted mb-8 max-w-2xl">Teknoparklar, sanayi odaları ve kurumlarda verdiğimiz Ar-Ge, hibe ve teşvik eğitimleri. Büyütmek için posterlere tıklayın.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 ${trainingsData.map((t, i) => `
                   <article class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover transition-all flex flex-col">
@@ -3074,46 +3020,11 @@
           <section class="bg-brand-bg border-b border-brand-border py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">AKTİVİTELER</span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Etkinlik ve eğitimlerimiz</h1>
-              <p class="text-brand-muted mt-3 max-w-2xl">Yaklaşan etkinliklerimiz ve geçmiş eğitimlerimiz.</p>
-
-              <!-- Kategori Filtre Sekmeleri -->
-              <div class="flex flex-wrap gap-2 mt-8">
-                ${categories.map(cat => `
-                  <button type="button" onclick="filterActivities('${cat}')"
-                          class="px-4 py-2 rounded-full text-xs font-semibold transition-all ${activeActivityFilter === cat ? 'bg-brand-dark text-white shadow-sm' : 'bg-white border border-brand-border text-brand-slate hover:border-brand-blue hover:text-brand-blue'}">
-                    ${cat}
-                  </button>
-                `).join('')}
-              </div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Eğitimlerimiz</h1>
             </div>
           </section>
 
-          ${showEvents ? `<section class="py-14 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                ${filtered.map(act => `
-                  <article class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover transition-all flex flex-col">
-                    <img src="${act.image}" alt="${act.title}" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=%C4%B0NOMAX'" class="w-full h-44 object-cover cursor-pointer" onclick="openActivityModal('${act.id}')" />
-                    <div class="p-6 flex-1 flex flex-col">
-                      <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-full bg-brand-dark text-white text-[11px] font-semibold">${act.category}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-blue text-[11px] font-semibold">${act.tag}</span>
-                      </div>
-                      <h2 onclick="openActivityModal('${act.id}')" class="text-base font-bold text-brand-dark hover:text-brand-blue cursor-pointer mb-2">${act.title}</h2>
-                      <p class="text-sm text-brand-muted leading-relaxed mb-4 flex-1">${act.summary}</p>
-                      <div class="text-xs text-brand-muted pb-4 border-b border-brand-border/70">${act.date} • ${act.meta}</div>
-                      <div class="pt-4 flex items-center justify-between text-xs font-semibold">
-                        <button type="button" onclick="openActivityModal('${act.id}')" class="text-brand-blue hover:underline">${act.actionLabel} &rarr;</button>
-                        <button type="button" onclick="shareOnLinkedIn('${act.title.replace(/'/g, '')}')" class="text-brand-muted hover:text-brand-dark">LinkedIn'de paylaş</button>
-                      </div>
-                    </div>
-                  </article>
-                `).join('')}
-              </div>
-            </div>
-          </section>` : ''}
-          ${showTrainings ? trainingsHtml : ''}
+          ${trainingsHtml}
         </div>
       `;
     }
