@@ -479,7 +479,7 @@
         title: 'Kalkınma Ajansı Mali Destek Programı',
         eligibility: 'Bölgesel Üreticiler & Teknoloji Firmaları • %50 - %75 Hibe',
         deadline: '08.01.2027',
-        serviceSlug: 'yatirim-bolgesel',
+        serviceSlug: 'kalkinma-ajansi',
         summary: 'Bölgesel kalkınmayı hızlandıran makine-teçhizat, dijitalleşme ve katma değerli üretim altyapısı projelerine yönelik hibe çağrısı.'
       }
     ];
@@ -1175,6 +1175,450 @@
     }
 
     /* -----------------------------------------------------------
+       3C. 11 HİZMET YAPISI (yeniden düzenleme)
+    ------------------------------------------------------------ */
+    (function () {
+      const cfg = {
+ "order": [
+  "tubitak",
+  "kosgeb",
+  "arge-tasarim-merkezi",
+  "tekmer",
+  "teknoparklar",
+  "yatirim-bolgesel",
+  "ihracat",
+  "dijital-donusum",
+  "uluslararasi",
+  "ipard",
+  "kalkinma-ajansi"
+ ],
+ "names": {
+  "tubitak": "TÜBİTAK",
+  "kosgeb": "KOSGEB",
+  "arge-tasarim-merkezi": "Ar-Ge ve Tasarım Merkezi",
+  "yatirim-bolgesel": "Yatırım ve Bölgesel Destekler",
+  "ihracat": "İhracat Destekleri",
+  "dijital-donusum": "Dijital Dönüşüm Destekleri",
+  "uluslararasi": "Uluslararası Programlar"
+ },
+ "titles": {
+  "yatirim-bolgesel": "Yatırım ve Bölgesel Destekler",
+  "ihracat": "İhracat Destekleri",
+  "dijital-donusum": "Dijital Dönüşüm Destekleri",
+  "uluslararasi": "Uluslararası Programlar",
+  "ipard": "IPARD Destekleri (TKDK dahil)",
+  "kalkinma-ajansi": "Kalkınma Ajansı Destekleri",
+  "teknoparklar": "Teknopark (Teknokent) Destekleri",
+  "tekmer": "TEKMER Destekleri"
+ },
+ "short": {
+  "yatirim-bolgesel": "Yatırım Teşvik Belgesi ve Teknoloji Odaklı Sanayi Hamlesi (HAMLE).",
+  "dijital-donusum": "Sanayi Bakanlığı ve KOSGEB dijital dönüşüm programları ile UDHAM Ar-Ge destekleri.",
+  "kosgeb": "Girişimcilik, yeşil sanayi, dijital dönüşüm, TEKNOYATIRIM ve stratejik ürün destekleri."
+ },
+ "full": {
+  "yatirim-bolgesel": "Makine-teçhizat ve tesis yatırımları için Yatırım Teşvik Belgesi ve Ar-Ge ile yatırım teşviklerini tek pencereden sunan Teknoloji Odaklı Sanayi Hamlesi (HAMLE) programı.",
+  "dijital-donusum": "KOBİ'ler ve sanayi kuruluşları için Sanayi ve Teknoloji Bakanlığı ile KOSGEB dijital dönüşüm programları; ulaştırma, denizcilik ve haberleşme alanında UDHAM Ar-Ge destekleri.",
+  "kosgeb": "KOBİ'ler ve girişimciler için girişimcilik, yeşil sanayi, dijital dönüşüm, YÖNDE, teknolojik ürün yatırımı (TEKNOYATIRIM) ve stratejik ürün destek programlarında başvuru ve süreç yönetimi."
+ },
+ "tags": {
+  "yatirim-bolgesel": [
+   "Yatırım Teşvik",
+   "HAMLE"
+  ],
+  "kosgeb": [
+   "Girişimci",
+   "Yeşil Sanayi",
+   "Dijital Dönüşüm",
+   "TEKNOYATIRIM",
+   "Stratejik Ürün"
+  ],
+  "dijital-donusum": [
+   "Sanayi Bakanlığı Dijital Dönüşüm",
+   "KOSGEB KOBİ Dijital Dönüşüm",
+   "UDHAM"
+  ]
+ },
+ "new": {
+  "tekmer": {
+   "image": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "accent": "bg-lime-600/90 text-white",
+   "name": "TEKMER",
+   "shortDesc": "Teknoloji Geliştirme Merkezlerinde (TEKMER) girişimler için KOSGEB destekleri.",
+   "fullDesc": "KOSGEB TEKMER Destek Programı kapsamında mobilya-donanım, ortak kullanım makine-yazılım, personel, eğitim-danışmanlık ve kapasite geliştirme giderlerinin desteklenmesi; TEKMER'de yer alan girişimler için başvuru ve süreç yönetimi.",
+   "tags": [
+    "TEKMER",
+    "KOSGEB",
+    "Teknogirişim"
+   ],
+   "benefits": {
+    "rate": "%75",
+    "limit": "Kalem bazlı, 4 Milyon TL'ye kadar",
+    "duration": "Program bazlı",
+    "who": "TEKMER'ler ve TEKMER'deki girişimler",
+    "period": "Çağrı bazlı"
+   },
+   "criteria": [
+    "TEKMER olarak kurulmak veya TEKMER bünyesinde faaliyet göstermek",
+    "Ortak kullanıma yönelik makine-teçhizat, yazılım veya kapasite geliştirme ihtiyacı",
+    "Kapasite geliştirmede işliklerde %70 doluluk ve 200 m² ek alan şartını sağlamak"
+   ],
+   "groups": []
+  },
+  "teknoparklar": {
+   "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+   "accent": "bg-sky-600/90 text-white",
+   "name": "Teknoparklar",
+   "shortDesc": "4691 sayılı Kanun kapsamında teknopark vergi ve sigorta avantajları.",
+   "fullDesc": "4691 sayılı Kanun kapsamındaki Teknoloji Geliştirme Bölgeleri; Ar-Ge, yazılım ve tasarım faaliyetleri için gelir ve kurumlar vergisi istisnası, personel vergi muafiyeti ve SGK desteği sunar. Teknopark uyumluluk analizinden sürdürmeye kadar süreç danışmanlığı veriyoruz.",
+   "tags": [
+    "Teknopark",
+    "4691 Sayılı Kanun",
+    "Vergi Muafiyeti"
+   ],
+   "benefits": {
+    "rate": "%100 Vergi istisnası, %50 SGK",
+    "limit": "Sürekli avantaj (31.12.2028'e kadar)",
+    "duration": "Sürekli",
+    "who": "Ar-Ge, yazılım ve tasarım faaliyetleri yürüten firmalar",
+    "period": "Sürekli"
+   },
+   "criteria": [
+    "Ar-Ge, yazılım veya tasarım faaliyetlerini bölge içinde yürütmek",
+    "Faaliyetleri Ar-Ge projesi olarak yapılandırabilmek",
+    "Proje bazında belgelendirme ve aylık raporlama disiplinini sürdürebilmek"
+   ],
+   "groups": []
+  },
+  "ipard": {
+   "image": "https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "accent": "bg-green-600/90 text-white",
+   "name": "IPARD Destekleri (TKDK dahil)",
+   "shortDesc": "TKDK IPARD III programı: tarım, gıda işleme ve kırsal kalkınma hibeleri.",
+   "fullDesc": "Tarım ve Kırsal Kalkınmayı Destekleme Kurumu (TKDK) aracılığıyla yürütülen AB destekli IPARD III programı; tarım, gıda işleme ve kırsal kalkınma yatırımları için hibe desteği.",
+   "tags": [
+    "TKDK",
+    "IPARD III",
+    "Tarım",
+    "Gıda İşleme"
+   ],
+   "benefits": {
+    "rate": "%50 – %70",
+    "limit": "Çağrı bazlı",
+    "duration": "Çağrı bazlı",
+    "who": "Tarım, gıda işleme ve kırsal yatırımcılar",
+    "period": "Çağrı bazlı"
+   },
+   "criteria": [
+    "Tarım, gıda işleme veya kırsal kalkınma alanında yatırım planlamak",
+    "Yatırımın TKDK çağrı duyurusundaki kapsam ve şartlara uygun olması"
+   ],
+   "groups": []
+  },
+  "kalkinma-ajansi": {
+   "image": "https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "accent": "bg-orange-500/95 text-white",
+   "name": "Kalkınma Ajansı Destekleri",
+   "shortDesc": "26 kalkınma ajansının bölgesel mali ve teknik destek programları.",
+   "fullDesc": "Ülke genelinde 26 Düzey 2 bölgesinde faaliyet gösteren 26 kalkınma ajansı, bölgesel rekabetçiliği artırmak için teknik ve mali destek programları yürütür. Güncel çağrı duyuruları ka.gov.tr/destekler adresinden takip edilir.",
+   "tags": [
+    "Kalkınma Ajansı",
+    "Mali Destek",
+    "Teknik Destek"
+   ],
+   "benefits": {
+    "rate": "%50 – %75 Hibe",
+    "limit": "Çağrı bazlı",
+    "duration": "Çağrı bazlı",
+    "who": "Bölgesel üreticiler ve teknoloji firmaları",
+    "period": "Çağrı bazlı"
+   },
+   "criteria": [
+    "Faaliyet veya yatırımın ilgili ajansın bölgesinde yürütülmesi",
+    "Projenin çağrı duyurusundaki öncelik ve kapsamla uyumlu olması",
+    "Eş finansman ve mali yeterlilik şartlarını sağlayabilmek"
+   ],
+   "groups": [
+    {
+     "groupName": "26 Düzey 2 Bölgesi (İBBS)",
+     "items": [
+      {
+       "code": "TR10",
+       "name": "İstanbul Bölgesi",
+       "desc": "İstanbul",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR21",
+       "name": "Batı Marmara Bölgesi",
+       "desc": "Tekirdağ, Edirne, Kırklareli",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR22",
+       "name": "Batı Marmara Bölgesi",
+       "desc": "Balıkesir, Çanakkale",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR31",
+       "name": "Ege Bölgesi",
+       "desc": "İzmir",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR32",
+       "name": "Ege Bölgesi",
+       "desc": "Aydın, Denizli, Muğla",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR33",
+       "name": "Ege Bölgesi",
+       "desc": "Manisa, Afyonkarahisar, Kütahya, Uşak",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR41",
+       "name": "Doğu Marmara Bölgesi",
+       "desc": "Bursa, Eskişehir, Bilecik",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR42",
+       "name": "Doğu Marmara Bölgesi",
+       "desc": "Kocaeli, Sakarya, Düzce, Bolu, Yalova",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR51",
+       "name": "Batı Anadolu Bölgesi",
+       "desc": "Ankara",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR52",
+       "name": "Batı Anadolu Bölgesi",
+       "desc": "Konya, Karaman",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR61",
+       "name": "Akdeniz Bölgesi",
+       "desc": "Antalya, Isparta, Burdur",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR62",
+       "name": "Akdeniz Bölgesi",
+       "desc": "Adana, Mersin",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR63",
+       "name": "Akdeniz Bölgesi",
+       "desc": "Hatay, Kahramanmaraş, Osmaniye",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR71",
+       "name": "Orta Anadolu Bölgesi",
+       "desc": "Kırıkkale, Aksaray, Niğde, Nevşehir, Kırşehir",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR72",
+       "name": "Orta Anadolu Bölgesi",
+       "desc": "Kayseri, Sivas, Yozgat",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR81",
+       "name": "Batı Karadeniz Bölgesi",
+       "desc": "Zonguldak, Karabük, Bartın",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR82",
+       "name": "Batı Karadeniz Bölgesi",
+       "desc": "Kastamonu, Çankırı, Sinop",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR83",
+       "name": "Batı Karadeniz Bölgesi",
+       "desc": "Samsun, Tokat, Çorum, Amasya",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TR90",
+       "name": "Doğu Karadeniz Bölgesi",
+       "desc": "Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRA1",
+       "name": "Kuzeydoğu Anadolu Bölgesi",
+       "desc": "Erzurum, Erzincan, Bayburt",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRA2",
+       "name": "Kuzeydoğu Anadolu Bölgesi",
+       "desc": "Ağrı, Kars, Iğdır, Ardahan",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRB1",
+       "name": "Ortadoğu Anadolu Bölgesi",
+       "desc": "Malatya, Elazığ, Bingöl, Tunceli",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRB2",
+       "name": "Ortadoğu Anadolu Bölgesi",
+       "desc": "Van, Muş, Bitlis, Hakkâri",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRC1",
+       "name": "Güneydoğu Anadolu Bölgesi",
+       "desc": "Gaziantep, Adıyaman, Kilis",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRC2",
+       "name": "Güneydoğu Anadolu Bölgesi",
+       "desc": "Şanlıurfa, Diyarbakır",
+       "rate": "Ajans çağrılarına göre"
+      },
+      {
+       "code": "TRC3",
+       "name": "Güneydoğu Anadolu Bölgesi",
+       "desc": "Mardin, Batman, Şırnak, Siirt",
+       "rate": "Ajans çağrılarına göre"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "move": [
+  {
+   "from": "kosgeb",
+   "code": "TEKMER",
+   "to": "tekmer"
+  },
+  {
+   "from": "yatirim-bolgesel",
+   "code": "Teknokent",
+   "to": "teknoparklar"
+  },
+  {
+   "from": "yatirim-bolgesel",
+   "code": "IPARD",
+   "to": "ipard"
+  },
+  {
+   "from": "yatirim-bolgesel",
+   "code": "KA",
+   "to": "kalkinma-ajansi"
+  }
+ ],
+ "extraGroups": {
+  "teknoparklar": [
+   {
+    "groupName": "Teknokent ve Ar-Ge Merkezi Karşılaştırması",
+    "items": [
+     {
+      "code": "Kıyas",
+      "name": "Personel gelir vergisi",
+      "desc": "Teknokent: %100 istisna  |  Ar-Ge Merkezi (en az 15 TZE): Doktora %95 / Y. Lisans %90 / Lisans %80",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "SGK işveren hissesi",
+      "desc": "Teknokent: %50  |  Ar-Ge Merkezi (en az 15 TZE): %50",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "Gelir ve kurumlar vergisi",
+      "desc": "Teknokent: Kazancın %100'ü istisna  |  Ar-Ge Merkezi (en az 15 TZE): İstisna yok (Ar-Ge indirimi uygulanır)",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "Ar-Ge indirimi",
+      "desc": "Teknokent: Yok  |  Ar-Ge Merkezi (en az 15 TZE): Harcamaların %100'ü matrahtan indirilir",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "Satıştan doğan KDV",
+      "desc": "Teknokent: Yazılım projelerinde %100 istisna  |  Ar-Ge Merkezi (en az 15 TZE): İstisna yok",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "Makine-teçhizat KDV",
+      "desc": "Teknokent: %100 istisna  |  Ar-Ge Merkezi (en az 15 TZE): %100 istisna",
+      "rate": "Karşılaştırma"
+     },
+     {
+      "code": "Kıyas",
+      "name": "Gümrük ve damga vergisi",
+      "desc": "Teknokent: %100 istisna  |  Ar-Ge Merkezi (en az 15 TZE): %100 istisna",
+      "rate": "Karşılaştırma"
+     }
+    ]
+   }
+  ]
+ },
+ "ourServices": {
+  "teknoparklar": "yatirim-bolgesel:1"
+ }
+};
+      const by = slug => servicesData.find(s => s.slug === slug);
+      // Yeni hizmetler
+      Object.entries(cfg.new).forEach(([slug, n]) => {
+        servicesData.push({ slug, num: '', name: n.name, image: n.image, accent: n.accent, shortDesc: n.shortDesc, fullDesc: n.fullDesc, tags: n.tags, benefits: n.benefits, criteria: n.criteria, programGroups: n.groups });
+      });
+      // Programları ilgili hizmete taşı
+      cfg.move.forEach(m => {
+        const src = by(m.from), dst = by(m.to);
+        src.programGroups.forEach(g => {
+          const i = g.items.findIndex(it => it.code === m.code);
+          if (i >= 0) {
+            const [it] = g.items.splice(i, 1);
+            let dg = dst.programGroups.find(x => x.groupName === g.groupName);
+            if (!dg) { dg = { groupName: m.to === 'tekmer' ? 'TEKMER Destek Kalemleri' : m.to === 'teknoparklar' ? 'Teknopark Vergi ve Sigorta Avantajları' : m.to === 'ipard' ? 'TKDK IPARD Programı' : 'Kalkınma Ajansı Destekleri', items: [] }; dst.programGroups.splice(0, 0, dg); }
+            dg.items.push(it);
+          }
+        });
+        src.programGroups = src.programGroups.filter(g => g.items.length);
+      });
+      Object.entries(cfg.extraGroups).forEach(([slug, groups]) => by(slug).programGroups.push(...groups));
+      // Teknokent hizmetleri (Yatırım sayfasından Teknoparklar sayfasına)
+      const yat = by('yatirim-bolgesel');
+      const tk = yat.ourServices.findIndex(o => o.title.startsWith('Teknokent'));
+      if (tk >= 0) by('teknoparklar').ourServices = yat.ourServices.splice(tk, 1);
+      // TEKMER sayfasında hizmet yok; kapsam bilgisi gösterilir
+      Object.entries(cfg.names).forEach(([k, v]) => { by(k).name = v; });
+      Object.entries(cfg.short).forEach(([k, v]) => { by(k).shortDesc = v; });
+      Object.entries(cfg.full).forEach(([k, v]) => { by(k).fullDesc = v; });
+      Object.entries(cfg.tags).forEach(([k, v]) => { by(k).tags = v; });
+      Object.entries(cfg.titles).forEach(([k, v]) => { by(k).title = v; });
+      by('yatirim-bolgesel').benefits = { rate: 'KDV & Gümrük Muafiyeti, Vergi İndirimi', limit: 'Yatırım tutarına göre', duration: '24 – 48 Ay', who: 'Sanayi, teknoloji ve imalat firmaları', period: 'Sürekli' };
+      by('dijital-donusum').benefits = Object.assign({}, by('dijital-donusum').benefits, { rate: '5. Bölge teşviki / Kredi', limit: '1 – 20 Milyon TL kredi (KOSGEB)' });
+      // Sıralama ve numaralandırma
+      const ordered = cfg.order.map(by);
+      servicesData.length = 0;
+      ordered.forEach((s, i) => { s.num = String(i + 1).padStart(2, '0'); servicesData.push(s); });
+    })();
+
+    /* -----------------------------------------------------------
        4. ÇÖZÜM ORTAKLARI HİZMETLERİ (9 ADET)
     ------------------------------------------------------------ */
     const partnerServices = [
@@ -1785,7 +2229,8 @@
                       <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'arge-tasarim-merkezi')" class="text-left hover:underline">Ar-Ge ve Tasarım Merkezi &rarr;</button>
-                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'yatirim-bolgesel')" class="text-left hover:underline">Yatırım ve bölgesel destekler &rarr;</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'teknoparklar')" class="text-left hover:underline">Teknoparklar &rarr;</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'tekmer')" class="text-left hover:underline">TEKMER &rarr;</button>
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK &rarr;</button>
                       </div>
                     </div>
@@ -1811,7 +2256,7 @@
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
                 ${servicesData.map(s => `
                   <div onclick="navigateTo('hizmet-detay', null, '${s.slug}')"
-                       class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ${s.num === '07' ? 'md:col-span-2 lg:col-span-3 lg:min-h-[260px]' : ''}">
+                       class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ${s.num === '11' ? 'md:col-span-2 lg:col-span-2' : ''}">
                     <!-- Renkli Stok Arka Plan Görseli -->
                     <img src="${s.image}" alt="${s.name}"
                          onerror="this.onerror=null; this.src='https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1000';"
@@ -1832,7 +2277,7 @@
                     </div>
 
                     <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
-                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65 ${s.num === '07' ? 'lg:max-w-2xl' : ''}">
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
                       <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">${s.name}</h3>
                       <p class="text-sm text-white/85 leading-relaxed mb-3.5">${s.shortDesc}</p>
                       <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
@@ -1963,7 +2408,7 @@
             </div>
           </section>
 
-          <!-- 7 Detaylı Hizmet Kartı -->
+          <!-- Detaylı Hizmet Kartları -->
           <section class="py-16 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
               ${servicesData.map(s => `
@@ -2064,7 +2509,7 @@
               </div>
 
               <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">DESTEK ALANI ${s.num}</span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">${s.name} Destekleri</h1>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">${s.title || (s.name + ' Destekleri')}</h1>
               <p class="text-brand-muted mt-4 max-w-3xl leading-relaxed">${s.fullDesc}</p>
               <div class="mt-7">
                 <button type="button" onclick="goToContactWithService('${s.name}')"
