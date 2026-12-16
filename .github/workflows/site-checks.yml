@@ -1,0 +1,163 @@
+# Daily site checks
+#
+# Every morning: looks at whether the site changed since the last tested commit on main.
+# If it did, runs the full set of automatic checks from the website audit (accessibility,
+# UX, UI, code, performance, SEO, links) and writes a report to the run's summary page.
+#
+# The run fails, and opens or updates a GitHub issue, only when a criterion that passed
+# before now fails (a regression). Criteria that already failed on 7 December 2026 are
+# listed in tests/known-failures.json: they are reported but do not fail the run.
+#
+# Run it by hand: Actions > Daily site checks > Run workflow (tick "force" to test even
+# without changes). Details in tests/README.md.
+name: Daily site checks
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # 04:00 UTC = 07:00 in Turkey
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run every check even if the site has not changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: site-checks
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    name: Did the site change?
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: diff
+        name: Compare with the last tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          if [ "${FORCE:-false}" = "true" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Forced run: testing $(git rev-parse --short HEAD)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # The last commit the full checks ran on: the newest earlier run of this workflow
+          # whose "checks" job actually ran (passed or failed).
+          last=""
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site-checks.yml/runs?branch=main&status=completed&per_page=30" \
+            --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\") | \"\(.id) \(.head_sha)\"" || true)
+          while read -r id sha; do
+            [ -z "${id:-}" ] && continue
+            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+              --jq '[.jobs[] | select(.name == "Run all checks" and (.conclusion == "success" or .conclusion == "failure"))] | length')
+            if [ "$ran" -gt 0 ]; then last="$sha"; break; fi
+          done <<< "$runs"
+
+          if [ -z "$last" ]; then
+            changed=true; why="No earlier tested run found, so this is the first full run."
+          elif ! git cat-file -e "${last}^{commit}" 2>/dev/null; then
+            changed=true; why="The last tested commit ${last:0:7} is no longer in the history."
+          else
+            # Documentation-only edits don't count as site changes.
+            files=$(git diff --name-only "$last" HEAD -- . ':!*.md' ':!.gitignore' | head -n 30 | tr '\n' ' ' || true)
+            if [ -n "$files" ]; then
+              changed=true; why="Changed since ${last:0:7}: $files"
+            else
+              changed=false; why="No site changes since ${last:0:7}, the last tested commit. Nothing to do today."
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "$why" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  checks:
+    name: Run all checks
+    needs: changes
+    if: needs.changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Build check (C6)
+        run: tests/build-check.sh
+
+      - name: Install test tools
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Serve the site locally
+        run: |
+          nohup python3 -m http.server 4173 --directory "$GITHUB_WORKSPACE" > /tmp/server.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 0.5; done
+
+      - name: File checks
+        working-directory: tests
+        continue-on-error: true
+        run: node static-checks.mjs
+
+      - name: Browser checks (Playwright + axe)
+        working-directory: tests
+        continue-on-error: true
+        run: npx playwright test
+
+      - name: Lighthouse
+        working-directory: tests
+        continue-on-error: true
+        run: node lighthouse.mjs
+
+      - name: Link check
+        working-directory: tests
+        continue-on-error: true
+        run: node link-check.mjs
+
+      - name: Report
+        id: report
+        working-directory: tests
+        run: node report.mjs
+
+      - name: Save results, screenshots and Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-results
+          path: tests/results
+          retention-days: 30
+
+      - name: Open or update an issue for new failures
+        if: failure() && steps.report.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Daily site checks: new failures"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo "Run: $run_url (results and screenshots are attached to the run)"; echo; head -c 60000 tests/results/report.md; } > /tmp/issue.md
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body-file /tmp/issue.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file /tmp/issue.md
+          fi

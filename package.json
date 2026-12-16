@@ -1,0 +1,14 @@
+{
+  "name": "goodsan",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:css && npm run build:pages",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "build:pages": "node scripts/build-pages.js",
+    "watch": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
+    "preview": "npm run build && python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

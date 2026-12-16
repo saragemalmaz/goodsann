@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arifarinmis.github.io/goodsan/sitemap.xml

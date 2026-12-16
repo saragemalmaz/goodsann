@@ -1,0 +1,19 @@
+{
+  "_about": "Criteria that failed on the first run (7 December 2026). They are reported but do not fail the run. When one is fixed, the run says so: remove it here. Any criterion NOT listed that fails is a regression and fails the run.",
+  "known": [
+    "A4",
+    "A5",
+    "A6",
+    "A8",
+    "U1",
+    "U5",
+    "U6",
+    "U7",
+    "V5",
+    "V6",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ]
+}

@@ -208,7 +208,7 @@ function navigateToBlogPost(slug) {
 }
 
 function blogCopyLink(slug, btn) {
-  var url = location.origin + location.pathname + "#blog/" + slug;
+  var url = new URL("blog/" + slug + "/", document.baseURI).href;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(function () { btn.textContent = "Bağlantı kopyalandı"; }, function () { btn.textContent = url; });
   } else {
@@ -269,7 +269,7 @@ function renderBlogPostPage(slug) {
     "<article>" + blogBody(p.body) + "</article>" +
     '<p class="mt-10 text-sm text-brand-muted">Bu yazı, Sanayi Gazetesi’nde ' + blogEsc(p.sourceDate) + ' tarihinde yayımlanan köşe yazısından uyarlanmıştır. <a href="' + p.sourceUrl + '" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-blue">Orijinalini okuyun</a></p>' +
     '<div class="mt-8 flex items-center gap-4 rounded-2xl border border-brand-border p-5">' +
-    '<img src="sara-gemalmaz.jpg" alt="Sara Gemalmaz, PMP®" class="w-16 h-16 rounded-full object-cover object-top shrink-0" />' +
+    '<img src="assets/people/sara-gemalmaz.jpg" alt="Sara Gemalmaz, PMP®" class="w-16 h-16 rounded-full object-cover object-top shrink-0" />' +
     '<div><div class="font-bold text-brand-dark">Sara Gemalmaz, PMP®</div><div class="text-sm text-brand-muted mt-0.5">ArGe Proje Yönetimi ve Hibe Teşvik Danışmanı</div></div></div>' +
     '<div class="mt-8 rounded-2xl bg-brand-dark text-white p-6 sm:p-8">' +
     '<h3 class="text-xl font-bold">Kendi firmanız için net bir yol haritası mı arıyorsunuz?</h3>' +

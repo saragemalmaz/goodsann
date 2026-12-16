@@ -1,0 +1,21 @@
+{
+  "name": "goodsan-site-checks",
+  "private": true,
+  "type": "module",
+  "description": "Automatic accessibility, UX, UI and code checks for the GOODSAN site. Run by .github/workflows/site-checks.yml.",
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --directory ..",
+    "static": "node static-checks.mjs",
+    "browser": "playwright test",
+    "lighthouse": "node lighthouse.mjs",
+    "links": "node link-check.mjs",
+    "report": "node report.mjs",
+    "all": "node static-checks.mjs; playwright test; node lighthouse.mjs; node link-check.mjs; node report.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2"
+  }
+}

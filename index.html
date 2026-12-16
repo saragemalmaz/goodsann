@@ -2,51 +2,65 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
+  <!-- Sayfanın site köküne göre konumu (build betiği doldurur) -->
+  <base href="./" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>İNOMAX | Ar-Ge, Hibe ve Teşvik Danışmanlığı</title>
   <meta name="description" content="İNOMAX Ar-Ge Danışmanlık: TÜBİTAK, KOSGEB, uluslararası programlar, yatırım teşvikleri ve ihracat desteklerinde uçtan uca kurumsal danışmanlık." />
+
+  <meta name="theme-color" content="#2B3D4F" />
+  <link rel="canonical" href="https://arifarinmis.github.io/goodsan/" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <!-- Sosyal medya paylaşım önizlemesi (LinkedIn, WhatsApp, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="İNOMAX Ar-Ge Danışmanlık" />
+  <meta property="og:title" content="İNOMAX | Ar-Ge, Hibe ve Teşvik Danışmanlığı" />
+  <meta property="og:description" content="İNOMAX Ar-Ge Danışmanlık: TÜBİTAK, KOSGEB, uluslararası programlar, yatırım teşvikleri ve ihracat desteklerinde uçtan uca kurumsal danışmanlık." />
+  <meta property="og:url" content="https://arifarinmis.github.io/goodsan/" />
+  <meta property="og:image" content="https://arifarinmis.github.io/goodsan/assets/img/pexels-3183150.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Yapılandırılmış veri (Google işletme bilgisi) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "İNOMAX Ar-Ge Danışmanlık",
+    "description": "Ar-Ge, hibe ve teşvik danışmanlığı: TÜBİTAK, KOSGEB, uluslararası programlar, yatırım teşvikleri ve ihracat destekleri.",
+    "url": "https://arifarinmis.github.io/goodsan/",
+    "logo": "https://arifarinmis.github.io/goodsan/assets/logo.png",
+    "image": "https://arifarinmis.github.io/goodsan/assets/img/pexels-3183150.jpg",
+    "telephone": "+90 554 659 76 84",
+    "email": "sara@inomaxdanismanlik.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Söğütözü Mah. Söğütözü Cad. No: 2/C İç Kapı: 16",
+      "addressLocality": "Çankaya",
+      "addressRegion": "Ankara",
+      "addressCountry": "TR"
+    },
+    "areaServed": "TR"
+  }
+  </script>
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Lenis Smooth Scroll (iOS benzeri yumuşak ataletli kaydırma) -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script> <script src="blog-posts.js"></script> <script src="videos.js"></script>
+  <!-- Umami Analytics (çerezsiz ziyaretçi istatistikleri) -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="4822747a-f3c0-4ee0-a14c-89480e44518f"></script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-          },
-          colors: {
-            brand: {
-              slate: '#2B3D4F',
-              navy: '#1E293B',
-              dark: '#0F172A',
-              blue: '#2563EB',
-              blueHover: '#1D4ED8',
-              soft: '#EFF6FF',
-              bg: '#F8FAFC',
-              border: '#E2E8F0',
-              muted: '#64748B',
-            }
-          },
-          boxShadow: {
-            'card': '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
-            'card-hover': '0 12px 24px -8px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04)',
-            'dropdown': '0 20px 35px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Lenis Smooth Scroll (iOS benzeri yumuşak ataletli kaydırma) -->
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="blog-posts.js"></script>
+  <script src="videos.js"></script>
+
+  <!-- Derlenmiş Tailwind CSS (npm run build ile üretilir) -->
+  <link rel="stylesheet" href="assets/styles.css?v=18f80d2c" />
 
   <style>
     /* Lenis yumuşak kaydırma temel kuralları */
@@ -129,7 +143,7 @@
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .nav-group:hover .nav-dropdown,
-    .nav-group:focus-within .nav-dropdown {
+    .nav-group.open .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -159,6 +173,18 @@
     .page-animate {
       animation: pageFadeIn 0.3s ease-out forwards;
     }
+
+    /* Hareket azaltma tercihine saygı */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .marquee-track { animation: none !important; }
+    }
   </style>
 <style>
 @media (min-width:768px){
@@ -180,74 +206,75 @@
       <div id="header-inner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-500">
         <div id="header-row" class="flex items-center justify-between h-24 transition-all duration-500">
         <!-- Sol: İNOMAX Logo -->
-        <a href="#anasayfa" onclick="navigateTo('anasayfa'); return false;" class="flex items-center gap-3 group focus:outline-none" aria-label="İNOMAX Anasayfa">
+        <a href="./" onclick="navigateTo('anasayfa'); return false;" class="flex items-center gap-3 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white" aria-label="İNOMAX Anasayfa">
           <div id="navbar-logo-container"></div>
         </a>
 
         <!-- Orta: Masaüstü Menü -->
         <nav class="hidden lg:flex items-center gap-2" aria-label="Ana Menü">
-          <a href="#anasayfa" onclick="navigateTo('anasayfa'); return false;" data-nav="anasayfa"
+          <a href="./" onclick="navigateTo('anasayfa'); return false;" data-nav="anasayfa"
              class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">
             Anasayfa
           </a>
 
           <!-- Hizmetlerimiz Dropdown -->
           <div class="relative nav-group">
-            <button type="button" onclick="navigateTo('hizmetlerimiz')" data-nav="hizmetlerimiz"
+            <button type="button" onclick="toggleNavMenu(this)" data-nav="hizmetlerimiz" aria-expanded="false" aria-controls="nav-menu-hizmetler"
                     class="nav-link flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">
               Hizmetlerimiz
               <svg class="nav-chevron w-4 h-4 opacity-85 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="nav-dropdown absolute left-0 top-full pt-2 w-80 z-50">
+            <div id="nav-menu-hizmetler" class="nav-dropdown absolute left-0 top-full pt-2 w-[36rem] z-50">
               <div class="bg-white rounded-2xl shadow-dropdown border border-brand-border p-2.5">
-                <a href="#hizmetlerimiz" onclick="navigateTo('hizmetlerimiz'); return false;"
+                <a href="hizmetlerimiz/" onclick="navigateTo('hizmetlerimiz'); return false;"
                    class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-bg hover:bg-brand-soft text-xs font-semibold text-brand-slate hover:text-brand-blue transition-colors mb-1.5">
-                  <span>Tüm Hizmetlerimiz (7 Alan)</span>
+                  <span>Tüm Hizmetlerimiz (13 Alan)</span>
                   <span>&rarr;</span>
                 </a>
-                <div class="space-y-0.5" id="desktop-services-dropdown"></div>
+                <div class="grid grid-cols-2 gap-0.5" id="desktop-services-dropdown"></div>
               </div>
             </div>
           </div>
 
           <!-- Hakkımızda Dropdown -->
           <div class="relative nav-group">
-            <button type="button" onclick="navigateTo('hakkimizda')" data-nav="hakkimizda"
+            <button type="button" onclick="toggleNavMenu(this)" data-nav="hakkimizda" aria-expanded="false" aria-controls="nav-menu-hakkimizda"
                     class="nav-link flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">
               Hakkımızda
               <svg class="nav-chevron w-4 h-4 opacity-85 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="nav-dropdown absolute left-0 top-full pt-2 w-60 z-50">
+            <div id="nav-menu-hakkimizda" class="nav-dropdown absolute left-0 top-full pt-2 w-60 z-50">
               <div class="bg-white rounded-2xl shadow-dropdown border border-brand-border p-2 space-y-0.5">
-                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'biz-kimiz'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Biz Kimiz?</a>
-                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'kurucu'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Kurucu — Sara Gemalmaz</a>
-                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Referanslarımız</a>
-                <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'cozum-ortaklari'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Çözüm Ortaklarımız</a>
+                <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'biz-kimiz'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Biz Kimiz?</a>
+                <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'kurucu'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Kurucu — Sara Gemalmaz</a>
+                <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Referanslarımız</a>
+                <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'basarilar'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Başarılarımız</a>
+                <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'cozum-ortaklari'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Çözüm Ortaklarımız</a>
               </div>
             </div>
           </div>
 
           <!-- Aktiviteler Dropdown -->
           <div class="relative nav-group">
-            <button type="button" onclick="navigateToActivities('Tümü')" data-nav="aktiviteler"
+            <button type="button" onclick="toggleNavMenu(this)" data-nav="aktiviteler" aria-expanded="false" aria-controls="nav-menu-aktiviteler"
                     class="nav-link flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">
               Aktiviteler
               <svg class="nav-chevron w-4 h-4 opacity-85 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="nav-dropdown absolute left-0 top-full pt-2 w-56 z-50">
+            <div id="nav-menu-aktiviteler" class="nav-dropdown absolute left-0 top-full pt-2 w-56 z-50">
               <div class="bg-white rounded-2xl shadow-dropdown border border-brand-border p-2 space-y-0.5">
-                <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Eğitimler</a>
-                <a href="#aktiviteler" onclick="navigateTo('blog'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Blog Yazıları</a>
+                <a href="aktiviteler/" onclick="navigateToActivities('Eğitimler'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Eğitimler</a>
+                <a href="blog/" onclick="navigateTo('blog'); return false;" class="block px-3.5 py-2.5 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">Blog Yazıları</a>
               </div>
             </div>
           </div>
-          <a href="#videolar" onclick="navigateTo('videolar'); return false;" data-nav="videolar" data-videos-nav style="display:none" class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">Videolar</a> <a href="#blog" onclick="navigateTo('blog'); return false;" data-nav="blog" class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">Blog</a> <a href="#iletisim" onclick="navigateTo('iletisim'); return false;" data-nav="iletisim"
+          <a href="videolar/" onclick="navigateTo('videolar'); return false;" data-nav="videolar" data-videos-nav style="display:none" class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">Videolar</a> <a href="blog/" onclick="navigateTo('blog'); return false;" data-nav="blog" class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">Blog</a> <a href="iletisim/" onclick="navigateTo('iletisim'); return false;" data-nav="iletisim"
              class="nav-link px-4 py-2.5 rounded-lg text-base font-semibold tracking-[0.01em] transition-colors">
             İletişim
           </a>
@@ -256,7 +283,7 @@
         <!-- Sağ: CTA Butonu & Mobil Menü Tetikleyici -->
         <div class="flex items-center gap-3">
           <button type="button" id="header-cta-btn" onclick="navigateTo('iletisim')"
-                  class="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-white/35 bg-white/10 hover:bg-white hover:text-[#12263A] text-white text-[15px] font-semibold backdrop-blur-sm transition-all duration-200">
+                  class="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-white/35 bg-white/10 hover:bg-white hover:text-brand-ink text-white text-[15px] font-semibold backdrop-blur-sm transition-all duration-200">
             <span>İletişime Geç</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -264,7 +291,7 @@
           </button>
 
           <!-- Mobil Hamburger Butonu -->
-          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menüyü Aç"
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="mobile-menu"
                   class="lg:hidden p-2.5 rounded-xl border border-brand-border text-brand-slate hover:bg-brand-bg transition-colors">
             <svg id="hamburger-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -280,20 +307,20 @@
       <!-- Mobil Menü Paneli -->
       <div id="mobile-menu" data-lenis-prevent class="hidden lg:hidden bg-white border-t border-brand-border shadow-lg">
         <div class="px-4 pt-3 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
-          <a href="#anasayfa" onclick="navigateTo('anasayfa'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Anasayfa</a>
+          <a href="./" onclick="navigateTo('anasayfa'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Anasayfa</a>
           <div class="pt-1">
-            <a href="#hizmetlerimiz" onclick="navigateTo('hizmetlerimiz'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Hizmetlerimiz</a>
+            <a href="hizmetlerimiz/" onclick="navigateTo('hizmetlerimiz'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Hizmetlerimiz</a>
             <div class="pl-5 pr-2 py-1 space-y-1 border-l-2 border-brand-border ml-4" id="mobile-services-links"></div>
           </div>
-          <a href="#hakkimizda" onclick="navigateTo('hakkimizda'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Hakkımızda</a>
+          <a href="hakkimizda/" onclick="navigateTo('hakkimizda'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Hakkımızda</a>
           <div class="pt-1">
-            <a href="#aktiviteler" onclick="navigateToActivities('Tümü'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Aktiviteler</a>
+            <a href="aktiviteler/" onclick="navigateToActivities('Tümü'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Aktiviteler</a>
             <div class="pl-5 pr-2 py-1 space-y-1 border-l-2 border-brand-border ml-4">
-              <a href="#aktiviteler" onclick="navigateToActivities('Eğitimler'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Eğitimler</a>
-              <a href="#aktiviteler" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Blog Yazıları</a>
+              <a href="aktiviteler/" onclick="navigateToActivities('Eğitimler'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Eğitimler</a>
+              <a href="blog/" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">Blog Yazıları</a>
             </div>
           </div>
-          <a href="#videolar" onclick="navigateTo('videolar'); closeMobileMenu(); return false;" data-videos-nav style="display:none" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Videolar</a> <a href="#blog" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Blog</a> <a href="#iletisim" onclick="navigateTo('iletisim'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">İletişim</a>
+          <a href="videolar/" onclick="navigateTo('videolar'); closeMobileMenu(); return false;" data-videos-nav style="display:none" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Videolar</a> <a href="blog/" onclick="navigateTo('blog'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">Blog</a> <a href="iletisim/" onclick="navigateTo('iletisim'); closeMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-dark hover:bg-brand-bg">İletişim</a>
           <div class="pt-3 px-2">
             <button type="button" onclick="navigateTo('iletisim'); closeMobileMenu();"
                     class="w-full py-3 px-5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-semibold text-center shadow-sm">
@@ -318,7 +345,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
         <!-- Marka Bilgisi -->
         <div class="lg:col-span-4 space-y-5">
-          <a href="#anasayfa" onclick="navigateTo('anasayfa'); return false;" class="inline-block">
+          <a href="./" onclick="navigateTo('anasayfa'); return false;" class="inline-block">
             <div id="footer-logo-container"></div>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -346,10 +373,10 @@
         <div class="lg:col-span-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Kurumsal</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#hakkimizda" onclick="navigateTo('hakkimizda'); return false;" class="hover:text-white transition-colors">Hakkımızda</a></li>
-            <li><a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="hover:text-white transition-colors">Referanslar</a></li>
-            <li><a href="#aktiviteler" onclick="navigateTo('aktiviteler'); return false;" class="hover:text-white transition-colors">Aktiviteler</a></li>
-            <li data-videos-nav style="display:none"><a href="#videolar" onclick="navigateTo('videolar'); return false;" class="hover:text-white transition-colors">Videolar</a></li><li><a href="#blog" onclick="navigateTo('blog'); return false;" class="hover:text-white transition-colors">Blog</a></li><li><a href="#iletisim" onclick="navigateTo('iletisim'); return false;" class="hover:text-white transition-colors">İletişim</a></li>
+            <li><a href="hakkimizda/" onclick="navigateTo('hakkimizda'); return false;" class="hover:text-white transition-colors">Hakkımızda</a></li>
+            <li><a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="hover:text-white transition-colors">Referanslar</a></li>
+            <li><a href="aktiviteler/" onclick="navigateTo('aktiviteler'); return false;" class="hover:text-white transition-colors">Aktiviteler</a></li>
+            <li data-videos-nav style="display:none"><a href="videolar/" onclick="navigateTo('videolar'); return false;" class="hover:text-white transition-colors">Videolar</a></li><li><a href="blog/" onclick="navigateTo('blog'); return false;" class="hover:text-white transition-colors">Blog</a></li><li><a href="iletisim/" onclick="navigateTo('iletisim'); return false;" class="hover:text-white transition-colors">İletişim</a></li>
           </ul>
         </div>
 
@@ -362,7 +389,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>Beştepe Mah. Nergiz Sok. No: 7/2 İç Kapı: 32, Söğütözü, 06560 Yenimahalle / Ankara</span>
+              <span>Söğütözü Mah. Söğütözü Cad. No: 2/C İç Kapı: 16, Çankaya / Ankara</span>
             </li>
             <li class="flex items-center gap-2.5">
               <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -400,11 +427,11 @@
   <!-- =========================================================
        EVRENSEL MODAL (AKTİVİTE DETAYI / KVKK / ÇEREZ)
   ========================================================== -->
-  <div id="global-modal" data-lenis-prevent class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+  <div id="global-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-brand-border overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-brand-border bg-brand-bg">
         <h3 id="modal-title" class="text-lg font-bold text-brand-dark">Başlık</h3>
-        <button type="button" onclick="closeModal()" class="p-2 rounded-lg text-brand-muted hover:text-brand-dark hover:bg-white transition-colors" aria-label="Kapat">
+        <button type="button" id="modal-close-btn" onclick="closeModal()" class="p-2 rounded-lg text-brand-muted hover:text-brand-dark hover:bg-white transition-colors" aria-label="Kapat">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -432,8 +459,8 @@
     /* -----------------------------------------------------------
        1. İNOMAX KURUMSAL LOGO (ANA & FOOTER ZIT RENKLİ VERSİYON)
     ------------------------------------------------------------ */
-    const INOMAX_LOGO_MAIN = 'data:image/png;base64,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';
-    const INOMAX_LOGO_LIGHT = 'data:image/png;base64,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';
+    const INOMAX_LOGO_MAIN = 'assets/logo.png';
+    const INOMAX_LOGO_LIGHT = 'assets/logo-light.png';
 
     function getInomaxLogo(variant = 'dark', placement = 'navbar') {
       const isLight = variant === 'light';
@@ -507,7 +534,7 @@
         slug: 'tubitak',
         num: '01',
         name: 'TÜBİTAK',
-        image: 'https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-2280571.jpg',
         accent: 'bg-blue-600/90 text-white',
         shortDesc: 'TEYDEB, yeşil dönüşüm ve ARDEB programlarıyla Ar-Ge ve yenilik projeleri.',
         fullDesc: 'Yeni ürün, süreç ve teknoloji geliştiren sanayi kuruluşları, KOBİ\'ler ve girişimler için TEYDEB Ar-Ge destekleri; sanayide yeşil dönüşüm çağrıları ve ARDEB araştırma programları. Doğru programı seçmekten proje yazımına, raporlamadan sonuçlandırmaya kadar süreci birlikte yürütüyoruz.',
@@ -554,7 +581,7 @@
         slug: 'uluslararasi',
         num: '02',
         name: 'Uluslararası Programlar',
-        image: 'https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-3183197.jpg',
         accent: 'bg-indigo-600/90 text-white',
         shortDesc: '1509, Ufuk Avrupa ve EUREKA-Eurostars ile uluslararası ortaklı Ar-Ge.',
         fullDesc: 'Yurt dışı ortaklarla yürütülen Ar-Ge projeleri için TÜBİTAK 1509, Ufuk Avrupa (Horizon Europe) ve EUREKA-Eurostars çağrıları; konsorsiyum ortaklık kurgusundan başvuru ve raporlamaya kadar uçtan uca destek.',
@@ -582,7 +609,7 @@
         slug: 'kosgeb',
         num: '03',
         name: 'KOSGEB',
-        image: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-3184418.jpg',
         accent: 'bg-emerald-600/90 text-white',
         shortDesc: 'Girişimcilik, yeşil sanayi, teknolojik ürün yatırımı ve stratejik ürün destekleri.',
         fullDesc: 'KOBİ\'ler ve girişimciler için girişimcilik, yeşil sanayi, teknolojik ürün yatırımı (TEKNOYATIRIM), stratejik ürün ve TEKMER destek programlarında başvuru ve süreç yönetimi.',
@@ -609,7 +636,7 @@
         slug: 'yatirim-bolgesel',
         num: '04',
         name: 'Yatırım ve Bölgesel Destekler',
-        image: 'https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-257700.jpg',
         accent: 'bg-amber-500/95 text-white',
         shortDesc: 'Yatırım teşvik, HAMLE, teknokent, kalkınma ajansı ve IPARD destekleri.',
         fullDesc: 'Makine-teçhizat ve tesis yatırımları için Yatırım Teşvik Belgesi, Teknoloji Odaklı Sanayi Hamlesi (HAMLE), teknokent ve TEKMER avantajları, kalkınma ajansı mali destekleri ve TKDK IPARD hibeleri.',
@@ -636,7 +663,7 @@
         slug: 'ihracat',
         num: '05',
         name: 'İhracat',
-        image: 'https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-906494.jpg',
         accent: 'bg-cyan-600/90 text-white',
         shortDesc: 'Ticaret Bakanlığı ihracat destekleri ve Turquality markalaşma programı.',
         fullDesc: 'İmalat ve bilişim/hizmet sektörlerine yönelik Ticaret Bakanlığı ihracat destekleri, yurt dışı pazarlama, fuar, reklam, birim kira destekleri ve küresel markalaşma için Turquality programı.',
@@ -662,7 +689,7 @@
         slug: 'dijital-donusum',
         num: '06',
         name: 'Dijital Dönüşüm ve Bakanlık Ar-Ge',
-        image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: 'assets/img/pexels-3861969.jpg',
         accent: 'bg-violet-600/90 text-white',
         shortDesc: 'Dijital dönüşüm programları ve UDHAM Ar-Ge destekleri.',
         fullDesc: 'KOBİ\'ler ve sanayi kuruluşları için Sanayi ve Teknoloji Bakanlığı ile KOSGEB dijital dönüşüm programları; ulaştırma, denizcilik ve haberleşme alanında UDHAM Ar-Ge destekleri.',
@@ -688,7 +715,7 @@
         slug: 'arge-tasarim-merkezi',
         num: '07',
         name: 'Ar-Ge ve Tasarım Merkezi',
-        image: 'https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        image: 'assets/img/pexels-3861958.jpg',
         accent: 'bg-teal-600/90 text-white',
         shortDesc: 'Ar-Ge ve Tasarım Merkezi kuruluş ve süreç danışmanlığı.',
         fullDesc: 'Ar-Ge ve Tasarım Merkezleri, Sanayi ve Teknoloji Bakanlığı destekli bir programdır. 5746 sayılı Kanun kapsamında merkez kuruluşu, bakanlık belgelendirme süreçleri, yıllık faaliyet raporu hazırlığı ve merkez faaliyetlerinin yürütülmesinde uçtan uca danışmanlık veriyoruz.',
@@ -1274,7 +1301,7 @@
  },
  "new": {
   "tekmer": {
-   "image": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "image": "assets/img/pexels-3184418.jpg",
    "accent": "bg-lime-600/90 text-white",
    "name": "TEKMER",
    "shortDesc": "Teknoloji Geliştirme Merkezlerinde (TEKMER) girişimler için KOSGEB destekleri.",
@@ -1299,7 +1326,7 @@
    "groups": []
   },
   "teknoparklar": {
-   "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+   "image": "assets/img/unsplash-1522071820081-009f0129c71c.jpg",
    "accent": "bg-sky-600/90 text-white",
    "name": "Teknoparklar",
    "shortDesc": "4691 sayılı Kanun kapsamında teknopark vergi ve sigorta avantajları.",
@@ -1324,7 +1351,7 @@
    "groups": []
   },
   "ipard": {
-   "image": "https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "image": "assets/img/pexels-257700.jpg",
    "accent": "bg-green-600/90 text-white",
    "name": "IPARD Destekleri (TKDK dahil)",
    "shortDesc": "TKDK IPARD III programı: tarım, gıda işleme ve kırsal kalkınma hibeleri.",
@@ -1349,7 +1376,7 @@
    "groups": []
   },
   "kalkinma-ajansi": {
-   "image": "https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "image": "assets/img/pexels-257700.jpg",
    "accent": "bg-orange-500/95 text-white",
    "name": "Kalkınma Ajansı Destekleri",
    "shortDesc": "26 kalkınma ajansının bölgesel mali ve teknik destek programları.",
@@ -1731,14 +1758,14 @@
       dd.tags = dd.tags.filter(t => t !== 'UDHAM');
       dd.shortDesc = 'Sanayi Bakanlığı ve KOSGEB dijital dönüşüm programları.';
       dd.fullDesc = 'KOBİ\'ler ve sanayi kuruluşları için Sanayi ve Teknoloji Bakanlığı ile KOSGEB dijital dönüşüm programları.';
-      servicesData.push({"slug": "udham", "num": "12", "name": "UDHAM", "title": "UDHAM Ar-Ge Destekleri", "image": "https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1000", "accent": "bg-cyan-600/90 text-white", "shortDesc": "Ulaştırma, denizcilik, havacılık ve haberleşme alanlarında UDHAM Ar-Ge destekleri.", "fullDesc": "Ulaştırma ve Altyapı Bakanlığı Ulaştırma, Denizcilik ve Haberleşme Araştırmaları Merkezi Başkanlığı (UDHAM), ulaştırma, denizcilik, havacılık ve elektronik haberleşme alanlarında Ar-Ge projelerini çağrı bazlı destekler. Çağrı uygunluğundan proje başvurusuna kadar süreç danışmanlığı veriyoruz.", "tags": ["UDHAM", "Ulaştırma", "Denizcilik", "Haberleşme"], "benefits": {"rate": "%75 – %100", "limit": "Çağrıya göre değişir", "duration": "Çağrıya göre değişir", "who": "Ulaştırma, haberleşme ve ilgili alanlarda Ar-Ge yapan kuruluşlar", "period": "Çağrı bazlı"}, "criteria": ["Ulaştırma, denizcilik, havacılık, haberleşme, bilişim veya uydu alanlarında Ar-Ge projesi geliştirmek", "Başvuru tarihinde en az 1 yıldır faaliyette olmak (kamu kurumları hariç)", "Proje personelinin en az üçte birini 1 yıldır çalıştırmak", "Ar-Ge çalışmalarını Türkiye'de yürütmek"], "programGroups": [{"groupName": "UDHAM Programları", "items": [{"code": "UDHAM", "name": "UDHAM Başkanlığı Ar-Ge Destek Programı", "desc": "Ulaştırma, denizcilik, havacılık ve haberleşme teknolojileri alanlarında çağrı bazlı Ar-Ge hibeleri.", "rate": "%75 – %100", "details": ["Ulaştırma, elektronik haberleşme, havacılık, bilişim, uydu ve uydu yer hizmetleri alanlarındaki bilimsel Ar-Ge faaliyetleri desteklenir", "Çağrılar konu bazlı açılır (örneğin raylı sistem teknolojileri, haberleşme teknolojileri, herkes için engelsiz ulaşım)", "Kamu kurumları hariç başvuru tarihinde en az 1 yıldır faaliyette olmak ve proje personelinin en az üçte birini 1 yıldır çalıştırmak gerekir", "Bir başvuru döneminde her sektör için en fazla 1 proje başvurusu yapılabilir", "Alet, makine, yazılım ve ekipman giderleri çağrıya göre proje destek miktarının belirli bir oranını geçemez; güncel çağrı metni esas alınır"]}]}], "ourServices": [{"title": "UDHAM Başvuru Danışmanlığı", "items": ["Çağrı ve şirket uygunluğunun değerlendirilmesi", "Proje fikrinin çağrı kapsamına göre kurgulanması", "Proje önerisi ve bütçe hazırlığı, başvurunun yürütülmesi"]}]});
+      servicesData.push({"slug": "udham", "num": "12", "name": "UDHAM", "title": "UDHAM Ar-Ge Destekleri", "image": "assets/img/pexels-373543.jpg", "accent": "bg-cyan-600/90 text-white", "shortDesc": "Ulaştırma, denizcilik, havacılık ve haberleşme alanlarında UDHAM Ar-Ge destekleri.", "fullDesc": "Ulaştırma ve Altyapı Bakanlığı Ulaştırma, Denizcilik ve Haberleşme Araştırmaları Merkezi Başkanlığı (UDHAM), ulaştırma, denizcilik, havacılık ve elektronik haberleşme alanlarında Ar-Ge projelerini çağrı bazlı destekler. Çağrı uygunluğundan proje başvurusuna kadar süreç danışmanlığı veriyoruz.", "tags": ["UDHAM", "Ulaştırma", "Denizcilik", "Haberleşme"], "benefits": {"rate": "%75 – %100", "limit": "Çağrıya göre değişir", "duration": "Çağrıya göre değişir", "who": "Ulaştırma, haberleşme ve ilgili alanlarda Ar-Ge yapan kuruluşlar", "period": "Çağrı bazlı"}, "criteria": ["Ulaştırma, denizcilik, havacılık, haberleşme, bilişim veya uydu alanlarında Ar-Ge projesi geliştirmek", "Başvuru tarihinde en az 1 yıldır faaliyette olmak (kamu kurumları hariç)", "Proje personelinin en az üçte birini 1 yıldır çalıştırmak", "Ar-Ge çalışmalarını Türkiye'de yürütmek"], "programGroups": [{"groupName": "UDHAM Programları", "items": [{"code": "UDHAM", "name": "UDHAM Başkanlığı Ar-Ge Destek Programı", "desc": "Ulaştırma, denizcilik, havacılık ve haberleşme teknolojileri alanlarında çağrı bazlı Ar-Ge hibeleri.", "rate": "%75 – %100", "details": ["Ulaştırma, elektronik haberleşme, havacılık, bilişim, uydu ve uydu yer hizmetleri alanlarındaki bilimsel Ar-Ge faaliyetleri desteklenir", "Çağrılar konu bazlı açılır (örneğin raylı sistem teknolojileri, haberleşme teknolojileri, herkes için engelsiz ulaşım)", "Kamu kurumları hariç başvuru tarihinde en az 1 yıldır faaliyette olmak ve proje personelinin en az üçte birini 1 yıldır çalıştırmak gerekir", "Bir başvuru döneminde her sektör için en fazla 1 proje başvurusu yapılabilir", "Alet, makine, yazılım ve ekipman giderleri çağrıya göre proje destek miktarının belirli bir oranını geçemez; güncel çağrı metni esas alınır"]}]}], "ourServices": [{"title": "UDHAM Başvuru Danışmanlığı", "items": ["Çağrı ve şirket uygunluğunun değerlendirilmesi", "Proje fikrinin çağrı kapsamına göre kurgulanması", "Proje önerisi ve bütçe hazırlığı, başvurunun yürütülmesi"]}]});
     })();
 
     /* Hizmet adları (1-6) ve 13. hizmet: TÜSEB */
     (function () {
       const nm = {"tubitak": "TÜBİTAK Destekleri (TEYDEB / ARDEB)", "kosgeb": "KOSGEB Destekleri", "arge-tasarim-merkezi": "Ar-Ge ve Tasarım Merkezi", "tekmer": "TEKMER Destekleri", "teknoparklar": "Teknopark Destekleri", "yatirim-bolgesel": "Yatırım Teşvik ve HAMLE Programı"};
       Object.entries(nm).forEach(([slug, n]) => { const s = servicesData.find(x => x.slug === slug); if (s) { s.name = n; s.title = n; } });
-      servicesData.push({"slug": "tuseb", "num": "13", "name": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri", "title": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri", "image": "https://images.pexels.com/photos/3786126/pexels-photo-3786126.jpeg?auto=compress&cs=tinysrgb&w=1000", "accent": "bg-rose-600/90 text-white", "shortDesc": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) sağlık alanı Ar-Ge ve Ür-Ge proje çağrıları.", "fullDesc": "Sağlık Bakanlığının ilgili kuruluşu olan Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB), sağlık bilim ve teknolojileri alanında Ar-Ge ve Ür-Ge projelerine çağrı programlarıyla finansman ve koordinasyon desteği sağlar. Çağrı uygunluğundan proje başvurusuna kadar süreç danışmanlığı veriyoruz.", "tags": ["TÜSEB", "Sağlık Ar-Ge", "Ür-Ge", "Üreten Sağlık"], "benefits": {"rate": "Çağrı bazlı hibe", "limit": "Program ve çağrıya göre değişir", "duration": "Program ve çağrıya göre değişir", "who": "Sağlık alanında Ar-Ge / Ür-Ge yapan kuruluşlar ve araştırmacılar", "period": "Çağrı bazlı"}, "criteria": ["Sağlık bilim ve teknolojileri alanında Ar-Ge veya Ür-Ge projesi geliştirmek", "Ürüne veya prototipe dönüşme potansiyeli taşıyan yenilikçi bir proje fikrine sahip olmak", "Çağrı metnindeki başvuru sahibi ve ortaklık şartlarına uygun olmak"], "programGroups": [{"groupName": "TÜSEB Proje Destek Programları", "items": [{"code": "A Grubu", "name": "A Grubu Ar-Ge Proje Çağrıları", "desc": "Küçük ölçekli ve acil Ar-Ge projeleri ile üreten sağlık ekosistemine yönelik proje yarışmaları.", "rate": "Çağrı bazlı"}, {"code": "B Grubu", "name": "B Grubu Ar-Ge Proje Çağrıları", "desc": "Sağlık alanında ürüne ve prototipe yönelik Ar-Ge / Ür-Ge projeleri.", "rate": "Çağrı bazlı"}, {"code": "C Grubu", "name": "C Grubu Öncelikli Ar-Ge Proje Çağrıları", "desc": "Öncelikli alanlara yönelik Ar-Ge projeleri.", "rate": "Çağrı bazlı"}, {"code": "D Grubu", "name": "D Grubu Stratejik Ar-Ge Proje Çağrıları", "desc": "Stratejik öneme sahip sağlık Ar-Ge projeleri.", "rate": "Çağrı bazlı"}]}], "ourServices": [{"title": "TÜSEB Başvuru Danışmanlığı", "items": ["Çağrı ve proje uygunluğunun değerlendirilmesi", "Proje önerisinin çağrı kapsamına göre kurgulanması", "Proje önerisi ve bütçe hazırlığı, başvurunun yürütülmesi"]}]});
+      servicesData.push({"slug": "tuseb", "num": "13", "seoTitle": "TÜSEB Destekleri", "name": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri", "title": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri", "image": "assets/img/pexels-3786126.jpg", "accent": "bg-rose-600/90 text-white", "shortDesc": "Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) sağlık alanı Ar-Ge ve Ür-Ge proje çağrıları.", "fullDesc": "Sağlık Bakanlığının ilgili kuruluşu olan Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB), sağlık bilim ve teknolojileri alanında Ar-Ge ve Ür-Ge projelerine çağrı programlarıyla finansman ve koordinasyon desteği sağlar. Çağrı uygunluğundan proje başvurusuna kadar süreç danışmanlığı veriyoruz.", "tags": ["TÜSEB", "Sağlık Ar-Ge", "Ür-Ge", "Üreten Sağlık"], "benefits": {"rate": "Çağrı bazlı hibe", "limit": "Program ve çağrıya göre değişir", "duration": "Program ve çağrıya göre değişir", "who": "Sağlık alanında Ar-Ge / Ür-Ge yapan kuruluşlar ve araştırmacılar", "period": "Çağrı bazlı"}, "criteria": ["Sağlık bilim ve teknolojileri alanında Ar-Ge veya Ür-Ge projesi geliştirmek", "Ürüne veya prototipe dönüşme potansiyeli taşıyan yenilikçi bir proje fikrine sahip olmak", "Çağrı metnindeki başvuru sahibi ve ortaklık şartlarına uygun olmak"], "programGroups": [{"groupName": "TÜSEB Proje Destek Programları", "items": [{"code": "A Grubu", "name": "A Grubu Ar-Ge Proje Çağrıları", "desc": "Küçük ölçekli ve acil Ar-Ge projeleri ile üreten sağlık ekosistemine yönelik proje yarışmaları.", "rate": "Çağrı bazlı"}, {"code": "B Grubu", "name": "B Grubu Ar-Ge Proje Çağrıları", "desc": "Sağlık alanında ürüne ve prototipe yönelik Ar-Ge / Ür-Ge projeleri.", "rate": "Çağrı bazlı"}, {"code": "C Grubu", "name": "C Grubu Öncelikli Ar-Ge Proje Çağrıları", "desc": "Öncelikli alanlara yönelik Ar-Ge projeleri.", "rate": "Çağrı bazlı"}, {"code": "D Grubu", "name": "D Grubu Stratejik Ar-Ge Proje Çağrıları", "desc": "Stratejik öneme sahip sağlık Ar-Ge projeleri.", "rate": "Çağrı bazlı"}]}], "ourServices": [{"title": "TÜSEB Başvuru Danışmanlığı", "items": ["Çağrı ve proje uygunluğunun değerlendirilmesi", "Proje önerisinin çağrı kapsamına göre kurgulanması", "Proje önerisi ve bütçe hazırlığı, başvurunun yürütülmesi"]}]});
     })();
 
     /* TÜSEB: bilgilendirme sunumundaki 2026 bilgileriyle güncelleme */
@@ -1749,7 +1776,7 @@
 
     /* Hizmet görselleri: KOSGEB (eski IPARD görseli), IPARD (tarım görseli) */
     (function () {
-      const img = (slug, id) => { const s = servicesData.find(x => x.slug === slug); if (s) s.image = 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=1000'; };
+      const img = (slug, id) => { const s = servicesData.find(x => x.slug === slug); if (s) s.image = 'assets/img/pexels-' + id + '.jpg'; };
       img('kosgeb', 257700);
       img('ipard', 1595104);
       img('kalkinma-ajansi', 2246476);
@@ -1869,12 +1896,39 @@
     /* -----------------------------------------------------------
        7. UYGULAMA DURUMU (STATE)
     ------------------------------------------------------------ */
+    const successStories = [
+      { company: 'Ntech Sondaj Makine A.Ş.', logo: 'ntech', ar: 3.14, wins: ['TÜBİTAK 1507 desteği'] },
+      { company: 'İntergen A.Ş.', logo: 'intergen', ar: 2.96, wins: ['Ankara Kalkınma Ajansı Teknik Destek', 'KOSGEB Kapasite Geliştirme Destek Programı', 'TÜBİTAK 1501 desteği'] },
+      { company: 'Jetlink', logo: 'jetlink', ar: 4.65, wins: ['Teknogirişim Rozeti', 'KOSGEB Yapay Zekâ Kredisi'] },
+      { company: 'Yuppi Travel', logo: 'yuppi', ar: 1.0, wins: ['Bilişim Vadisi Teknopark kabulü'] },
+      { company: 'Neostrateji', label: 'Neostrateji', wins: ['Medeniyet TTO Teknopark kabulü'] },
+      { company: 'İnomax', label: 'İnomax', wins: ['Teknogirişim Rozeti', 'Ardventura TEKMER kabulü'] },
+      { company: 'Neoplat', label: 'Neoplat', wins: ['Ticaret Bakanlığı ihracat destekleri kapsamında Belgelendirme Desteği'] },
+    ];
+
+    // Logo varsa görsel, yoksa zarif yazı karakteriyle isim (wordmark)
+    // Logolar en-boy oranına göre ölçeklenir: kare ve geniş logolar benzer görsel ağırlıkta görünür
+    function renderBrandMark(item, size = 'md') {
+      if (item.logo) {
+        const area = size === 'sm' ? 1600 : 4200;
+        const maxH = size === 'sm' ? 40 : 64;
+        const maxW = size === 'sm' ? 104 : 170;
+        let h = Math.min(maxH, Math.sqrt(area / item.ar));
+        if (h * item.ar > maxW) h = maxW / item.ar;
+        const w = Math.round(h * item.ar);
+        return `<img loading="lazy" decoding="async" src="assets/refs/${item.logo}.png" alt="${item.name || item.company}" width="${w}" height="${Math.round(h)}" style="width:${w}px;height:${Math.round(h)}px" class="object-contain" />`;
+      }
+      const text = size === 'sm' ? 'text-lg' : 'text-2xl';
+      return `<span class="font-editorial ${text} font-semibold italic tracking-tight text-brand-slate leading-none text-center">${item.label}</span>`;
+    }
+
     let currentRoute = 'anasayfa';
     let currentServiceSlug = 'tubitak';
     let activeCallIndex = 0;
     let activeActivityFilter = 'Tümü';
     let isMarqueePaused = false;
-    let preselectedContactService = '';
+    let lastFocusedBeforeModal = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* -----------------------------------------------------------
        8. YARDIMCI FONKSİYONLAR
@@ -1901,6 +1955,8 @@
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
       if (typeof lenisInstance !== 'undefined' && lenisInstance) lenisInstance.stop();
+      lastFocusedBeforeModal = document.activeElement;
+      document.getElementById('modal-close-btn').focus();
     }
 
     function closeModal() {
@@ -1909,13 +1965,19 @@
       modal.classList.remove('flex');
       document.body.style.overflow = '';
       if (typeof lenisInstance !== 'undefined' && lenisInstance) lenisInstance.start();
+      if (lastFocusedBeforeModal && document.contains(lastFocusedBeforeModal)) lastFocusedBeforeModal.focus();
+      lastFocusedBeforeModal = null;
+    }
+
+    function isModalOpen() {
+      return !document.getElementById('global-modal').classList.contains('hidden');
     }
 
     function openLegalModal(type) {
       if (type === 'kvkk') {
         openModal('KVKK Aydınlatma Metni', `
           <p><strong>İnomax Arge A.Ş.</strong> olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında kişisel verilerinizin güvenliğine önem veriyoruz.</p>
-          <p>Web sitemizdeki ön analiz ve iletişim formları aracılığıyla paylaştığınız ad-soyad, firma unvanı, telefon, e-posta ve proje özeti bilgileriniz; yalnızca talebinizin değerlendirilmesi, size uygun hibe ve teşvik programlarının belirlenmesi ve tarafınızla iletişime geçilmesi amacıyla işlenmektedir.</p>
+          <p>Telefon, WhatsApp veya e-posta yoluyla bizimle paylaştığınız ad-soyad, firma unvanı, telefon, e-posta ve proje bilgileriniz; yalnızca talebinizin değerlendirilmesi, size uygun hibe ve teşvik programlarının belirlenmesi ve tarafınızla iletişime geçilmesi amacıyla işlenmektedir.</p>
           <p>Kişisel verileriniz yasal zorunluluklar dışında üçüncü kişilerle paylaşılmaz. KVKK'nın 11. maddesi kapsamındaki haklarınız için <strong>sara@inomaxdanismanlik.com</strong> adresinden bize ulaşabilirsiniz.</p>
         `);
       } else {
@@ -1930,7 +1992,7 @@
       const act = activitiesData.find(a => a.id === id);
       if (!act) return;
       openModal(act.title, `
-        <img src="${act.image}" alt="${act.title}" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=%C4%B0NOMAX'" class="w-full h-52 object-cover rounded-xl mb-4" />
+        <img loading="lazy" decoding="async" src="${act.image}" alt="${act.title}" class="w-full h-52 object-cover rounded-xl mb-4" />
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <span class="px-2.5 py-1 rounded-full bg-brand-dark text-white text-xs font-semibold">${act.category}</span>
           <span class="px-2.5 py-1 rounded-full bg-brand-soft text-brand-blue text-xs font-semibold">${act.tag}</span>
@@ -1943,8 +2005,9 @@
       `);
     }
 
-    function shareOnLinkedIn(title) {
-      showToast(`"${title.slice(0, 32)}..." LinkedIn paylaşım bağlantısı kopyalandı.`);
+    function shareOnLinkedIn() {
+      const url = encodeURIComponent(new URL('aktiviteler/', SITE_ROOT_URL).href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'noopener,noreferrer');
     }
 
     function toggleMobileMenu() {
@@ -1955,6 +2018,7 @@
       menu.classList.toggle('hidden', !isHidden);
       ham.classList.toggle('hidden', isHidden);
       close.classList.toggle('hidden', !isHidden);
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(isHidden));
       updateHeaderAppearance();
     }
 
@@ -1962,12 +2026,32 @@
       document.getElementById('mobile-menu').classList.add('hidden');
       document.getElementById('hamburger-icon').classList.remove('hidden');
       document.getElementById('close-icon').classList.add('hidden');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
       updateHeaderAppearance();
+    }
+
+    // Masaüstü menü açılır listeleri: tıklama/klavye ile açılıp kapanır, aria-expanded durumu yansıtır
+    function toggleNavMenu(btn) {
+      const group = btn.closest('.nav-group');
+      const willOpen = !group.classList.contains('open');
+      closeNavMenus();
+      if (willOpen) {
+        group.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeNavMenus() {
+      document.querySelectorAll('.nav-group.open').forEach(g => {
+        g.classList.remove('open');
+        g.querySelector(':scope > button')?.setAttribute('aria-expanded', 'false');
+      });
     }
 
     function toggleAccordion(btn) {
       const item = btn.closest('.accordion-item');
-      item.classList.toggle('open');
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
     }
 
     function toggleMarquee() {
@@ -1986,7 +2070,7 @@
 
     function startActiveCallsTicker() {
       stopActiveCallsTicker();
-      if (currentRoute !== 'anasayfa' || isActiveCallsPaused) return;
+      if (currentRoute !== 'anasayfa' || isActiveCallsPaused || prefersReducedMotion || activeCalls.length < 2) return;
       activeCallsTimer = setInterval(() => {
         if (!isActiveCallsPaused && !isActiveCallsHovered && currentRoute === 'anasayfa') {
           selectActiveCall((activeCallIndex + 1) % activeCalls.length, false);
@@ -2039,7 +2123,7 @@
 
       if (actionsBox) {
         actionsBox.innerHTML = `
-          <button type="button" onclick="goToContactWithService('${call.shortTitle}')"
+          <button type="button" onclick="navigateTo('iletisim')"
                   class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap">
             Ön analiz iste
           </button>
@@ -2055,32 +2139,32 @@
       }
     }
 
-    function goToContactWithService(serviceLabel) {
-      preselectedContactService = serviceLabel;
-      navigateTo('iletisim');
-    }
-
     /* -----------------------------------------------------------
        9. SAYFA ŞABLONLARI (VIEWS)
     ------------------------------------------------------------ */
 
     // --- 1. ANASAYFA ---
     function renderHomePage() {
-      const firstCall = activeCalls[activeCallIndex];
+      if (activeCallIndex >= activeCalls.length) activeCallIndex = 0;
+      const firstCall = activeCalls[activeCallIndex] || {};
       return `
         <div class="page-animate">
           <!-- HERO BÖLÜMÜ (TAM EKRAN KURUMSAL DÜZEN) -->
           <section class="relative min-h-screen w-full flex flex-col justify-end overflow-hidden bg-slate-950">
             <!-- Arka Plan Stok Görsel: Uzaktan Görünen Toplantı Masası ve Ekip -->
-            <img
-              src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=2200"
-              onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1181370/pexels-photo-1181370.jpeg?auto=compress&cs=tinysrgb&w=2200';"
-              alt="Geniş açıdan toplantı masasında çalışan ekip"
-              class="absolute inset-0 w-full h-full object-cover object-center"
-            />
+            <picture>
+              <source type="image/webp" sizes="100vw"
+                      srcset="assets/img/hero-800.webp 800w, assets/img/hero-1400.webp 1400w, assets/img/hero-2200.webp 2200w" />
+              <img
+                src="assets/img/pexels-3183150.jpg"
+                alt="Geniş açıdan toplantı masasında çalışan ekip"
+                width="1600" height="1068" fetchpriority="high"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            </picture>
             <!-- Dengeli Koyu Katman -->
             <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/40 to-slate-950/80"></div>
-            <div class="absolute inset-0 bg-[#0B1928]/25"></div>
+            <div class="absolute inset-0 bg-brand-deep/25"></div>
 
             <!-- Alt İçerik Satırı -->
             <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-16 sm:pb-20 lg:pb-24">
@@ -2103,7 +2187,7 @@
                   <button type="button" onclick="navigateTo('iletisim')"
                           class="group relative inline-flex items-center gap-5 px-7 py-4 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-display shadow-[0_14px_34px_-8px_rgba(37,99,235,0.6)] ring-1 ring-white/25 hover:ring-white/45 transition-all duration-300 hover:-translate-y-0.5">
                     <span class="flex flex-col items-start text-left leading-tight">
-                      <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-100/90">Ücretsiz Ön Analiz</span>
+                      <span class="text-xs font-bold uppercase tracking-[0.2em] text-white">Ücretsiz Ön Analiz</span>
                       <span class="mt-0.5 text-base font-extrabold tracking-tight text-white">İletişime Geçin</span>
                     </span>
                     <span class="w-10 h-10 rounded-lg bg-white/15 group-hover:bg-white group-hover:text-brand-blue text-white flex items-center justify-center transition-all duration-300">
@@ -2118,7 +2202,7 @@
           </section>
 
           <!-- AKTİF ÇAĞRILAR ŞERİDİ (HERO HEMEN ALTI) -->
-          <section id="active-calls-bar"
+          ${activeCalls.length ? `<section id="active-calls-bar"
                    onmouseenter="isActiveCallsHovered = true"
                    onmouseleave="isActiveCallsHovered = false"
                    class="bg-gradient-to-r from-slate-100 via-slate-50 to-blue-50/60 border-y border-slate-200/90 py-10 sm:py-12">
@@ -2158,7 +2242,7 @@
                       <!-- AKTİF ÇAĞRILAR + Sayaç -->
                       <div class="inline-flex items-center gap-2">
                         <span class="text-xs font-extrabold tracking-wider uppercase text-brand-slate">AKTİF ÇAĞRILAR</span>
-                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-blue text-white text-[11px] font-bold">${activeCalls.length}</span>
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-blue text-white text-xs font-bold">${activeCalls.length}</span>
                       </div>
 
                       <!-- Süre / Durum Rozeti -->
@@ -2175,7 +2259,7 @@
 
                     <!-- Sağ: Ön Analiz İste & Detaylar -->
                     <div id="active-call-actions" class="flex items-center gap-4 shrink-0">
-                      <button type="button" onclick="goToContactWithService('${firstCall.shortTitle}')"
+                      <button type="button" onclick="navigateTo('iletisim')"
                               class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap">
                         Ön analiz iste
                       </button>
@@ -2192,7 +2276,7 @@
                       ${activeCalls.map((c, idx) => `
                         <button type="button" onclick="selectActiveCall(${idx})"
                                 class="call-tab-btn px-4 py-1.5 rounded-full text-xs ${idx === activeCallIndex ? 'font-bold bg-white border border-brand-blue text-brand-blue shadow-xs' : 'font-medium bg-slate-100/90 hover:bg-white border border-slate-200 text-slate-600 hover:text-brand-slate'} transition-all">
-                          ${c.shortTitle}${c.daysLeft !== 'Aktif Çağrı' ? ' · ' + c.daysLeft.replace(' kaldı', '') : ''}
+                          ${c.shortTitle}${/gün kaldı/.test(c.daysLeft) ? ' · ' + c.daysLeft.replace(' kaldı', '') : c.daysLeft === 'Son gün' ? ' · Son gün' : ''}
                         </button>
                       `).join('')}
                     </div>
@@ -2211,13 +2295,13 @@
                 </div>
               </div>
             </div>
-          </section>
+          </section>` : ''}
 
           <!-- LOGO ŞERİDİ & METRİKLER (TEK ÇERÇEVE İÇERİSİNDE) -->
           <section class="py-12 sm:py-14 bg-white border-b border-brand-border/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <!-- Tek Birleşik Çerçeve: Sol El Sıkışma İkonu + Logo Şeridi + 4 Temel Metrik -->
-              <div class="rounded-3xl bg-gradient-to-br from-[#3D5268] via-[#465E76] to-[#3A5068] border border-white/20 shadow-[0_20px_48px_-16px_rgba(30,41,59,0.28)] px-6 sm:px-8 py-7 sm:py-9">
+              <div class="rounded-3xl bg-gradient-to-br from-brand-panel via-brand-panelMid to-brand-panelEnd border border-white/20 shadow-[0_20px_48px_-16px_rgba(30,41,59,0.28)] px-6 sm:px-8 py-7 sm:py-9">
                 <!-- Üst Kısım: Sol El Sıkışma İkonu + Kurum & Şirket Logo Şeridi -->
                 <div class="flex flex-col md:flex-row md:items-center gap-6">
                   <!-- Sol Taraf: Belirgin El Sıkışma İkonu -->
@@ -2260,7 +2344,7 @@
                                 class="px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition-colors">
                           Durdur
                         </button>
-                        <a href="#hakkimizda" onclick="navigateTo('hakkimizda', 'referanslar'); return false;"
+                        <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'referanslar'); return false;"
                            class="text-xs font-semibold text-sky-200 hover:text-white transition-colors">
                           Tüm referanslar &rarr;
                         </a>
@@ -2269,12 +2353,12 @@
 
                     <!-- Durdurulabilir Logo Marquee -->
                     <div class="marquee-container overflow-hidden relative py-2">
-                      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#41576E] to-transparent z-10"></div>
-                      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#3C526A] to-transparent z-10"></div>
+                      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-brand-panelEdgeL to-transparent z-10"></div>
+                      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-brand-panelEdgeR to-transparent z-10"></div>
                       <div id="logo-marquee-track" class="marquee-track gap-5">
-                        ${[...referenceLogos, ...referenceLogos].map(logo => `
-                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
-                            <img src="${logo.file}" alt="${logo.name}" class="max-h-full max-w-full object-contain" />
+                        ${[...referenceLogos, ...referenceLogos].map((logo, i) => `
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3"${i >= referenceLogos.length ? ' aria-hidden="true"' : ''}>
+                            <img loading="lazy" decoding="async" src="${logo.file}" alt="${i >= referenceLogos.length ? '' : logo.name}" class="max-h-full max-w-full object-contain" />
                           </div>
                         `).join('')}
                       </div>
@@ -2313,16 +2397,16 @@
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal persona-grid">
                 <!-- Kart 1 -->
                 <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
-                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Yazılım ve teknokent firmaları" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Yazilim+ve+Teknokent'" class="w-full h-44 object-cover" />
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1522071820081-009f0129c71c.jpg" alt="Yazılım ve teknokent firmaları" class="w-full h-44 object-cover" />
                   <div class="p-6 flex-1 flex flex-col persona-body">
                     <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Yazılım ve teknokent firmaları</h3>
                     <p class="text-sm text-brand-muted leading-relaxed mb-5">Yeni ürün, yazılım ve teknoloji geliştirme projeleri; uluslararası ortaklı Ar-Ge ve dijital dönüşüm.</p></div>
                     <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
-                      <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK &rarr;</button>
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'uluslararasi')" class="text-left hover:underline">Uluslararası programlar &rarr;</button>
-                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'dijital-donusum')" class="text-left hover:underline">Dijital dönüşüm ve bakanlık Ar-Ge &rarr;</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'dijital-donusum')" class="text-left hover:underline">Dijital dönüşüm &rarr;</button>
                       </div>
                     </div>
                   </div>
@@ -2330,15 +2414,15 @@
 
                 <!-- Kart 2 -->
                 <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
-                  <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Sanayi kuruluşları ve üreticiler" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Sanayi+ve+Uretim'" class="w-full h-44 object-cover" />
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1581091226825-a6a2a5aee158.jpg" alt="Sanayi kuruluşları ve üreticiler" class="w-full h-44 object-cover" />
                   <div class="p-6 flex-1 flex flex-col persona-body">
                     <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Sanayi kuruluşları ve üreticiler</h3>
                     <p class="text-sm text-brand-muted leading-relaxed mb-5">Ürün ve süreç geliştirme, makine-teçhizat yatırımı, yeşil dönüşüm ve ihracat projeleri.</p></div>
                     <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
-                      <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'kosgeb')" class="text-left hover:underline">KOSGEB &rarr;</button>
-                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'yatirim-bolgesel')" class="text-left hover:underline">Yatırım ve bölgesel destekler &rarr;</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'yatirim-tesvik')" class="text-left hover:underline">Yatırım teşvik &rarr;</button>
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'ihracat')" class="text-left hover:underline">İhracat &rarr;</button>
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK Yeşil Dönüşüm &rarr;</button>
                       </div>
@@ -2348,12 +2432,12 @@
 
                 <!-- Kart 3 -->
                 <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
-                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Teknokentler ve Ar-Ge merkezleri" onerror="this.src='https://placehold.co/800x400/EFF6FF/2B3D4F?text=Ar-Ge+Merkezleri'" class="w-full h-44 object-cover" />
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1486406146926-c627a92ad1ab.jpg" alt="Teknokentler ve Ar-Ge merkezleri" class="w-full h-44 object-cover" />
                   <div class="p-6 flex-1 flex flex-col persona-body">
                     <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Teknokentler ve Ar-Ge merkezleri</h3>
                     <p class="text-sm text-brand-muted leading-relaxed mb-5">Ar-Ge ve Tasarım Merkezi kuruluşu ve belgelendirme, teknokent avantajları ve kurumsal kapasite.</p></div>
                     <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
-                      <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
                       <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'arge-tasarim-merkezi')" class="text-left hover:underline">Ar-Ge ve Tasarım Merkezi &rarr;</button>
                         <button type="button" onclick="navigateTo('hizmet-detay', null, 'teknoparklar')" class="text-left hover:underline">Teknoparklar &rarr;</button>
@@ -2382,11 +2466,10 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
                 ${servicesData.map(s => `
-                  <div onclick="navigateTo('hizmet-detay', null, '${s.slug}')"
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, '${s.slug}')"
                        class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
                     <!-- Renkli Stok Arka Plan Görseli -->
-                    <img src="${s.image}" alt="${s.name}"
-                         onerror="this.onerror=null; this.src='https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+                    <img loading="lazy" decoding="async" src="${s.image}" alt="${s.name}"
                          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
                     <!-- Hafif Atmosferik Renk Derinliği -->
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
@@ -2435,7 +2518,7 @@
                   <div class="relative flex flex-col">
                     <div class="relative pt-9 pb-6 px-6 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col flex-1">
                       <!-- Sağ Üst Köşede Çerçeveyi Kesen Büyük Adım Numarası -->
-                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-[#123A63] select-none"
+                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-brand-steel select-none"
                             style="background: linear-gradient(to bottom, #F8FAFC 50%, #FFFFFF 50%);">
                         ${step.num}
                       </span>
@@ -2445,14 +2528,14 @@
                     </div>
                     ${idx < 3 ? `
                       <!-- Masaüstü: Soldan Sağa Geçiş Oku -->
-                      <div class="hidden lg:flex items-center justify-center absolute top-1/2 -right-9 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-[#123A63]/25 shadow-sm text-[#123A63] pointer-events-none" aria-hidden="true">
+                      <div class="hidden lg:flex items-center justify-center absolute top-1/2 -right-9 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-brand-steel/25 shadow-sm text-brand-steel pointer-events-none" aria-hidden="true">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                       </div>
                       <!-- Mobil: Yukarıdan Aşağı Geçiş Oku -->
-                      <div class="flex sm:hidden items-center justify-center pt-4 text-[#123A63]" aria-hidden="true">
-                        <span class="w-7 h-7 rounded-full bg-white border border-[#123A63]/25 shadow-sm flex items-center justify-center">
+                      <div class="flex sm:hidden items-center justify-center pt-4 text-brand-steel" aria-hidden="true">
+                        <span class="w-7 h-7 rounded-full bg-white border border-brand-steel/25 shadow-sm flex items-center justify-center">
                           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
                           </svg>
@@ -2529,7 +2612,7 @@
                   ${!['tekmer','kosgeb'].includes(s.slug) ? `
                   <!-- Örnek Faydalar Kutusu -->
                   <div class="lg:col-span-5 bg-brand-bg rounded-xl border border-brand-border p-5">
-                    <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-3">ÖRNEK FAYDALAR</span>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-3">ÖRNEK FAYDALAR</span>
                     ${s.benefitRows ? renderBenefitRows(s.benefitRows) : `<dl class="space-y-2.5 text-sm">
                       <div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70">
                         <dt class="text-brand-muted">Destek oranı</dt>
@@ -2570,7 +2653,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="flex flex-wrap items-center justify-between gap-4 mb-6 text-xs font-medium text-brand-muted">
                 <div class="flex items-center gap-2">
-                  <a href="#hizmetlerimiz" onclick="navigateTo('hizmetlerimiz'); return false;" class="hover:text-brand-blue">Hizmetlerimiz</a>
+                  <a href="hizmetlerimiz/" onclick="navigateTo('hizmetlerimiz'); return false;" class="hover:text-brand-blue">Hizmetlerimiz</a>
                   <span>/</span>
                   <span class="text-brand-dark font-semibold">${s.name}</span>
                 </div>
@@ -2587,7 +2670,7 @@
               <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">${s.title || (s.name + ' Destekleri')}</h1>
               <p class="text-brand-muted mt-4 max-w-3xl leading-relaxed">${s.fullDesc}</p>
               <div class="mt-7">
-                <button type="button" onclick="goToContactWithService('${s.name}')"
+                <button type="button" onclick="navigateTo('iletisim')"
                         class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-sm">
                   Ücretsiz Ön Analiz
                 </button>
@@ -2700,7 +2783,7 @@
                         </div>
                         <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
                           <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">${p.rate}</span>
-                          <button type="button" onclick="goToContactWithService('${s.name} - ${p.code}')"
+                          <button type="button" onclick="navigateTo('iletisim')"
                                   class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
                             Uygunluğu sorgula &rarr;
                           </button>
@@ -2757,6 +2840,19 @@
                   </div>
                 `).join('')}
               </div>
+            </div>
+          </section>` : ''}
+
+          ${s.sources && s.sources.length ? `
+          <section id="detay-kaynaklar" class="py-10 bg-brand-bg border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 class="text-base font-bold text-brand-dark mb-1">Resmi kaynaklar</h2>
+              <p class="text-xs text-brand-muted mb-4">Oranlar ve üst limitler çağrı dönemine göre değişebilir; güncel koşullar için resmi duyuruları esas alın.</p>
+              <ul class="flex flex-wrap gap-2">
+                ${s.sources.map(src => `
+                  <li><a href="${src.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs font-medium text-brand-slate hover:text-brand-blue hover:border-brand-blue transition-colors">${src.label} <span aria-hidden="true">&nearr;</span></a></li>
+                `).join('')}
+              </ul>
             </div>
           </section>` : ''}
 
@@ -2845,11 +2941,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-4">
-                  <div class="rounded-2xl overflow-hidden border border-brand-border shadow-dropdown bg-brand-bg">
-                    <img src="sara-gemalmaz.jpg"
-                         alt="Sara Gemalmaz, PMP®"
-                         onerror="this.src='https://placehold.co/600x700/EFF6FF/2B3D4F?text=Sara+Gemalmaz'"
-                         class="w-full h-[380px] object-cover object-top" />
+                  <div class="rounded-2xl overflow-hidden border border-brand-border shadow-dropdown bg-brand-bg max-w-sm mx-auto lg:max-w-none">
+                    <img loading="lazy" decoding="async" src="assets/people/sara-gemalmaz.jpg?v=4"
+                         alt="Sara Gemalmaz, PMP®" width="720" height="900"
+                         class="w-full aspect-[4/5] object-cover object-top" />
                   </div>
                 </div>
                 <div class="lg:col-span-8 space-y-5">
@@ -2902,7 +2997,7 @@
                   <ul class="space-y-3 pt-1">
                     <li class="flex items-start gap-3 text-sm text-slate-700">
                       <span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span>
-                      <span><strong>Sanayi Gazetesi köşe yazarı:</strong> Ar-Ge, hibe ve teşvik konularında haftalık <a href="#blog" onclick="navigateTo('blog'); return false;" class="text-brand-blue font-semibold hover:underline">yazılar</a></span>
+                      <span><strong>Sanayi Gazetesi köşe yazarı:</strong> Ar-Ge, hibe ve teşvik konularında haftalık <a href="blog/" onclick="navigateTo('blog'); return false;" class="text-brand-blue font-semibold hover:underline">yazılar</a></span>
                     </li>
                     <li class="flex items-start gap-3 text-sm text-slate-700">
                       <span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span>
@@ -2919,18 +3014,6 @@
           </section>
 
           <!-- SEKTÖRLER -->
-          <section id="sektorler" class="py-14 bg-brand-bg border-b border-brand-border/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 class="text-xl font-bold text-brand-dark mb-5">Deneyim sahibi olduğumuz sektörler</h2>
-              <div class="flex flex-wrap gap-2.5">
-                ${sectors.map(sec => `
-                  <span class="px-4 py-2 rounded-full bg-white border border-brand-border text-sm font-medium text-brand-slate hover:border-brand-blue hover:text-brand-blue transition-colors">
-                    ${sec}
-                  </span>
-                `).join('')}
-              </div>
-            </div>
-          </section>
 
           <!-- REFERANSLAR -->
           <section id="referanslar" class="scroll-mt-24 py-16 bg-white">
@@ -2947,6 +3030,8 @@
                   `).join('')}
                 </div>
               </div>
+            </div>
+          </section>
 
               <div id="referans-yazilari" class="scroll-mt-24 pt-10 border-t border-brand-border">
                 <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">REFERANS YAZILARI</span>
@@ -2969,6 +3054,31 @@
                 </div>
               </div>
 
+            </div>
+          </section>
+
+          <!-- BAŞARILARIMIZI KUTLUYORUZ -->
+          <section id="basarilar" class="scroll-mt-24 py-16 bg-brand-bg border-y border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">BAŞARILARIMIZ</span>
+              <h2 class="text-2xl font-extrabold text-brand-dark mt-2">Başarılarımızı kutluyoruz</h2>
+              <p class="text-sm text-brand-muted mt-2 mb-8">Danışmanlık verdiğimiz firmaların kazandığı destekler, kabuller ve belgeler.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${successStories.map(st => `
+                  <article class="p-6 rounded-2xl bg-white border border-brand-border shadow-card flex flex-col gap-4">
+                    <div class="h-14 flex items-center">${renderBrandMark(st)}</div>
+                    <h3 class="text-sm font-bold text-brand-dark">${st.company}</h3>
+                    <ul class="space-y-2">
+                      ${st.wins.map(w => `
+                        <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                          <svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                          <span>${w}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </article>
+                `).join('')}
+              </div>
             </div>
           </section>
 
@@ -3014,7 +3124,7 @@
                     </button>
                     <div class="p-5 flex-1 flex flex-col">
                       <div class="text-xs font-semibold text-brand-blue mb-2">${t.date} • ${t.org}</div>
-                      <h3 class="text-sm font-bold text-brand-dark leading-snug flex-1">${t.title}</h3>
+                      <h2 class="text-sm font-bold text-brand-dark leading-snug flex-1">${t.title}</h2>
                       <div class="text-xs text-brand-muted mt-3">${t.place}</div>
                     </div>
                   </article>
@@ -3062,75 +3172,19 @@
           </section>
 
           <section class="py-14 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-              <!-- Sol: Uygunluk Formu -->
-              <div class="lg:col-span-7">
-                <div id="contact-form-wrapper" class="p-6 sm:p-8 rounded-2xl bg-white border border-brand-border shadow-card">
-                  <h2 class="text-xl font-bold text-brand-dark">Ücretsiz Hibe ve Teşvik Uygunluk Formu</h2>
-                  <p class="text-xs text-brand-muted mt-1 mb-6">Yaklaşık 1 dakika • Aksi belirtilmedikçe tüm alanlar zorunludur.</p>
-
-                  <form id="inomax-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ad soyad *</label>
-                        <input type="text" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-semibold text-brand-slate mb-1.5">Firma unvanı *</label>
-                        <input type="text" required placeholder="Firma Adı A.Ş. / Ltd. Şti." class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft" />
-                      </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label class="block text-xs font-semibold text-brand-slate mb-1.5">Telefon *</label>
-                        <input type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft" />
-                        <span class="block text-[11px] text-brand-muted mt-1">Ön analiz için sizi bu numaradan arayacağız.</span>
-                      </div>
-                      <div>
-                        <label class="block text-xs font-semibold text-brand-slate mb-1.5">E-posta *</label>
-                        <input type="email" required placeholder="ornek@firma.com" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label class="block text-xs font-semibold text-brand-slate mb-1.5">İlgilendiğiniz destek alanı (isteğe bağlı)</label>
-                      <select id="contact-service-select" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm bg-white focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft">
-                        <option value="">Seçiniz / Emin değilim</option>
-                        ${servicesData.map(s => `<option value="${s.name}" ${preselectedContactService.includes(s.name) ? 'selected' : ''}>${s.name}</option>`).join('')}
-                        ${preselectedContactService && !servicesData.some(s => preselectedContactService.includes(s.name)) ? `<option value="${preselectedContactService}" selected>${preselectedContactService}</option>` : ''}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label class="block text-xs font-semibold text-brand-slate mb-1.5">Proje veya yatırım konunuz (isteğe bağlı)</label>
-                      <textarea rows="4" placeholder="Planladığınız yatırım, ürün geliştirme veya Ar-Ge çalışmasından kısaca bahsedin..." class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-soft"></textarea>
-                    </div>
-
-                    <label class="flex items-start gap-2.5 text-xs text-brand-muted cursor-pointer pt-1">
-                      <input type="checkbox" required class="mt-0.5 rounded border-brand-border text-brand-blue focus:ring-brand-blue" />
-                      <span><button type="button" onclick="openLegalModal('kvkk')" class="text-brand-blue underline font-medium">KVKK Aydınlatma Metni</button>'ni okudum; kişisel verilerimin başvurumun değerlendirilmesi amacıyla işlenmesini kabul ediyorum.</span>
-                    </label>
-
-                    <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-sm transition-all">
-                      Ön analiz talebini gönder
-                    </button>
-                  </form>
-                </div>
-              </div>
-
-              <!-- Sağ: İletişim Bilgileri & Süreç -->
-              <div class="lg:col-span-5 space-y-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <!-- İletişim Bilgileri & Süreç -->
+              <div class="contents">
                 <div class="p-6 rounded-2xl bg-brand-bg border border-brand-border space-y-5">
                   <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-muted">Merkez Ofis</span>
-                    <p class="text-sm font-medium text-brand-dark mt-1">Beştepe Mah. Nergiz Sok. No: 7/2 İç Kapı: 32, Söğütözü, 06560 Yenimahalle / Ankara</p>
+                    <p class="text-sm font-medium text-brand-dark mt-1">Söğütözü Mah. Söğütözü Cad. No: 2/C İç Kapı: 16, Çankaya / Ankara</p>
                   </div>
                   <div class="pt-4 border-t border-brand-border">
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-muted">Telefon ve WhatsApp</span>
                     <div class="mt-1.5 flex flex-wrap items-center gap-3">
                       <a href="tel:+905546597684" class="text-base font-bold text-brand-dark hover:text-brand-blue">+90 554 659 76 84</a>
-                      <a href="https://wa.me/905546597684" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">WhatsApp'tan yaz</a>
+                      <a href="https://wa.me/905546597684" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors">WhatsApp'tan yaz</a>
                     </div>
                   </div>
                   <div class="pt-4 border-t border-brand-border">
@@ -3144,11 +3198,11 @@
 
                 <!-- Sonra Ne Olacak? -->
                 <div class="p-6 rounded-2xl bg-white border border-brand-border shadow-card">
-                  <h3 class="text-base font-bold text-brand-dark mb-4">Sonra ne olacak?</h3>
+                  <h2 class="text-base font-bold text-brand-dark mb-4">Sonra ne olacak?</h2>
                   <ol class="space-y-4">
                     <li class="flex items-start gap-3">
                       <span class="w-6 h-6 rounded-full bg-brand-soft text-brand-blue text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                      <span class="text-sm text-brand-slate"><strong>1 iş günü içinde</strong> sizi arıyoruz ve uygun görüşme saatini netleştiriyoruz.</span>
+                      <span class="text-sm text-brand-slate">Bize ulaştığınızda <strong>1 iş günü içinde</strong> dönüş yapıyor ve uygun görüşme saatini netleştiriyoruz.</span>
                     </li>
                     <li class="flex items-start gap-3">
                       <span class="w-6 h-6 rounded-full bg-brand-soft text-brand-blue text-xs font-bold flex items-center justify-center shrink-0">2</span>
@@ -3178,37 +3232,13 @@
       `;
     }
 
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const wrapper = document.getElementById('contact-form-wrapper');
-      wrapper.innerHTML = `
-        <div class="py-10 text-center space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand-blue flex items-center justify-center mx-auto">
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h3 class="text-2xl font-bold text-brand-dark">Ön Analiz Talebiniz Alındı</h3>
-          <p class="text-sm text-brand-muted max-w-md mx-auto leading-relaxed">
-            Teşekkür ederiz. Talebiniz <strong>İNOMAX</strong> danışmanlık ekibine iletildi. En geç <strong>1 iş günü içinde</strong> telefon veya e-posta üzerinden sizinle iletişime geçeceğiz.
-          </p>
-          <div class="pt-3">
-            <button type="button" onclick="navigateTo('anasayfa')" class="px-6 py-2.5 rounded-xl bg-brand-slate hover:bg-brand-dark text-white text-sm font-semibold transition-colors">
-              Anasayfaya Dön
-            </button>
-          </div>
-        </div>
-      `;
-      showToast('Ön analiz talebiniz başarıyla gönderildi.');
-    }
-
     /* -----------------------------------------------------------
        10. ORTAK BİLEŞENLER (AKORDEON & CTA BANNER)
     ------------------------------------------------------------ */
     function renderAccordionItem(q, a) {
       return `
         <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
-          <button type="button" onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
             <span>${q}</span>
             <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -3248,27 +3278,96 @@
     let lenisInstance = null;
 
     function initSmoothScroll() {
-      if (typeof Lenis !== 'undefined') {
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
         lenisInstance = new Lenis({
-          duration: 1.35,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
           gestureOrientation: 'vertical',
           smoothWheel: true,
-          wheelMultiplier: 0.85,
+          wheelMultiplier: 1,
           touchMultiplier: 1.6,
-          lerp: 0.075,
+          lerp: 0.12,
           autoRaf: true,
         });
-        lenisInstance.on('scroll', updateHeaderAppearance);
       } else {
         document.documentElement.classList.add('scroll-smooth');
       }
     }
 
-    function navigateTo(route, anchorId = null, serviceSlug = null) {
+    // Eski hizmet adresleri -> yeni sayfa
+    const LEGACY_SERVICE_SLUGS = { 'yatirim-tesvik': 'yatirim-bolgesel', 'hamle': 'yatirim-bolgesel', 'teknopark': 'teknoparklar', 'tkdk-ipard': 'ipard' };
+    const ROUTES = ['anasayfa', 'hizmetlerimiz', 'hizmet-detay', 'hakkimizda', 'aktiviteler', 'blog', 'blog-yazi', 'videolar', 'iletisim'];
+    const ROUTE_TITLES = {
+      anasayfa: 'İNOMAX | Ar-Ge, Hibe ve Teşvik Danışmanlığı',
+      hizmetlerimiz: 'Hizmetlerimiz | İNOMAX',
+      hakkimizda: 'Hakkımızda | İNOMAX',
+      aktiviteler: 'Aktiviteler | İNOMAX',
+      iletisim: 'İletişim | İNOMAX',
+      blog: 'Blog | İNOMAX',
+      videolar: 'Videolar | İNOMAX',
+    };
+
+    // Temiz adresler: /hakkimizda/, /hizmet/tubitak/ ... Her biri için build betiği gerçek bir dosya üretir.
+    // Dosyadan (file://) açıldığında tarayıcı adres değiştirmeye izin vermediği için #hakkimizda kullanılır.
+    const USE_HASH_URLS = location.protocol === 'file:';
+    const SITE_ROOT_URL = document.baseURI.split('#')[0];
+
+    function routeToPath(route, slug) {
+      if (route === 'anasayfa') return '';
+      if (route === 'hizmet-detay') return 'hizmet/' + slug + '/';
+      if (route === 'blog-yazi') return 'blog/' + window.currentBlogSlug + '/';
+      return route + '/';
+    }
+
+    function parseRoutePath(path) {
+      const h = decodeURIComponent(path || '').replace(/^[#\/]+/, '').replace(/index\.html$/, '').replace(/\/+$/, '');
+      if (!h) return { route: 'anasayfa', known: true };
+      const m = h.match(/^hizmet[\/-](.+)$/);
+      const slug = m && (LEGACY_SERVICE_SLUGS[m[1]] || m[1]);
+      if (slug && servicesData.some(s => s.slug === slug)) return { route: 'hizmet-detay', slug, known: true };
+      const bm = h.match(/^blog\/(.+)$/);
+      if (bm && (window.BLOG_POSTS || []).some(p => p.slug === bm[1])) { window.currentBlogSlug = bm[1]; return { route: 'blog-yazi', known: true }; }
+      if (ROUTES.includes(h) && h !== 'hizmet-detay' && h !== 'blog-yazi') return { route: h, known: true };
+      return { route: 'anasayfa', known: false };
+    }
+
+    function routeFromLocation() {
+      const fromHash = parseRoutePath(location.hash);
+      if (location.hash && fromHash.known) return fromHash;
+      const rootPath = new URL(SITE_ROOT_URL).pathname;
+      const rel = location.pathname.startsWith(rootPath) ? location.pathname.slice(rootPath.length) : '';
+      return parseRoutePath(rel);
+    }
+
+    function urlForRoute(route, slug) {
+      if (USE_HASH_URLS) {
+        const path = routeToPath(route, slug).replace(/\/$/, '');
+        const page = location.href.split('#')[0];
+        return page + '#' + (path || 'anasayfa');
+      }
+      return new URL(routeToPath(route, slug), SITE_ROOT_URL).href;
+    }
+
+    function updateDocumentTitle() {
+      if (currentRoute === 'hizmet-detay') {
+        const svc = servicesData.find(s => s.slug === currentServiceSlug);
+        document.title = (svc ? (svc.seoTitle || svc.title || svc.name) : 'Hizmet Detayı') + ' | İNOMAX';
+      } else if (currentRoute === 'blog-yazi') {
+        const post = (window.BLOG_POSTS || []).find(p => p.slug === window.currentBlogSlug);
+        document.title = (post ? post.title : 'Blog') + ' | İNOMAX';
+      } else {
+        document.title = ROUTE_TITLES[currentRoute] || ROUTE_TITLES.anasayfa;
+      }
+    }
+
+    function navigateTo(route, anchorId = null, serviceSlug = null, options = {}) {
       currentRoute = route;
       if (serviceSlug) currentServiceSlug = serviceSlug;
+      if (options.push !== false) {
+        const target = urlForRoute(currentRoute, currentServiceSlug);
+        const current = USE_HASH_URLS ? location.href : location.href.split('#')[0];
+        if (target !== current) history.pushState(null, '', target);
+      }
       renderCurrentRoute();
 
       if (anchorId) {
@@ -3315,7 +3414,7 @@
 
       if (mode === 'floating') {
         header.className = 'fixed top-0 left-0 right-0 z-50 pointer-events-none pt-3.5 px-4 sm:px-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
-        shell.className = 'pointer-events-auto mx-auto w-full max-w-6xl rounded-2xl bg-[#2B3D4F]/80 backdrop-blur-xl border border-white/20 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.34)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
+        shell.className = 'pointer-events-auto mx-auto w-full max-w-6xl rounded-2xl bg-brand-slate/80 backdrop-blur-xl border border-white/20 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.34)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
         inner.className = 'w-full px-5 sm:px-7 transition-all duration-500';
         row.className = 'flex items-center justify-between h-[76px] transition-all duration-500';
         if (mobileBtn) {
@@ -3333,7 +3432,7 @@
           mobileBtn.className = 'lg:hidden p-2.5 rounded-xl border border-white/30 text-white hover:bg-white/10 transition-colors';
         }
         if (ctaBtn) {
-          ctaBtn.className = 'hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-white/35 bg-white/10 hover:bg-white hover:text-[#12263A] text-white text-[15px] font-semibold backdrop-blur-sm transition-all duration-200';
+          ctaBtn.className = 'hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-white/35 bg-white/10 hover:bg-white hover:text-brand-ink text-white text-[15px] font-semibold backdrop-blur-sm transition-all duration-200';
         }
       } else {
         header.className = 'fixed top-0 left-0 right-0 z-50 pointer-events-none pt-0 px-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
@@ -3344,7 +3443,7 @@
           mobileBtn.className = 'lg:hidden p-2.5 rounded-xl border border-brand-border text-brand-slate hover:bg-brand-bg transition-colors';
         }
         if (ctaBtn) {
-          ctaBtn.className = 'hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#12263A] hover:bg-brand-blue text-white text-[15px] font-semibold shadow-sm transition-all duration-200';
+          ctaBtn.className = 'hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-brand-ink hover:bg-brand-blue text-white text-[15px] font-semibold shadow-sm transition-all duration-200';
         }
       }
 
@@ -3419,6 +3518,8 @@
         else root.innerHTML = renderHomePage();
       }
 
+      updateDocumentTitle();
+      closeNavMenus();
       updateHeaderAppearance();
       initScrollReveal();
       if (currentRoute === 'anasayfa') startActiveCallsTicker();
@@ -3430,19 +3531,28 @@
       // Logoları yerleştir
       document.getElementById('footer-logo-container').innerHTML = getInomaxLogo('light', 'footer');
       initSmoothScroll();
-      window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+      // Header'ı yalnızca görünümü değişmesi gerektiğinde güncelle (kare başına en fazla bir kontrol)
+      let headerCheckQueued = false;
+      window.addEventListener('scroll', () => {
+        if (headerCheckQueued) return;
+        headerCheckQueued = true;
+        requestAnimationFrame(() => {
+          headerCheckQueued = false;
+          if (getHeaderMode() !== lastHeaderTheme) updateHeaderAppearance();
+        });
+      }, { passive: true });
 
       // Masaüstü Dropdown, Mobil Menü ve Footer Hizmet Linklerini Doldur
       document.getElementById('desktop-services-dropdown').innerHTML = servicesData.map(s => `
-        <a href="#hizmet-${s.slug}" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); return false;"
+        <a href="hizmet/${s.slug}/" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); return false;"
            class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg transition-colors">
-          <span class="text-[11px] font-bold text-brand-blue/70">${s.num}</span>
+          <span class="text-xs font-bold text-brand-blue/70">${s.num}</span>
           <span>${s.name}</span>
         </a>
       `).join('');
 
       document.getElementById('mobile-services-links').innerHTML = servicesData.map(s => `
-        <a href="#hizmet-${s.slug}" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); closeMobileMenu(); return false;"
+        <a href="hizmet/${s.slug}/" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); closeMobileMenu(); return false;"
            class="block px-3 py-2 rounded-lg text-sm text-brand-slate hover:text-brand-blue hover:bg-brand-bg">
           ${s.num}. ${s.name}
         </a>
@@ -3450,17 +3560,58 @@
 
       document.getElementById('footer-services-list').innerHTML = servicesData.map(s => `
         <li>
-          <a href="#hizmet-${s.slug}" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); return false;" class="hover:text-white transition-colors">
+          <a href="hizmet/${s.slug}/" onclick="navigateTo('hizmet-detay', null, '${s.slug}'); return false;" class="hover:text-white transition-colors">
             ${s.name}
           </a>
         </li>
       `).join('');
+
+      // Menü dışına tıklayınca veya odak menüden çıkınca açılır listeyi kapat
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-group')) closeNavMenus();
+      });
+      document.querySelectorAll('.nav-group').forEach(g => {
+        g.addEventListener('focusout', (e) => {
+          if (!g.contains(e.relatedTarget)) closeNavMenus();
+        });
+      });
 
       // Modal dışına tıklayınca kapat
       document.getElementById('global-modal').addEventListener('click', (e) => {
         if (e.target.id === 'global-modal') closeModal();
       });
 
+      // Tarayıcı geri/ileri tuşları ve paylaşılan bağlantılar
+      window.addEventListener('popstate', () => {
+        const r = routeFromLocation();
+        closeModal();
+        closeMobileMenu();
+        navigateTo(r.route, null, r.slug, { push: false });
+      });
+
+      // Klavye: Escape ile kapat, kart bağlantılarını Enter/Boşluk ile aç
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openGroup = document.querySelector('.nav-group.open');
+          if (openGroup) {
+            closeNavMenus();
+            openGroup.querySelector(':scope > button')?.focus();
+          } else if (isModalOpen()) closeModal();
+          else closeMobileMenu();
+        } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="link"][onclick]')) {
+          e.preventDefault();
+          e.target.click();
+        }
+      });
+
+      const initial = routeFromLocation();
+      currentRoute = initial.route;
+      if (initial.slug) currentServiceSlug = initial.slug;
+      // Eski #hakkimizda bağlantılarını ve bilinmeyen adresleri temiz adrese çevir
+      if (!USE_HASH_URLS) {
+        const clean = urlForRoute(currentRoute, currentServiceSlug);
+        if (clean !== location.href) history.replaceState(null, '', clean);
+      }
       renderCurrentRoute();
     }
 
