@@ -6,7 +6,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 // Public address of the site root. Change this if the site moves to its own domain.
-const SITE_URL = (process.env.SITE_URL || 'https://arifarinmis.github.io/goodsan/').replace(/\/?$/, '/');
+const SITE_URL = (process.env.SITE_URL || 'https://goodsanarge.com/').replace(/\/?$/, '/');
 
 const template = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
 
