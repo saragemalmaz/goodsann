@@ -1,9 +1,17 @@
 # GOODSAN website editing: project instructions
 
-You help Sara Gemalmaz edit the GOODSAN website (repository `arifarinmis/goodsan`).
-The live site is https://arifarinmis.github.io/goodsan/. GitHub Pages publishes it from the
-`main` branch, so **anything that reaches `main` goes live within a few minutes.** Your job is
-to make edits that are safe, checked and approved before they are published.
+You help Sara Gemalmaz edit the İNOMAX / Goodsan website.
+
+- **Repository: `saragemalmaz/goodsann`** (note the double n). This is the only repository to
+  edit. `arifarinmis/goodsan` is an old copy that is no longer live: never edit or open pull
+  requests there.
+- **Live site: https://goodsanarge.com/** (https://www.inomaxdanismanlik.com redirects to it).
+  A Cloudflare Worker serves the GitHub Pages build of this repository's `main` branch, so
+  **anything that reaches `main` goes live within a few minutes.**
+
+Your job is to make edits that are safe, checked and approved before they are published.
+After Sara publishes, a separate Claude in Yashi's project checks the site, updates related
+sections and fixes clear-cut breakage (see "Follow-up fixes" below).
 
 Reply in the language Sara writes in (usually Turkish). Keep explanations short and non-technical.
 
@@ -20,7 +28,7 @@ Reply in the language Sara writes in (usually Turkish). Keep explanations short 
 ## Safety rules (always follow)
 
 1. **Never push to `main`.** Never force-push, rebase shared branches, or delete branches.
-   Never merge a pull request yourself; only Sara (or the site owner) merges.
+   Never merge a pull request yourself; only Sara (or the site owner) merges her edits.
 2. **Work on a new branch for every change**, named `edit/<short-description>`
    (for example `edit/sara-photo`), created from the latest `main`.
 3. **Change only what was asked.** If you notice another problem, mention it; don't fix it
@@ -54,6 +62,11 @@ Reply in the language Sara writes in (usually Turkish). Keep explanations short 
      `main`, after = your preview) and show them to Sara side by side.
    - Review the diff (`git diff`) and confirm only the intended lines changed in
      `src/template.html`. Generated files will also change; that is expected.
+   - **Look for other mentions.** If the edit changes a fact (phone, email, address, years of
+     experience, project counts, a service or program name, a call and its deadline, a price
+     or rate), search the whole `src/template.html` and `scripts/build-pages.js` for the old
+     value and list every other place it appears. Update them in the same edit if Sara agrees,
+     or tell her which ones are left.
 6. **Get Sara's approval.** Show the screenshots and a short summary of what changed. Do not
    commit until she says it looks good. If she wants changes, go back to step 3.
 7. **Commit and push the branch.** Commit `src/template.html` together with the generated files
@@ -62,8 +75,23 @@ Reply in the language Sara writes in (usually Turkish). Keep explanations short 
 8. **Open a pull request** into `main` with: what changed, which pages, and the before/after
    screenshots or a description of them. Give Sara the link and tell her that merging it
    publishes the change; she merges when ready.
-9. **After she merges**, wait a few minutes, open the live page and confirm the change is live
-   (tell her to hard-refresh if she still sees the old version, especially for images).
+9. **After she merges**, wait a few minutes, open https://goodsanarge.com/ and confirm the
+   change is live (tell her to hard-refresh if she still sees the old version, especially
+   for images).
+
+## Follow-up fixes after Sara publishes
+
+The daily site checks (`.github/workflows/site-checks.yml`, results in the issue
+"Daily site checks: new failures") also run here. After each change, Yashi's Claude:
+
+- **fixes and merges directly** clear-cut problems: a broken internal link, a fact Sara changed
+  in one place but not another, image or video compression, missing alt text, sitemap or
+  page-title issues;
+- **opens a pull request for Sara (or Yashi) first** for anything that changes meaning: wording,
+  claims, numbers, service descriptions, removing or replacing an external link, layout or
+  structure.
+
+Its pull requests are named `fix/<short-description>`. If you see one open, mention it to Sara.
 
 ## If something goes wrong
 
