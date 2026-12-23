@@ -1,6 +1,10 @@
 # GOODSAN web sitesi
 
-Live: https://arifarinmis.github.io/goodsan/ (GitHub Pages, `main` branch)
+Live: https://goodsanarge.com/ (Cloudflare Worker serving this repository's GitHub Pages build of `main`).
+https://www.inomaxdanismanlik.com redirects there.
+
+This repository (`saragemalmaz/goodsann`) is the source of the live site. `arifarinmis/goodsan` is an
+older copy that is no longer published; don't edit it.
 
 ## Editing
 
@@ -23,5 +27,4 @@ The site is a single-page app. `scripts/build-pages.js` writes a copy of the tem
 every page (`hakkimizda/`, `hizmet/tubitak/`, ...) with its own title, description and
 canonical URL, so each address is a real file that GitHub Pages can serve.
 
-If the site moves to its own domain, change `SITE_URL` in `scripts/build-pages.js`
-and run `npm run build`.
+`SITE_URL` in `scripts/build-pages.js` is https://goodsanarge.com/.
