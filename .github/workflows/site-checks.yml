@@ -124,10 +124,28 @@ jobs:
         continue-on-error: true
         run: npx playwright test
 
-      - name: Lighthouse
+      # Speed is measured on the live site (compressed, served through Cloudflare), so the score
+      # matches what visitors get. First wait until goodsanarge.com serves this commit's build.
+      - name: Wait for the live site to show this version
+        continue-on-error: true
+        run: |
+          main_hash() { tr -d '\n' | grep -o '<main id="app-root".*</main>' | md5sum; }
+          want=$(main_hash < index.html)
+          for i in $(seq 1 40); do
+            got=$(curl -fsS "${LIVE_URL}?check=$(date +%s)" | main_hash || true)
+            if [ "$got" = "$want" ]; then echo "Live site matches this build"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::Live site did not match this build after 10 minutes; measuring it anyway"
+        env:
+          LIVE_URL: https://goodsanarge.com/
+
+      - name: Lighthouse (live site)
         working-directory: tests
         continue-on-error: true
         run: node lighthouse.mjs
+        env:
+          SITE_URL: https://goodsanarge.com/
 
       - name: Link check
         working-directory: tests
