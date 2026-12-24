@@ -59,8 +59,15 @@ const CSS_VERSION = require('crypto').createHash('md5')
 
 const escapeAttr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function render({ base, title, description, canonical }) {
+// The home page's hero photo is the largest element on first load. It is drawn by JavaScript,
+// so the browser only finds it late: preload it on the home page only.
+const HERO_PRELOAD = '<link rel="preload" as="image" href="assets/img/hero-800.webp" ' +
+  'imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1400.webp 1400w, assets/img/hero-2200.webp 2200w" ' +
+  'imagesizes="100vw" fetchpriority="high" />';
+
+function render({ base, title, description, canonical, home = false }) {
   return template
+    .replaceAll('{{HERO_PRELOAD}}', home ? HERO_PRELOAD : '')
     .replaceAll('{{BASE}}', base)
     .replaceAll('{{TITLE}}', escapeAttr(title))
     .replaceAll('{{DESCRIPTION}}', escapeAttr(description))
@@ -75,7 +82,7 @@ for (const page of pages) {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(
     path.join(outDir, 'index.html'),
-    render({ base, title: page.title, description: page.description, canonical: SITE_URL + page.path })
+    render({ base, title: page.title, description: page.description, canonical: SITE_URL + page.path, home: page.path === '' })
   );
 }
 
