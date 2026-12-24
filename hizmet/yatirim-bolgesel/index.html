@@ -64,7 +64,7 @@
   <script src="videos.js" defer></script>
 
   <!-- Derlenmiş Tailwind CSS (npm run build ile üretilir) -->
-  <link rel="stylesheet" href="assets/styles.css?v=58380474" />
+  <link rel="stylesheet" href="assets/styles.css?v=848b5e2b" />
 
   <style>
     /* Lenis yumuşak kaydırma temel kuralları */
@@ -130,7 +130,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 80s linear infinite;
+      animation: marqueeScroll 80s linear infinite reverse;
     }
     .marquee-track.paused {
       animation-play-state: paused;
@@ -188,6 +188,8 @@
       }
       .reveal { opacity: 1; transform: none; }
       .marquee-track { animation: none !important; }
+      .marquee-scroll { overflow-x: auto; }
+      .marquee-scroll [aria-hidden="true"], .marquee-scroll-btn { display: none; }
     }
   </style>
 <style>
@@ -2363,6 +2365,12 @@
       btn.setAttribute('aria-expanded', String(isOpen));
     }
 
+    function toggleSlider(btn) {
+      const area = btn.closest('div').parentElement;
+      const track = area.querySelector('.marquee-track');
+      btn.textContent = track.classList.toggle('paused') ? 'Devam Et' : 'Durdur';
+    }
+
     function toggleMarquee() {
       isMarqueePaused = !isMarqueePaused;
       const track = document.getElementById('logo-marquee-track');
@@ -3334,63 +3342,115 @@
                 <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">REFERANSLARIMIZ</span>
                 <h2 class="text-2xl font-extrabold text-brand-dark mt-2">Birlikte çalıştığımız şirketler</h2>
                 <p class="text-sm text-brand-muted mt-2 mb-8">Savunmadan gıdaya, yazılımdan enerjiye farklı sektörlerden teknoloji ve sanayi kuruluşları.</p>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  ${referenceLogos.map(logo => `
-                    <div class="h-28 rounded-xl bg-white border border-brand-border flex items-center justify-center p-4">
-                      <img src="${logo.file}" alt="${logo.name}" class="max-h-full max-w-full object-contain" />
-                    </div>
-                  `).join('')}
+                <div class="flex justify-end mb-3">
+                  <button type="button" onclick="toggleSlider(this)" aria-label="Logoların hareketini durdur veya devam ettir"
+                          class="marquee-scroll-btn shrink-0 px-3.5 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-slate hover:text-brand-blue transition-colors">Durdur</button>
+                </div>
+                <div class="marquee-container marquee-scroll overflow-hidden">
+                  <div class="marquee-track">
+                    ${[...referenceLogos, ...referenceLogos].map((logo, i) => `
+                      <div class="shrink-0 w-48 h-28 mr-4 rounded-xl bg-white border border-brand-border flex items-center justify-center p-4"${i >= referenceLogos.length ? ' aria-hidden="true"' : ''}>
+                        <img src="${logo.file}" alt="${i >= referenceLogos.length ? '' : logo.name}" class="max-h-full max-w-full object-contain" />
+                      </div>
+                    `).join('')}
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
 
               <div id="referans-yazilari" class="scroll-mt-24 pt-10 border-t border-brand-border">
                 <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">REFERANS YAZILARI</span>
-                <h2 class="text-2xl font-extrabold text-brand-dark mt-2 mb-8">Birlikte çalıştıklarımız ne diyor?</h2>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-4 mt-2 mb-8">
+                  <h2 class="text-2xl font-extrabold text-brand-dark">Birlikte çalıştıklarımız ne diyor?</h2>
+                  <button type="button" onclick="toggleSlider(this)" aria-label="Referans yazılarının hareketini durdur veya devam ettir"
+                          class="marquee-scroll-btn shrink-0 px-3.5 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-slate hover:text-brand-blue transition-colors">Durdur</button>
+                </div>
+                <div class="marquee-container marquee-scroll overflow-hidden">
+                  <div class="marquee-track">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Gemalmaz’dan ARGE Merkezimizin teknik sürdürme danışmanlığı konusunda 4 yıl boyunca destek aldık. Profesyonel ve çözüm odaklı yaklaşımları, konulara hakimiyeti ve deneyimi ile ARGE Merkezimizin sağlıklı olarak yönetilmesine ve daha fazla gelişim göstermesine olumlu katkıları olmuştur.”</blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/galip-capci.jpg" alt="Galip ÇAPÇI" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Galip ÇAPÇI</div><div class="text-xs text-brand-muted mt-0.5">ARGE Projeleri Yöneticisi</div></div>
                     </figcaption>
                   </figure>
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Gemalmaz ile Ar-Ge Merkezi yürütüm süreçlerinde çalışmaktan büyük memnuniyet duyduk. Kendisiyle Ar-Ge Merkezi kurulum, sürdürülebilirlik ve danışmanlık hizmetleri kapsamında bir iş birliği gerçekleştirdik. Profesyonel yaklaşımı, detaylara verdiği önem ve çözüm odaklı önerileri sayesinde projelerimizde verimliliği artırırken hem de stratejik hedeflerimize ulaşmamızda önemli adımlar attık. Özellikle Ar-Ge Merkezi danışmanlığı sürecinde sağladığı yenilikçi çözümler, süreç yönetimindeki etkinliği ve iş süreçlerimizi optimize etmemize ve rakiplerimize karşı rekabet gücümüzü artırmamızda büyük katkı sağladı. Sara Hanım’ın bilgi birikimi ve vizyonu, firmamızın Ar-Ge Merkezi kapasitesini güçlendirerek sürdürülebilir bir başarı elde etmemize yardımcı oldu.”</blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/samet-donerkaya.jpg" alt="Samet DÖNERKAYA" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Samet DÖNERKAYA</div><div class="text-xs text-brand-muted mt-0.5">Makine Yüksek Mühendisi · BVS CRANES Ar-Ge Merkezi Yöneticisi</div></div>
                     </figcaption>
                   </figure>
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Hanım ile TÜBİTAK 1507 projemiz ve Ticaret Bakanlığı ihracat destekleri kapsamında çalışma fırsatımız oldu. Mevzuata hâkimiyeti, çözüm odaklı yaklaşımı, iletişim ve takip disipliniyle süreçlerimize önemli katkılar sağladı. Profesyonelliği ve güvenilirliği nedeniyle kendisini gönül rahatlığıyla tavsiye ederim.”</blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/kursat-aktas.jpg" alt="Kürşat AKTAŞ" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Kürşat AKTAŞ</div><div class="text-xs text-brand-muted mt-0.5">Kurucu · Neoplant</div></div>
                     </figcaption>
                   </figure>
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1"><p>“Sara Gemalmaz ile merkezimizin faaliyetlerinin yürütülmesinde birlikte çalıştık. Çok sayıda ayrıntının aynı anda takip edilmesi gereken bu süreçte işleri planlı ve sakin bir şekilde yürüttü. Faaliyet raporu ve denetim hazırlıklarındaki titizliği hepimizin işini kolaylaştırdı.</p><p class="mt-3">Sara'nın en çok takdir ettiğim yönü iletişim ve takip disiplini oldu. Üstlendiği işi sonuna kadar takip eder, süreç hakkında zamanında bilgi verir ve sorunları büyümeden gündeme getirir. Güvenilirliği ve özeniyle birlikte çalışmaktan memnuniyet duyduğum biridir. Kendisini içtenlikle tavsiye ederim.”</p></blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/isil-koroglu.jpg" alt="Işıl KÖROĞLU" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Işıl KÖROĞLU</div><div class="text-xs text-brand-muted mt-0.5">Ar-Ge Koordinatörü</div></div>
                     </figcaption>
                   </figure>
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1"><p>“Sara Gemalmaz ile Ankutsan bünyesinde yürüttüğümüz Ar-Ge ve Tasarım Merkezi süreçlerinde birlikte çalışma fırsatı buldum. Proje danışmanlığı ve denetim hazırlık süreçlerinde uzmanlığı, yol gösterici yaklaşımı ve titiz süreç takibiyle çalışmalarımıza değerli katkılar sağladı.</p><p class="mt-3">Bilgi birikiminin yanı sıra güçlü iletişimi, ulaşılabilirliği ve çözüm odaklı yaklaşımıyla güvenilir bir iş ortağı oldu. Kendisiyle çalışmaktan büyük memnuniyet duydum. Ar-Ge ve Tasarım Merkezi danışmanlığı alanında profesyonel destek almak isteyen tüm kurumlara kendisini gönül rahatlığıyla tavsiye ederim.”</p></blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/havva-didesu-corekci.jpg" alt="Havva Didesu ÇÖREKCİ" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Havva Didesu ÇÖREKCİ</div><div class="text-xs text-brand-muted mt-0.5">Tasarım Merkezi Yöneticisi · Ankutsan</div></div>
                     </figcaption>
                   </figure>
-                  <figure class="p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                  <figure class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
                     <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Hanım ile eski şirketimde Ar-Ge Merkezi kurulum sürecinde ve TÜBİTAK 1707 projesinin raporlama döneminde birlikte çalışma fırsatı buldum. Süreçlere hâkimiyeti, çözüm odaklı yaklaşımı ve iş takibindeki titizliğiyle her zaman güven veren bir çalışma arkadaşı oldu. Kendisiyle çalışmaktan memnuniyet duydum.”</blockquote>
                     <figcaption class="flex items-center gap-4 mt-6">
                       <img src="referanslar/beyza-gizem-duman.jpg" alt="Beyza Gizem DUMAN" class="w-14 h-14 rounded-full object-cover shrink-0" />
                       <div><div class="font-bold text-brand-dark text-sm">Beyza Gizem DUMAN</div><div class="text-xs text-brand-muted mt-0.5">R&amp;D Proje Uzman Mühendisi</div></div>
                     </figcaption>
                   </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Gemalmaz’dan ARGE Merkezimizin teknik sürdürme danışmanlığı konusunda 4 yıl boyunca destek aldık. Profesyonel ve çözüm odaklı yaklaşımları, konulara hakimiyeti ve deneyimi ile ARGE Merkezimizin sağlıklı olarak yönetilmesine ve daha fazla gelişim göstermesine olumlu katkıları olmuştur.”</blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/galip-capci.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Galip ÇAPÇI</div><div class="text-xs text-brand-muted mt-0.5">ARGE Projeleri Yöneticisi</div></div>
+                    </figcaption>
+                  </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Gemalmaz ile Ar-Ge Merkezi yürütüm süreçlerinde çalışmaktan büyük memnuniyet duyduk. Kendisiyle Ar-Ge Merkezi kurulum, sürdürülebilirlik ve danışmanlık hizmetleri kapsamında bir iş birliği gerçekleştirdik. Profesyonel yaklaşımı, detaylara verdiği önem ve çözüm odaklı önerileri sayesinde projelerimizde verimliliği artırırken hem de stratejik hedeflerimize ulaşmamızda önemli adımlar attık. Özellikle Ar-Ge Merkezi danışmanlığı sürecinde sağladığı yenilikçi çözümler, süreç yönetimindeki etkinliği ve iş süreçlerimizi optimize etmemize ve rakiplerimize karşı rekabet gücümüzü artırmamızda büyük katkı sağladı. Sara Hanım’ın bilgi birikimi ve vizyonu, firmamızın Ar-Ge Merkezi kapasitesini güçlendirerek sürdürülebilir bir başarı elde etmemize yardımcı oldu.”</blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/samet-donerkaya.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Samet DÖNERKAYA</div><div class="text-xs text-brand-muted mt-0.5">Makine Yüksek Mühendisi · BVS CRANES Ar-Ge Merkezi Yöneticisi</div></div>
+                    </figcaption>
+                  </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Hanım ile TÜBİTAK 1507 projemiz ve Ticaret Bakanlığı ihracat destekleri kapsamında çalışma fırsatımız oldu. Mevzuata hâkimiyeti, çözüm odaklı yaklaşımı, iletişim ve takip disipliniyle süreçlerimize önemli katkılar sağladı. Profesyonelliği ve güvenilirliği nedeniyle kendisini gönül rahatlığıyla tavsiye ederim.”</blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/kursat-aktas.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Kürşat AKTAŞ</div><div class="text-xs text-brand-muted mt-0.5">Kurucu · Neoplant</div></div>
+                    </figcaption>
+                  </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1"><p>“Sara Gemalmaz ile merkezimizin faaliyetlerinin yürütülmesinde birlikte çalıştık. Çok sayıda ayrıntının aynı anda takip edilmesi gereken bu süreçte işleri planlı ve sakin bir şekilde yürüttü. Faaliyet raporu ve denetim hazırlıklarındaki titizliği hepimizin işini kolaylaştırdı.</p><p class="mt-3">Sara'nın en çok takdir ettiğim yönü iletişim ve takip disiplini oldu. Üstlendiği işi sonuna kadar takip eder, süreç hakkında zamanında bilgi verir ve sorunları büyümeden gündeme getirir. Güvenilirliği ve özeniyle birlikte çalışmaktan memnuniyet duyduğum biridir. Kendisini içtenlikle tavsiye ederim.”</p></blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/isil-koroglu.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Işıl KÖROĞLU</div><div class="text-xs text-brand-muted mt-0.5">Ar-Ge Koordinatörü</div></div>
+                    </figcaption>
+                  </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1"><p>“Sara Gemalmaz ile Ankutsan bünyesinde yürüttüğümüz Ar-Ge ve Tasarım Merkezi süreçlerinde birlikte çalışma fırsatı buldum. Proje danışmanlığı ve denetim hazırlık süreçlerinde uzmanlığı, yol gösterici yaklaşımı ve titiz süreç takibiyle çalışmalarımıza değerli katkılar sağladı.</p><p class="mt-3">Bilgi birikiminin yanı sıra güçlü iletişimi, ulaşılabilirliği ve çözüm odaklı yaklaşımıyla güvenilir bir iş ortağı oldu. Kendisiyle çalışmaktan büyük memnuniyet duydum. Ar-Ge ve Tasarım Merkezi danışmanlığı alanında profesyonel destek almak isteyen tüm kurumlara kendisini gönül rahatlığıyla tavsiye ederim.”</p></blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/havva-didesu-corekci.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Havva Didesu ÇÖREKCİ</div><div class="text-xs text-brand-muted mt-0.5">Tasarım Merkezi Yöneticisi · Ankutsan</div></div>
+                    </figcaption>
+                  </figure>
+                  <figure aria-hidden="true" class="w-[80vw] sm:w-[420px] shrink-0 mr-6 p-6 sm:p-7 rounded-2xl bg-brand-bg border border-brand-border flex flex-col">
+                    <blockquote class="text-sm text-brand-slate leading-7 flex-1">“Sara Hanım ile eski şirketimde Ar-Ge Merkezi kurulum sürecinde ve TÜBİTAK 1707 projesinin raporlama döneminde birlikte çalışma fırsatı buldum. Süreçlere hâkimiyeti, çözüm odaklı yaklaşımı ve iş takibindeki titizliğiyle her zaman güven veren bir çalışma arkadaşı oldu. Kendisiyle çalışmaktan memnuniyet duydum.”</blockquote>
+                    <figcaption class="flex items-center gap-4 mt-6">
+                      <img src="referanslar/beyza-gizem-duman.jpg" alt="" class="w-14 h-14 rounded-full object-cover shrink-0" />
+                      <div><div class="font-bold text-brand-dark text-sm">Beyza Gizem DUMAN</div><div class="text-xs text-brand-muted mt-0.5">R&amp;D Proje Uzman Mühendisi</div></div>
+                    </figcaption>
+                  </figure>
+                  </div>
                 </div>
               </div>
 
