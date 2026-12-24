@@ -340,7 +340,962 @@
        ANA İÇERİK ALANI (SPA VIEWPORT)
   ========================================================== -->
   <!-- min-h-screen keeps the footer below the fold until the page content is drawn (no layout jump) -->
-  <main id="app-root" class="flex-1 min-h-screen"></main>
+  <main id="app-root" class="flex-1 min-h-screen" data-prerendered><div class="">
+          <!-- HERO BÖLÜMÜ (TAM EKRAN KURUMSAL DÜZEN) -->
+          <section class="relative min-h-screen w-full flex flex-col justify-end overflow-hidden bg-slate-950">
+            <!-- Arka Plan Stok Görsel: Uzaktan Görünen Toplantı Masası ve Ekip -->
+            <picture>
+              <source type="image/webp" sizes="100vw" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1400.webp 1400w, assets/img/hero-2200.webp 2200w">
+              <img src="assets/img/pexels-3183150.jpg" alt="Geniş açıdan toplantı masasında çalışan ekip" width="1600" height="1068" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center">
+            </picture>
+            <!-- Dengeli Koyu Katman -->
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/40 to-slate-950/80"></div>
+            <div class="absolute inset-0 bg-brand-deep/25"></div>
+
+            <!-- Alt İçerik Satırı -->
+            <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-16 sm:pb-20 lg:pb-24">
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12">
+                <!-- Sol: Kalın Sans-Serif Başlık & Alt Metin -->
+                <div class="max-w-3xl">
+                  <div class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-blue-200/95 mb-5">
+                    OPTİMUM FAYDA, MAKSİMUM İNOVASYON
+                  </div>
+                  <h1 class="font-display text-3xl sm:text-4xl lg:text-[52px] font-extrabold text-white tracking-[-0.015em] leading-[1.3] sm:leading-[1.28] lg:leading-[1.26]">
+                    Ar-Ge, yatırım ve ihracat projeleriniz için doğru hibe ve teşviki birlikte bulalım
+                  </h1>
+                  <p class="mt-6 font-sans text-base sm:text-lg text-white/85 font-medium leading-[1.7] max-w-2xl">
+                    TÜBİTAK, KOSGEB, Ar-Ge / Tasarım Merkezi, Teknopark, TEKMER gibi Ar-Ge ve yatırım, ihracat desteklerinde 10 yılı aşkın deneyimle yazılımdan savunmaya pek çok sektörde projeleri fikirden üretime taşıyoruz.
+                  </p>
+                  <p class="mt-5 font-sans text-sm sm:text-base text-white font-semibold leading-relaxed">
+                    Goodsan Ar-Ge, bir İnomax A.Ş. markasıdır.
+                  </p>
+                </div>
+
+                <!-- Sağ: Modern İki Katmanlı İletişime Geçin Butonu -->
+                <div class="shrink-0 lg:mb-1">
+                  <button type="button" onclick="navigateTo('iletisim')" class="group relative inline-flex items-center gap-5 px-7 py-4 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-display shadow-[0_14px_34px_-8px_rgba(37,99,235,0.6)] ring-1 ring-white/25 hover:ring-white/45 transition-all duration-300 hover:-translate-y-0.5">
+                    <span class="flex flex-col items-start text-left leading-tight">
+                      <span class="text-xs font-bold uppercase tracking-[0.2em] text-white">Ücretsiz Ön Analiz</span>
+                      <span class="mt-0.5 text-base font-extrabold tracking-tight text-white">İletişime Geçin</span>
+                    </span>
+                    <span class="w-10 h-10 rounded-lg bg-white/15 group-hover:bg-white group-hover:text-brand-blue text-white flex items-center justify-center transition-all duration-300">
+                      <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- AKTİF ÇAĞRILAR ŞERİDİ (HERO HEMEN ALTI) -->
+          <section id="active-calls-bar" onmouseenter="isActiveCallsHovered = true" onmouseleave="isActiveCallsHovered = false" class="bg-gradient-to-r from-slate-100 via-slate-50 to-blue-50/60 border-y border-slate-200/90 py-10 sm:py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-white/95 rounded-2xl border border-slate-200/90 shadow-card px-6 sm:px-8 py-6 sm:py-7 flex flex-col md:flex-row md:items-center gap-6">
+                <!-- Sol Taraf: Büyük ve Belirgin Megafon Görseli -->
+                <div class="flex items-center md:pr-6 md:border-r md:border-slate-200/80 shrink-0">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-brand-soft via-blue-50 to-white border border-blue-200/80 shadow-sm flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-20 h-20 sm:w-[88px] sm:h-[88px]" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g transform="rotate(-30 58 68)" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Konik gövde hafif mavi dolgu -->
+                        <path d="M26 49 L78 28 V96 L26 75 Z" fill="#EFF6FF"></path>
+                        <!-- Tutma sapı -->
+                        <path d="M26 75 V103 C26 108 30 112 35 112 C40 112 44 108 44 103 V82" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="6.5"></path>
+                        <!-- Arka kapak -->
+                        <path d="M26 49 H20 C14.5 49 10 53.5 10 59 V65 C10 70.5 14.5 75 20 75 H26 Z" fill="#DBEAFE" stroke="#1E3A5F" stroke-width="6.5"></path>
+                        <!-- Konik gövde hatları -->
+                        <path d="M26 49 L78 28 M26 75 L78 96" stroke="#1E3A5F" stroke-width="6.5"></path>
+                        <!-- Ön ağız elipsi -->
+                        <ellipse cx="78" cy="62" rx="13" ry="34" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="6.5"></ellipse>
+                        <!-- İç ses konisi kıvrımı -->
+                        <path d="M74 51 C83 51 83 73 74 73" stroke="#2563EB" stroke-width="6"></path>
+                        <!-- 3 Ses Dalgası -->
+                        <path d="M97 40 L109 30" stroke="#2563EB" stroke-width="6.5"></path>
+                        <path d="M101 62 L117 62" stroke="#2563EB" stroke-width="6.5"></path>
+                        <path d="M97 84 L109 94" stroke="#2563EB" stroke-width="6.5"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Sağ Taraf: 2 Satırlı Aktif Çağrılar İçeriği -->
+                <div class="flex-1 min-w-0">
+                  <!-- Üst Satır: Başlık + Süre + Çağrı Detayı + CTA -->
+                  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5">
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                      <!-- AKTİF ÇAĞRILAR + Sayaç -->
+                      <div class="inline-flex items-center gap-2">
+                        <span class="text-xs font-extrabold tracking-wider uppercase text-brand-slate">AKTİF ÇAĞRILAR</span>
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-blue text-white text-xs font-bold">3</span>
+                      </div>
+
+                      <!-- Süre / Durum Rozeti -->
+                      <span id="active-call-days-badge" class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200/90 text-xs font-semibold text-brand-blue whitespace-nowrap">
+                        Aktif Çağrı
+                      </span>
+                    </div>
+
+                    <!-- Orta: Seçili Çağrı Başlık & Kısa Özet -->
+                    <div id="active-call-info" class="flex-1 min-w-0 lg:px-2">
+                      <h2 class="text-base sm:text-[17px] font-bold text-brand-dark truncate">TÜBİTAK 1832 — Sanayide Yeşil Dönüşüm Çağrısı</h2>
+                      <p class="text-xs sm:text-sm text-slate-500 truncate mt-1">KOBİ ve Büyük Ölçekli Sanayi Kuruluşları • %60 - %75 Destek · Son başvuru: Sürekli / Dönemsel Çağrı</p>
+                    </div>
+
+                    <!-- Sağ: Ön Analiz İste & Detaylar -->
+                    <div id="active-call-actions" class="flex items-center gap-4 shrink-0">
+                      <button type="button" onclick="navigateTo('iletisim')" class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap">
+                        Ön analiz iste
+                      </button>
+                      <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-blue underline underline-offset-4 transition-colors whitespace-nowrap">
+                        Detaylar
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Alt Satır: Çağrı Sekme Hapları + Durdur & Tüm Çağrılar -->
+                  <div class="border-t border-slate-200/80 pt-5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                      
+                        <button type="button" onclick="selectActiveCall(0)" class="call-tab-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-brand-blue text-brand-blue shadow-xs transition-all">
+                          TÜBİTAK 1832
+                        </button>
+                      
+                        <button type="button" onclick="selectActiveCall(1)" class="call-tab-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-100/90 hover:bg-white border border-slate-200 text-slate-600 hover:text-brand-slate transition-all">
+                          İstihdam Taahhütlü Finansman · 7 gün
+                        </button>
+                      
+                        <button type="button" onclick="selectActiveCall(2)" class="call-tab-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-100/90 hover:bg-white border border-slate-200 text-slate-600 hover:text-brand-slate transition-all">
+                          Yapay Zeka Kredisi · 7 gün
+                        </button>
+                      
+                    </div>
+
+                    <div class="flex items-center gap-4 shrink-0">
+                      <button type="button" id="active-calls-toggle-btn" onclick="toggleActiveCallsTicker()" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-blue text-xs font-semibold text-brand-slate transition-colors">
+                        Durdur
+                      </button>
+                      <button type="button" onclick="navigateTo('hizmetlerimiz')" class="text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-blue underline underline-offset-4 transition-colors">
+                        Tüm destekler →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LOGO ŞERİDİ & METRİKLER (TEK ÇERÇEVE İÇERİSİNDE) -->
+          <section class="py-12 sm:py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <!-- Tek Birleşik Çerçeve: Sol El Sıkışma İkonu + Logo Şeridi + 4 Temel Metrik -->
+              <div class="rounded-3xl bg-gradient-to-br from-brand-panel via-brand-panelMid to-brand-panelEnd border border-white/20 shadow-[0_20px_48px_-16px_rgba(30,41,59,0.28)] px-6 sm:px-8 py-7 sm:py-9">
+                <!-- Üst Kısım: Sol El Sıkışma İkonu + Kurum & Şirket Logo Şeridi -->
+                <div class="flex flex-col md:flex-row md:items-center gap-6">
+                  <!-- Sol Taraf: Belirgin El Sıkışma İkonu -->
+                  <div class="flex items-center md:pr-6 md:border-r md:border-white/20 shrink-0">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white/15 border border-white/25 shadow-sm flex items-center justify-center shrink-0 backdrop-blur-sm" aria-hidden="true">
+                      <svg class="w-20 h-20 sm:w-[86px] sm:h-[86px]" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+                          <!-- Sol gömlek manşeti -->
+                          <path d="M11 61 L25 34 C26.5 31 30 30 33 31.5 L42 36.5 C45 38 46 41.5 44.5 44.5 L30.5 71.5 C29 74.5 25.5 75.5 22.5 74 L13.5 69 C10.5 67.5 9.5 64 11 61 Z" fill="rgba(255,255,255,0.14)"></path>
+                          <!-- Sağ gömlek manşeti -->
+                          <path d="M117 61 L103 34 C101.5 31 98 30 95 31.5 L86 36.5 C83 38 82 41.5 83.5 44.5 L97.5 71.5 C99 74.5 102.5 75.5 105.5 74 L114.5 69 C117.5 67.5 118.5 64 117 61 Z" fill="rgba(255,255,255,0.14)"></path>
+                          <!-- Sol üst bilek bağlantısı -->
+                          <path d="M44 43 C50 45 55 45 60 44"></path>
+                          <!-- Sol alt bilek bağlantısı -->
+                          <path d="M31 70 L36 74"></path>
+                          <!-- Sağ alt bilek bağlantısı -->
+                          <path d="M97 70 L90 76"></path>
+                          <!-- Sağ el üst kemer & kilitlenen başparmak -->
+                          <path d="M84 43 C77 43 72 39 65 40 C60 41 56 45 48 53 C44.5 56.5 44.5 62.5 48 65.5 C51.5 68.5 57 67.5 60 63 L64.5 56.5 L92 78 C95.5 81 95.5 86 92 89 C89 92 84.5 92 81.5 89.5"></path>
+                          <!-- Sağ el parmak araları -->
+                          <path d="M74 75 L85 84 C88 86.5 88 91.5 85 94.5 C82 97.5 77.5 97.5 74.5 95"></path>
+                          <path d="M67 82 L77 90 C80 92.5 80 97.5 77 100.5 C74 103.5 69.5 103.5 66.5 101"></path>
+                          <path d="M60 89 L68.5 96 C71.5 98.5 71 103 68 105.5 C65 108 60.5 107.5 58 104.5"></path>
+                          <!-- Sol altta kenetlenen 4 parmak ucu -->
+                          <rect x="33" y="72" width="11" height="17" rx="5.5" transform="rotate(38 38.5 80.5)" fill="rgba(147,197,253,0.22)"></rect>
+                          <rect x="41" y="79" width="11" height="17" rx="5.5" transform="rotate(38 46.5 87.5)" fill="rgba(147,197,253,0.22)"></rect>
+                          <rect x="49" y="86" width="11" height="16" rx="5.5" transform="rotate(38 54.5 94)" fill="rgba(147,197,253,0.22)"></rect>
+                          <rect x="57" y="92" width="10" height="14" rx="5" transform="rotate(38 62 99)" fill="rgba(147,197,253,0.22)"></rect>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Sağ Taraf: Başlık + Kontroller + Kayan Logo Şeridi -->
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                      <span class="text-xs font-bold tracking-[0.14em] uppercase text-white/90">BİRLİKTE ÇALIŞTIĞIMIZ ŞİRKETLER VE KURUMLAR</span>
+                      <div class="flex items-center gap-4">
+                        <button type="button" id="marquee-toggle-btn" onclick="toggleMarquee()" class="px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition-colors">
+                          Durdur
+                        </button>
+                        <a href="hakkimizda/" onclick="navigateTo('hakkimizda', 'referanslar'); return false;" class="text-xs font-semibold text-sky-200 hover:text-white transition-colors">
+                          Tüm referanslar →
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Durdurulabilir Logo Marquee -->
+                    <div class="marquee-container overflow-hidden relative py-2">
+                      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-brand-panelEdgeL to-transparent z-10"></div>
+                      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-brand-panelEdgeR to-transparent z-10"></div>
+                      <div id="logo-marquee-track" class="marquee-track gap-5">
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/dener.png" alt="Dener Makina" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/camsan-ordu.png" alt="Camsan Ordu" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/timex.png" alt="Timex" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/mcfilter.png" alt="MC Filter" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/intergen.png" alt="İntergen" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/bvs-cranes.png" alt="BVS Bülbüloğlu Vinç" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/karatas.png" alt="Karataş" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/frea.png" alt="FREA" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/meka.png" alt="MEKA" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/tunay-gida.png" alt="Tunay Gıda" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/gokhan-aksoy.png" alt="Gokhan Aksoy Architects" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/ankutsan.png" alt="Ankutsan" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/yuppi-travel.png" alt="Yuppi Travel" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/jetlink.png" alt="Jetlink" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/ntech.png" alt="Ntech Drilling Technologies" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/ayrota.png" alt="Ayrota" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/poelsan.png" alt="Poelsan" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/neoplant.png" alt="Neoplant" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3">
+                            <img loading="lazy" decoding="async" src="referanslar/gemalmaz-nakliyat.png" alt="Gemalmaz Nakliyat" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/dener.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/camsan-ordu.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/timex.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/mcfilter.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/intergen.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/bvs-cranes.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/karatas.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/frea.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/meka.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/tunay-gida.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/gokhan-aksoy.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/ankutsan.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/yuppi-travel.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/jetlink.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/ntech.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/ayrota.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/poelsan.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/neoplant.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                          <div class="shrink-0 w-36 h-20 rounded-xl bg-white flex items-center justify-center p-3" aria-hidden="true">
+                            <img loading="lazy" decoding="async" src="referanslar/gemalmaz-nakliyat.png" alt="" class="max-h-full max-w-full object-contain">
+                          </div>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Alt Kısım: 4 Temel Metrik (Aynı Çerçeve İçerisinde) -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 mt-8 pt-7 border-t border-white/15 reveal">
+                  <div class="p-5 rounded-2xl bg-white/95 border border-white/60 shadow-sm">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark font-display">10+</div>
+                    <div class="text-sm text-brand-muted mt-1 font-medium">Yıl deneyim</div>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-white/95 border border-white/60 shadow-sm">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brand-blue font-display">30+</div>
+                    <div class="text-sm text-brand-muted mt-1 font-medium">Destek programı</div>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-white/95 border border-white/60 shadow-sm">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark font-display">150+</div>
+                    <div class="text-sm text-brand-muted mt-1 font-medium">Tamamlanan proje</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- KİMLER İÇİN ÇALIŞIYORUZ -->
+          <section class="py-18 lg:py-24 bg-brand-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-2xl mb-12 reveal">
+                <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">KİMLER İÇİN ÇALIŞIYORUZ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Size uygun desteği bulun</h2>
+                <p class="text-brand-muted mt-3">Program kodlarını bilmeniz gerekmez: firma tipinizi seçin, size uygun destek alanlarını görün.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal persona-grid">
+                <!-- Kart 1 -->
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1522071820081-009f0129c71c.jpg" alt="Yazılım ve teknokent firmaları" class="w-full h-44 object-cover">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Yazılım ve teknokent firmaları</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Yeni ürün, yazılım ve teknoloji geliştirme projeleri; uluslararası ortaklı Ar-Ge ve dijital dönüşüm.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'uluslararasi')" class="text-left hover:underline">Uluslararası programlar →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'dijital-donusum')" class="text-left hover:underline">Dijital dönüşüm →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kart 2 -->
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1581091226825-a6a2a5aee158.jpg" alt="Sanayi kuruluşları ve üreticiler" class="w-full h-44 object-cover">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Sanayi kuruluşları ve üreticiler</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ürün ve süreç geliştirme, makine-teçhizat yatırımı, yeşil dönüşüm ve ihracat projeleri.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'kosgeb')" class="text-left hover:underline">KOSGEB →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'yatirim-tesvik')" class="text-left hover:underline">Yatırım teşvik →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'ihracat')" class="text-left hover:underline">İhracat →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK Yeşil Dönüşüm →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kart 3 -->
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col persona-card">
+                  <img loading="lazy" decoding="async" src="assets/img/unsplash-1486406146926-c627a92ad1ab.jpg" alt="Teknokentler ve Ar-Ge merkezleri" class="w-full h-44 object-cover">
+                  <div class="p-6 flex-1 flex flex-col persona-body">
+                    <div class="persona-text"><h3 class="text-lg font-bold text-brand-dark mb-2">Teknokentler ve Ar-Ge merkezleri</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mb-5">Ar-Ge ve Tasarım Merkezi kuruluşu ve belgelendirme, teknokent avantajları ve kurumsal kapasite.</p></div>
+                    <div class="mt-auto pt-4 border-t border-brand-border/70 persona-links">
+                      <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">İLGİLİ DESTEKLER</span>
+                      <div class="flex flex-col gap-1.5 text-sm font-semibold text-brand-blue">
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'arge-tasarim-merkezi')" class="text-left hover:underline">Ar-Ge ve Tasarım Merkezi →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'teknoparklar')" class="text-left hover:underline">Teknoparklar →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'tekmer')" class="text-left hover:underline">TEKMER →</button>
+                        <button type="button" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="text-left hover:underline">TÜBİTAK →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- UZMANLIK ALANLARIMIZ (7 KART) -->
+          <section class="py-18 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+                <div>
+                  <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">UZMANLIK ALANLARIMIZ</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Ar-Ge, Yatırım ve İhracat Destekleri</h2>
+                </div>
+                <button type="button" onclick="navigateTo('hizmetlerimiz')" class="text-sm font-semibold text-brand-blue hover:text-brand-blueHover">
+                  Tüm hizmetler →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'tubitak')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-2280571.jpg" alt="TÜBİTAK Destekleri (TEYDEB / ARDEB)" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-blue-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        01
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">TÜBİTAK Destekleri (TEYDEB / ARDEB)</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">TEYDEB, yeşil dönüşüm ve ARDEB programlarıyla Ar-Ge ve yenilik projeleri.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'kosgeb')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-257700.jpg" alt="KOSGEB Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-emerald-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        02
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">KOSGEB Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">KOBİ'lere yönelik hibe, geri ödemeli faizsiz kredi ve düşük faizli kredi destek programları.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'arge-tasarim-merkezi')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-3861958.jpg" alt="Ar-Ge ve Tasarım Merkezi" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-teal-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        03
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Ar-Ge ve Tasarım Merkezi</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Ar-Ge ve Tasarım Merkezi kuruluş ve süreç danışmanlığı.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'tekmer')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-3184418.jpg" alt="TEKMER Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-lime-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        04
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">TEKMER Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">KOSGEB destekli TEKMER'lerde girişimler için vergi avantajları, kuluçka hizmetleri ve Türkiye'deki güncel TEKMER listesi.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'teknoparklar')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/unsplash-1522071820081-009f0129c71c.jpg" alt="Teknopark Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-sky-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        05
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Teknopark Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">4691 sayılı Kanun kapsamında teknopark vergi ve sigorta avantajları.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'yatirim-bolgesel')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-257700.jpg" alt="Yatırım Teşvik ve HAMLE Programı" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-amber-500/95 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        06
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Yatırım Teşvik ve HAMLE Programı</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Yatırım Teşvik Belgesi ve Teknoloji Odaklı Sanayi Hamlesi (HAMLE).</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'ihracat')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-906494.jpg" alt="İhracat Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-cyan-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        07
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">İhracat Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Ticaret Bakanlığı ihracat destekleri ve Turquality markalaşma programı.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'dijital-donusum')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-3861969.jpg" alt="Dijital Dönüşüm Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-violet-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        08
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Dijital Dönüşüm Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Sanayi Bakanlığı ve KOSGEB dijital dönüşüm programları.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'uluslararasi')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-3183197.jpg" alt="Uluslararası Programlar" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-indigo-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        09
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Uluslararası Programlar</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">1509, Ufuk Avrupa ve EUREKA-Eurostars ile uluslararası ortaklı Ar-Ge.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'ipard')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-1595104.jpg" alt="IPARD ve KKDK Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-green-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        10
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">IPARD ve KKDK Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">TKDK IPARD III programı: tarım, gıda işleme ve kırsal kalkınma hibeleri.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'kalkinma-ajansi')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-2246476.jpg" alt="Kalkınma Ajansı Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-orange-500/95 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        11
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Kalkınma Ajansı Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">26 kalkınma ajansının bölgesel mali ve teknik destek programları.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'udham')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-373543.jpg" alt="UDHAM" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-cyan-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        12
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">UDHAM</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Ulaştırma, denizcilik, havacılık ve haberleşme alanlarında UDHAM Ar-Ge destekleri.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+                  <div role="link" tabindex="0" onclick="navigateTo('hizmet-detay', null, 'tuseb')" class="group relative cursor-pointer rounded-2xl overflow-hidden min-h-[320px] sm:min-h-[340px] p-4 sm:p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 border border-slate-200/80 ">
+                    <!-- Renkli Stok Arka Plan Görseli -->
+                    <img loading="lazy" decoding="async" src="assets/img/pexels-3786126.jpg" alt="Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
+                    <!-- Hafif Atmosferik Renk Derinliği -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-slate-950/20"></div>
+
+                    <!-- Üst Satır: Renkli Numara Rozeti & Ok -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="text-xs font-extrabold tracking-widest bg-rose-600/90 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-sm border border-white/25">
+                        13
+                      </span>
+                      <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <!-- Alt Kısım: Yazıların Altında Blurlu Buzlu Cam Panel -->
+                    <div class="relative z-10 mt-auto rounded-xl bg-slate-900/55 backdrop-blur-md border border-white/20 p-5 shadow-lg transition-all duration-300 group-hover:bg-slate-900/65">
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug mb-2">Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) Destekleri</h3>
+                      <p class="text-sm text-white/85 leading-relaxed mb-3.5">Türkiye Sağlık Enstitüleri Başkanlığı (TÜSEB) A, B, C ve D grubu sağlık Ar-Ge ve Ür-Ge proje destekleri.</p>
+                      <span class="text-xs sm:text-sm font-semibold text-sky-200 group-hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        İncele <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <!-- NASIL ÇALIŞIYORUZ (4 ADIM) -->
+          <section class="py-18 lg:py-24 bg-brand-bg border-y border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-2xl mb-12 reveal">
+                <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">NASIL ÇALIŞIYORUZ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">Projenizi fikirden sonuca birlikte taşıyoruz</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 lg:gap-x-10 pt-4 reveal">
+                
+                  <div class="relative flex flex-col">
+                    <div class="relative pt-9 pb-6 px-6 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col flex-1">
+                      <!-- Sağ Üst Köşede Çerçeveyi Kesen Büyük Adım Numarası -->
+                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-brand-steel select-none" style="background: linear-gradient(to bottom, #F8FAFC 50%, #FFFFFF 50%);">
+                        01
+                      </span>
+                      <h3 class="text-base font-bold text-brand-dark mb-2.5 pr-12">Ücretsiz Ön Analiz</h3>
+                      <p class="text-sm text-brand-muted leading-relaxed mb-5 flex-1">Firmanızın teknik ve mali yapısını inceliyor, projenizin destek potansiyelini değerlendiriyoruz.</p>
+                      <div class="pt-3 border-t border-brand-border/70 text-xs font-medium text-brand-slate">Çıktı: Uygunluk özeti • 1-2 iş günü</div>
+                    </div>
+                    
+                      <!-- Masaüstü: Soldan Sağa Geçiş Oku -->
+                      <div class="hidden lg:flex items-center justify-center absolute top-1/2 -right-9 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-brand-steel/25 shadow-sm text-brand-steel pointer-events-none" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </div>
+                      <!-- Mobil: Yukarıdan Aşağı Geçiş Oku -->
+                      <div class="flex sm:hidden items-center justify-center pt-4 text-brand-steel" aria-hidden="true">
+                        <span class="w-7 h-7 rounded-full bg-white border border-brand-steel/25 shadow-sm flex items-center justify-center">
+                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    
+                  </div>
+                
+                  <div class="relative flex flex-col">
+                    <div class="relative pt-9 pb-6 px-6 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col flex-1">
+                      <!-- Sağ Üst Köşede Çerçeveyi Kesen Büyük Adım Numarası -->
+                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-brand-steel select-none" style="background: linear-gradient(to bottom, #F8FAFC 50%, #FFFFFF 50%);">
+                        02
+                      </span>
+                      <h3 class="text-base font-bold text-brand-dark mb-2.5 pr-12">Program Eşleştirme</h3>
+                      <p class="text-sm text-brand-muted leading-relaxed mb-5 flex-1">En yüksek hibe oranı ve en uygun takvimi sunan ulusal veya uluslararası programı belirliyoruz.</p>
+                      <div class="pt-3 border-t border-brand-border/70 text-xs font-medium text-brand-slate">Çıktı: Teşvik yol haritası • 3-5 gün</div>
+                    </div>
+                    
+                      <!-- Masaüstü: Soldan Sağa Geçiş Oku -->
+                      <div class="hidden lg:flex items-center justify-center absolute top-1/2 -right-9 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-brand-steel/25 shadow-sm text-brand-steel pointer-events-none" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </div>
+                      <!-- Mobil: Yukarıdan Aşağı Geçiş Oku -->
+                      <div class="flex sm:hidden items-center justify-center pt-4 text-brand-steel" aria-hidden="true">
+                        <span class="w-7 h-7 rounded-full bg-white border border-brand-steel/25 shadow-sm flex items-center justify-center">
+                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    
+                  </div>
+                
+                  <div class="relative flex flex-col">
+                    <div class="relative pt-9 pb-6 px-6 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col flex-1">
+                      <!-- Sağ Üst Köşede Çerçeveyi Kesen Büyük Adım Numarası -->
+                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-brand-steel select-none" style="background: linear-gradient(to bottom, #F8FAFC 50%, #FFFFFF 50%);">
+                        03
+                      </span>
+                      <h3 class="text-base font-bold text-brand-dark mb-2.5 pr-12">Başvuru Hazırlığı</h3>
+                      <p class="text-sm text-brand-muted leading-relaxed mb-5 flex-1">Teknik dosya, iş paketleri, bütçe kurgusu ve sistem başvurularını eksiksiz tamamlıyoruz.</p>
+                      <div class="pt-3 border-t border-brand-border/70 text-xs font-medium text-brand-slate">Çıktı: Onaya hazır dosya • 2-4 hafta</div>
+                    </div>
+                    
+                      <!-- Masaüstü: Soldan Sağa Geçiş Oku -->
+                      <div class="hidden lg:flex items-center justify-center absolute top-1/2 -right-9 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-brand-steel/25 shadow-sm text-brand-steel pointer-events-none" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
+                      </div>
+                      <!-- Mobil: Yukarıdan Aşağı Geçiş Oku -->
+                      <div class="flex sm:hidden items-center justify-center pt-4 text-brand-steel" aria-hidden="true">
+                        <span class="w-7 h-7 rounded-full bg-white border border-brand-steel/25 shadow-sm flex items-center justify-center">
+                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    
+                  </div>
+                
+                  <div class="relative flex flex-col">
+                    <div class="relative pt-9 pb-6 px-6 rounded-2xl bg-white border border-brand-border hover:border-brand-blue/40 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col flex-1">
+                      <!-- Sağ Üst Köşede Çerçeveyi Kesen Büyük Adım Numarası -->
+                      <span class="absolute top-0 right-5 -translate-y-1/2 z-10 px-2.5 font-display text-5xl font-extrabold leading-none tracking-tight text-brand-steel select-none" style="background: linear-gradient(to bottom, #F8FAFC 50%, #FFFFFF 50%);">
+                        04
+                      </span>
+                      <h3 class="text-base font-bold text-brand-dark mb-2.5 pr-12">Proje Takibi ve Raporlama</h3>
+                      <p class="text-sm text-brand-muted leading-relaxed mb-5 flex-1">Destek onayından sonra dönemsel teknik/mali raporlama ve sonuçlandırma süreçlerini yönetiyoruz.</p>
+                      <div class="pt-3 border-t border-brand-border/70 text-xs font-medium text-brand-slate">Çıktı: Kesintisiz hibe tahsilatı</div>
+                    </div>
+                    
+                  </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <!-- ALT CTA BANNER -->
+          
+        <section class="bg-brand-slate text-white py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Projeniz hangi desteğe uygun?</h2>
+              <p class="text-slate-300 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Yatırımınızı, Ar-Ge fikrinizi veya yeşil dönüşüm planınızı değerlendirelim; size en uygun hibe ve teşvik yol haritasını ücretsiz çıkaralım.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('iletisim')" class="shrink-0 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-md transition-all">
+              Ücretsiz Ön Analiz →
+            </button>
+          </div>
+        </section>
+      
+        </div></main>
 
   <!-- =========================================================
        KURUMSAL FOOTER (KOYU SLATE #1E293B)
@@ -3527,6 +4482,12 @@
         else if (currentRoute === 'aktiviteler') root.innerHTML = renderActivitiesPage(); else if (currentRoute === 'blog') root.innerHTML = renderBlogPage(); else if (currentRoute === 'videolar') root.innerHTML = renderVideosPage(); else if (currentRoute === 'blog-yazi') root.innerHTML = renderBlogPostPage(window.currentBlogSlug);
         else if (currentRoute === 'iletisim') root.innerHTML = renderContactPage();
         else root.innerHTML = renderHomePage();
+      }
+
+      // First load of a pre-rendered page: the same content is already on screen, so skip the fade-in.
+      if (root.hasAttribute('data-prerendered')) {
+        root.removeAttribute('data-prerendered');
+        root.querySelectorAll('.page-animate').forEach(el => el.classList.remove('page-animate'));
       }
 
       updateDocumentTitle();

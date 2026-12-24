@@ -3529,6 +3529,12 @@
         else root.innerHTML = renderHomePage();
       }
 
+      // First load of a pre-rendered page: the same content is already on screen, so skip the fade-in.
+      if (root.hasAttribute('data-prerendered')) {
+        root.removeAttribute('data-prerendered');
+        root.querySelectorAll('.page-animate').forEach(el => el.classList.remove('page-animate'));
+      }
+
       updateDocumentTitle();
       closeNavMenus();
       updateHeaderAppearance();

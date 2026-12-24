@@ -340,7 +340,507 @@
        ANA İÇERİK ALANI (SPA VIEWPORT)
   ========================================================== -->
   <!-- min-h-screen keeps the footer below the fold until the page content is drawn (no layout jump) -->
-  <main id="app-root" class="flex-1 min-h-screen"></main>
+  <main id="app-root" class="flex-1 min-h-screen pt-24" data-prerendered><div class="">
+          <!-- Üst Alan & Breadcrumb -->
+          <section class="bg-brand-bg border-b border-brand-border py-12 lg:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 text-xs font-medium text-brand-muted">
+                <div class="flex items-center gap-2">
+                  <a href="hizmetlerimiz/" onclick="navigateTo('hizmetlerimiz'); return false;" class="hover:text-brand-blue">Hizmetlerimiz</a>
+                  <span>/</span>
+                  <span class="text-brand-dark font-semibold">KOSGEB Destekleri</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="text-brand-muted hidden sm:inline">Bu sayfada:</span>
+                  <a href="#detay-uygunluk" onclick="document.getElementById('detay-uygunluk')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Uygunluk</a>
+                  <a href="#detay-programlar" onclick="document.getElementById('detay-programlar')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Programlar</a>
+                  <a href="#detay-surec" onclick="document.getElementById('detay-surec')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Süreç</a>
+                  <a href="#detay-sss" onclick="document.getElementById('detay-sss')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">SSS</a>
+                </div>
+              </div>
+
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">DESTEK ALANI 02</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">KOSGEB Destekleri</h1>
+              <p class="text-brand-muted mt-4 max-w-3xl leading-relaxed">KOSGEB destekleri; hibe, geri ödemeli faizsiz kredi ve düşük faizli kredi programlarından oluşur ve yalnızca KOBİ'lere yönelik çalışmaları kapsar. KOBİ'ler ve girişimciler için girişimcilik, yeşil sanayi, dijital dönüşüm, YÖNDE, teknolojik ürün yatırımı (TEKNOYATIRIM), stratejik ürün, yapay zekâ kredisi ve kapasite geliştirme destek programlarında başvuru ve süreç yönetimi.</p>
+              <div class="mt-7">
+                <button type="button" onclick="navigateTo('iletisim')" class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-sm">
+                  Ücretsiz Ön Analiz
+                </button>
+              </div>
+            </div>
+          </section>
+
+          
+          <!-- KOBİ misiniz testi -->
+          <section id="kobi-testi" class="scroll-mt-24 py-14 bg-brand-bg border-b border-brand-border/70">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-2">ÖN KONTROL</span>
+              <h2 class="text-2xl font-bold text-brand-dark">KOBİ misiniz?</h2>
+              <p class="text-sm text-slate-600 mt-2">KOSGEB destekleri yalnızca KOBİ'lere yöneliktir. İşletmenizin bilgilerini girerek ölçeğinizi test edin.</p>
+              <div class="mt-6 bg-white rounded-2xl border border-brand-border p-6 shadow-card">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <label class="block text-sm font-medium text-brand-dark">Yıllık çalışan sayısı
+                    <input id="kobi-calisan" type="number" min="0" step="1" inputmode="numeric" placeholder="örn. 35" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                  <label class="block text-sm font-medium text-brand-dark">Yıllık net satış hasılatı (milyon TL)
+                    <input id="kobi-hasilat" type="number" min="0" step="any" inputmode="decimal" placeholder="örn. 45" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                  <label class="block text-sm font-medium text-brand-dark">Mali bilanço toplamı (milyon TL)
+                    <input id="kobi-bilanco" type="number" min="0" step="any" inputmode="decimal" placeholder="örn. 60" class="mt-1.5 w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
+                  </label>
+                </div>
+                <button type="button" onclick="kobiTestiCalistir()" class="mt-5 inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold transition-colors">Kontrol Et</button>
+                <div id="kobi-sonuc" class="mt-5 hidden rounded-xl border p-4 text-sm" aria-live="polite"></div>
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Mikro işletme</b>10'dan az çalışan; net satış hasılatı veya mali bilanço 10 milyon TL'yi aşmayan</div>
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Küçük işletme</b>50'den az çalışan; net satış hasılatı veya mali bilanço 100 milyon TL'yi aşmayan</div>
+                  <div class="rounded-lg bg-brand-bg p-3"><b class="block text-brand-dark">Orta büyüklükte işletme</b>250'den az çalışan; net satış hasılatı veya mali bilanço 1 milyar TL'yi aşmayan</div>
+                </div>
+                <p class="text-xs text-brand-muted mt-4">Bu test ön bilgilendirme amaçlıdır. Ortaklık veya bağlılık ilişkisi bulunan işletmelerde değerlendirme farklılaşabilir; kesin sonuç için bizimle iletişime geçin.</p>
+              </div>
+            </div>
+          </section>
+          
+
+          <!-- Uygunluk & Örnek Faydalar -->
+          <section id="detay-uygunluk" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-12 space-y-4">
+                <h2 class="text-2xl font-bold text-brand-dark">Bu destek size uygun mu?</h2>
+                <ul class="space-y-3 pt-2">
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span>KOSGEB veri tabanına kayıtlı ve güncel KOBİ beyannamesine sahip olmak</span>
+                    </li>
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span>Çağrı konusunda uygun NACE kodu faaliyet alanına sahip misiniz?</span>
+                    </li>
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span>SGK ve vergi borcu bulunmaması şartı</span>
+                    </li>
+                  
+                </ul>
+                <p class="text-xs text-brand-muted pt-2">Çoğu maddeye uyuyorsanız güçlü bir adaysınız. Emin değilseniz projenizi birlikte değerlendirelim.</p>
+              </div>
+              
+            </div>
+          </section>
+
+          <!-- Programlar Tablosu -->
+          <section id="detay-programlar" class="scroll-mt-24 py-14 bg-brand-bg border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <h2 class="text-2xl font-bold text-brand-dark">Programlar</h2>
+              
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card">
+                  <div class="px-6 py-3.5 bg-brand-slate text-white text-xs font-bold uppercase tracking-wider">
+                    KOSGEB Ana Destek Programları
+                  </div>
+                  <div class="divide-y divide-brand-border">
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Girişimci</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Girişimci Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Yeni kurulan işletmeler için iş kurma ve iş geliştirme destekleri.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>İş kurma desteği: kuruluş desteği (gerçek kişi 10.000 TL, sermaye şirketi 20.000 TL, geri ödemesiz) ve 3 yıl boyunca personel gideri desteği</li><li>İş geliştirme desteği: imalat, telekomünikasyon, bilgisayar programlama, bilgi hizmetleri ve bilimsel Ar-Ge sektörlerindeki işletmeler başvurabilir</li><li>Personel, makine-teçhizat, kalıp, yazılım ve hizmet alımı giderleri için en fazla 1.500.000 TL, %80 oranında geri ödemeli destek; süre 36 ay</li><li>Genç, kadın, engelli, gazi veya birinci derece şehit yakını girişimcilere ek destek verilir</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%80 Geri ödemeli</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Yeşil</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Yeşil Sanayi Destek Programı (Sanayide Temiz ve Döngüsel Ekonomi)</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Dünya Bankası destekli Türkiye Yeşil Sanayi Projesi kapsamında imalatçı KOBİ'lerin enerji ve kaynak verimliliği ile güneş enerjisi yatırımları.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Destek üst limiti 7.000.000 TL, destek oranı %70 (deprem bölgesindeki hasarlı işletmelerde il/ilçe bazında %80 ve %90)</li><li>Proje süresi en az 8, en fazla 12 ay</li><li>Personel, makine-teçhizat, yazılım ve hizmet alımı giderleri desteklenir</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%70 Geri ödemeli</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">TEKNO</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">TEKNOYATIRIM — Teknolojik Ürün Yatırım Desteği</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Ar-Ge sonucu ortaya çıkan teknolojik ürünlerin seri üretim yatırımları.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Ar-Ge/Ür-Ge sonucu ortaya çıkan ve orta-yüksek/yüksek teknoloji alanındaki ürünlerin üretimi ve ticarileştirilmesi desteklenir; süre en fazla 36 ay</li><li>Düşük ve orta-düşük teknoloji: toplam 2 milyon TL (1,4 milyon TL geri ödemeli + 600.000 TL geri ödemesiz)</li><li>Orta-yüksek ve yüksek teknoloji: toplam 10 milyon TL (7 milyon TL geri ödemeli + 3 milyon TL geri ödemesiz)</li><li>Makine-teçhizat ve yazılımda %60 (yerli malında geri ödemesiz orana %15 ilave), personel giderlerinde %100 geri ödemesiz</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%60 Destek</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Stratejik</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Stratejik Ürün Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Teknoloji Odaklı Sanayi Hamlesi kapsamında kesin başvuruya davet edilen sermaye şirketlerinin yatırım projeleri.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Proje süresi en fazla 24 ay</li><li>Personel giderleri için 10 milyon TL'ye kadar %80 geri ödemeli destek</li><li>Bağımsız Değerlendirme Raporu için 50.000 TL (%100 geri ödemesiz)</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%80 Geri ödemeli</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Dijital</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">KOBİ Dijital Dönüşüm Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">İmalat KOBİ'lerinin makine, teçhizat, yazılım ve donanım yatırımları için bankalar aracılığıyla kredi desteği.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>İşletme başına kredi 1 milyon TL – 20 milyon TL; program süresi 24 ay, azami kredi vadesi 36 ay</li><li>TÜSSİDE (DDX) veya MEXT (SIRI) onaylı dijital olgunluk değerlendirme raporu gerekir</li><li>Protokole taraf bankalar: TEB ve Türkiye İş Bankası</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Kredi desteği</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">YÖNDE</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">YÖNDE — Yönderlik ve Değerlendirme Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Dijital dönüşüm, sürdürülebilirlik ve yalın olgunluk değerlendirme hizmetleri.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Dijital dönüşüm değerlendirme analizi ve yol haritası: 40.000 TL</li><li>Sürdürülebilirlik raporlaması: 200.000 TL</li><li>Yalın Olgunluk Değerlendirme Analizi (YODA): 40.000 TL</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%80 Hibe</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">YZ Kredi</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">KOSGEB Yapay Zeka Kredi Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Teknogirişim Rozeti sahibi işletmelerin yapay zekâ altyapı ve hizmet giderleri için faizsiz, komisyonsuz kredi.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Teknogirişim Rozeti sahibi işletmeler başvurabilir; kredi, GO Dijital Cüzdan üzerinden kullandırılır</li><li>Kredi limiti en az 500 bin TL, en fazla 5 milyon TL; faiz ve komisyon uygulanmaz, ilk 12 ay geri ödemesizdir, toplam vade 24 aya kadar çıkar</li><li>Yüksek performanslı işlem kaynakları (GPU, CPU, RAM), güvenli veri depolama, yapay zekâ veri merkezi hizmetleri ile yapay zekâ araçları ve platform hizmetleri finanse edilir</li><li>Kredi yalnızca KOSGEB ile Yapay Zeka Veri Merkezi İş Birliği Protokolü imzalayan hizmet sağlayıcılardan alınacak hizmetlerde kullanılabilir; kredi tutarı serbest bırakılmadan önce banka teminatı alınır</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">500 bin – 5 milyon TL</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Kapasite</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">KOSGEB Kapasite Geliştirme Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Büyüme odaklı KOBİ'lerin yatırım ve işletme giderleri için kullanacağı kredilerde faiz/kâr payı desteği.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>KOBİ Bilgi Sistemine kayıtlı küçük ve orta ölçekli işletmeler başvurabilir, mikro işletmeler başvuramaz; imalat (NACE Kısım C) ile 61, 62, 63 ve 72 faaliyet kodlarındaki işletmeler kapsanır</li><li>Hızlı büyüme şartı aranır (2026-3 dönemi için 2022 başlangıç yılında en az 10 çalışan ve üç yıllık dönemde istihdam veya net satışta yıllık ortalama %10 ve üzeri büyüme); Teknogirişim Rozeti sahipleri ile tedarikçi geliştirme kapsamında bildirilen işletmeler için bu şart aranmaz</li><li>2026-3 dönemi kılavuzuna göre kredi limiti 1 milyon TL ile 20 milyon TL arasındadır; savunma, havacılık ve uzay tedarikçi geliştirme kapsamındaki işletmeler ve EYDEP-A için üst limit 30 milyon TL'dir. Vade en fazla 36 aydır, destek puanı 20'dir</li><li>Makine-teçhizat ve kalıp, yazılım, personel, hizmet alımı (eğitim, danışmanlık, belgelendirme, test-analiz, pazarlama, tasarım, sınai mülkiyet) ve Kurul kararıyla işletme sermayesi giderleri desteklenir</li><li>Başvurular yılda ilan edilen çağrı dönemlerinde KOBİ Bilgi Sistemi üzerinden alınır; limitler ve koşullar dönemden döneme değişebilir, güncel kılavuz esas alınmalıdır</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">20 puan faiz desteği</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Küresel</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Küresel Rekabetçilik Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Hızlı büyüyen, ihracatını ve Ar-Ge yatırımlarını artıran KOBİ'ler için büyük tutarlı kredilerde faiz/kâr payı desteği.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>KOBİ'lere 75 milyon TL'ye kadar kredi imkânı, 20 puanlık geri ödemesiz finansman desteği ve KGF kefaleti sağlanır</li><li>Hızlı büyüyen ve ihracatını artıran işletmeler ile Ar-Ge yatırımlarını artıran KOBİ'ler hedeflenir</li><li>Program, işletmelerin küresel rekabet ortamında daha dayanıklı olmasını ve üretim kapasitesi ile teknoloji düzeyini artırmasını amaçlar; makine, teçhizat ve kalıp yatırımları programın kapsamındadır</li><li>Başvuru dönemleri KOSGEB tarafından ilan edilir; güncel yönerge ve çağrı koşulları esas alınmalıdır</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">75 milyon TL'ye kadar kredi</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">İstihdam</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">İstihdamı Koruma Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Emek yoğun imalat sektörlerinde mevcut istihdamı koruyan KOBİ'lere çalışan başına aylık geri ödemesiz nakdi destek.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>İmalat sanayinin emek yoğun sektörlerinde (tekstil, giyim, deri ve mobilya) iş gücünün korunmasına katkı sağlar</li><li>İşletmenin sektörü, idari kayıtlardaki ana faaliyet koduna göre belirlenir; istihdamın korunması şartı aranır</li><li>2025 uygulamasında çalışan başına aylık 2.500 TL; 2026 için açıklanan paketle çalışan başına aylık 3.500 TL geri ödemesiz destek verilmektedir</li><li>Emek yoğun sektörler dışındaki imalatçı KOBİ'ler için ayrıca anapara ödemesiz dönemli finansman imkânı sunulmaktadır</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Çalışan başına aylık destek</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">SEGEM</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">SEGEM — Sektörel Gelişim Merkezi Destek Programı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">KOBİ'lere kurumsallaşma, verimlilik ile dijital, yalın ve yeşil dönüşüm hizmeti veren merkezlerin geliştirilmesi.</p>
+                            
+                              <details class="mt-2 group">
+                                <summary class="text-xs font-semibold text-brand-blue cursor-pointer select-none">Detayları gör</summary>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                  <li>Model fabrikalar, Rekabetçi Sektörler Programı kapsamındaki merkezler ve sektörün gelişimine katkı sunan işletmeler yararlanabilir; destek doğrudan KOBİ'ye değil bu merkezler üzerinden uygulanır</li><li>İşletici kuruluş, KOSGEB tarafından SEGEM adı kullanım hakkı verilen anonim şirket statüsündeki firmadır</li><li>2026 yılı için yıllık destek üst limiti 6 milyon 506 bin TL'dir (program Aralık 2025'te 5 milyon TL üst limitle duyurulmuştur)</li>
+                                </ul>
+                              </details>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Yıllık 6,5 milyon TL'ye kadar</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                  </div>
+                </div>
+              
+            </div>
+          </section>
+
+          
+
+          
+
+          
+
+          <!-- 5 Adımlı Süreç -->
+          <section id="detay-surec" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 class="text-2xl font-bold text-brand-dark mb-8">Nasıl çalışıyoruz</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">01</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Ön Değerlendirme</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Proje fikri ve firma uygunluk analizi.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">02</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Kurgulama</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">İş paketleri, Ar-Ge niteliği ve bütçe planı.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">03</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Başvuru</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Resmi portal girişi ve teknik dosya teslimi.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">04</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Hakem Süreci</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Değerlendirme toplantısı hazırlığı ve revizyon.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">05</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">İzleme &amp; Raporlama</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Dönemsel teknik/mali rapor ve hibe tahsilatı.</p>
+                  </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <!-- SSS -->
+          <section id="detay-sss" class="scroll-mt-24 py-14 bg-brand-bg">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 class="text-2xl font-bold text-brand-dark mb-6">Sık sorulan sorular</h2>
+              <div class="space-y-3">
+                
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Ön analiz gerçekten ücretsiz mi, neleri kapsıyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Evet, tamamen ücretsizdir. 30 dakikalık görüşmede firmanızın faaliyet alanını, yatırım veya Ar-Ge planını analiz ediyor; başvurabileceğiniz en uygun hibe/teşvik programlarını ve tahmini destek oranlarını içeren özet bir yol haritası paylaşıyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Ücretlendirme nasıl yapılıyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Ücretlendirme; seçilen programın kapsamına, teknik yoğunluğuna ve danışmanlık modeline (sadece başvuru hazırlığı veya uçtan uca proje takibi) göre şeffaf bir teklif ile belirlenir. Ön analiz sonrasında net maliyet tablosunu sunuyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Başvurudan sonuca süreç ne kadar sürüyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Çağrı takvimine göre program yapılmaktadır. TÜBİTAK, KOSGEB, TEKMER ve Teknoparklar için süreç ortalama 1–1,5 ay içerisinde tamamlanmaktadır. Ar-Ge / Tasarım Merkezi kurgulama sürecinde ise 3–6 ay içerisinde süreç planlanmaktadır.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Başvuru reddedilirse ne oluyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Hakem veya kurul geri bildirimlerini detaylı şekilde analiz ediyoruz. Projenin eksiklerini gidererek revizyon ve yeniden başvuru sürecini veya alternatif uygun programlara yönlendirme adımlarını birlikte planlıyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+              </div>
+            </div>
+          </section>
+
+          
+        <section class="bg-brand-slate text-white py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">KOSGEB Destekleri projeniz için ücretsiz ön analiz</h2>
+              <p class="text-slate-300 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Yatırımınızı, Ar-Ge fikrinizi veya yeşil dönüşüm planınızı değerlendirelim; size en uygun hibe ve teşvik yol haritasını ücretsiz çıkaralım.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('iletisim')" class="shrink-0 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-md transition-all">
+              Ücretsiz Ön Analiz →
+            </button>
+          </div>
+        </section>
+      
+        </div></main>
 
   <!-- =========================================================
        KURUMSAL FOOTER (KOYU SLATE #1E293B)
@@ -3527,6 +4027,12 @@
         else if (currentRoute === 'aktiviteler') root.innerHTML = renderActivitiesPage(); else if (currentRoute === 'blog') root.innerHTML = renderBlogPage(); else if (currentRoute === 'videolar') root.innerHTML = renderVideosPage(); else if (currentRoute === 'blog-yazi') root.innerHTML = renderBlogPostPage(window.currentBlogSlug);
         else if (currentRoute === 'iletisim') root.innerHTML = renderContactPage();
         else root.innerHTML = renderHomePage();
+      }
+
+      // First load of a pre-rendered page: the same content is already on screen, so skip the fade-in.
+      if (root.hasAttribute('data-prerendered')) {
+        root.removeAttribute('data-prerendered');
+        root.querySelectorAll('.page-animate').forEach(el => el.classList.remove('page-animate'));
       }
 
       updateDocumentTitle();
