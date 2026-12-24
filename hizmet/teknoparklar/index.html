@@ -340,7 +340,450 @@
        ANA İÇERİK ALANI (SPA VIEWPORT)
   ========================================================== -->
   <!-- min-h-screen keeps the footer below the fold until the page content is drawn (no layout jump) -->
-  <main id="app-root" class="flex-1 min-h-screen"></main>
+  <main id="app-root" class="flex-1 min-h-screen pt-24" data-prerendered><div class="">
+          <!-- Üst Alan & Breadcrumb -->
+          <section class="bg-brand-bg border-b border-brand-border py-12 lg:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 text-xs font-medium text-brand-muted">
+                <div class="flex items-center gap-2">
+                  <a href="hizmetlerimiz/" onclick="navigateTo('hizmetlerimiz'); return false;" class="hover:text-brand-blue">Hizmetlerimiz</a>
+                  <span>/</span>
+                  <span class="text-brand-dark font-semibold">Teknopark Destekleri</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="text-brand-muted hidden sm:inline">Bu sayfada:</span>
+                  <a href="#detay-uygunluk" onclick="document.getElementById('detay-uygunluk')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Uygunluk</a>
+                  <a href="#detay-programlar" onclick="document.getElementById('detay-programlar')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Programlar</a>
+                  <a href="#detay-surec" onclick="document.getElementById('detay-surec')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">Süreç</a>
+                  <a href="#detay-sss" onclick="document.getElementById('detay-sss')?.scrollIntoView({behavior:'smooth'}); return false;" class="hover:text-brand-blue">SSS</a>
+                </div>
+              </div>
+
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">DESTEK ALANI 05</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Teknopark Destekleri</h1>
+              <p class="text-brand-muted mt-4 max-w-3xl leading-relaxed">4691 sayılı Kanun kapsamındaki Teknoloji Geliştirme Bölgeleri; Ar-Ge, yazılım ve tasarım faaliyetleri için gelir ve kurumlar vergisi istisnası, personel vergi muafiyeti ve SGK desteği sunar. Teknopark uyumluluk analizinden sürdürmeye kadar süreç danışmanlığı veriyoruz.</p>
+              <div class="mt-7">
+                <button type="button" onclick="navigateTo('iletisim')" class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-sm">
+                  Ücretsiz Ön Analiz
+                </button>
+              </div>
+            </div>
+          </section>
+
+          
+
+          <!-- Uygunluk & Örnek Faydalar -->
+          <section id="detay-uygunluk" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-7 space-y-4">
+                <h2 class="text-2xl font-bold text-brand-dark">Bu destek size uygun mu?</h2>
+                <ul class="space-y-3 pt-2">
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span><b>Proje:</b> Ne geliştirmek istiyorsunuz, çözdüğünüz teknik sorun ne ve mevcut çözümlerden farkı ne? Şu an hangi aşamadasınız (fikir, prototip, çalışan ürün)?</span>
+                    </li>
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span><b>Ekip:</b> Kimlerle çalışacaksınız, hangi alanlardan mezunlar? Ekipte akademisyen, kamu personeli veya yurt dışında yaşayan biri var mı?</span>
+                    </li>
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span><b>Şirket durumu:</b> Şirket kuruldu mu, kurulacaksa kimler ortak olacak? Daha önce bu fikirle veya firmayla destek ya da hibe aldınız mı?</span>
+                    </li>
+                  
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                      <span class="w-5 h-5 rounded-full bg-brand-soft text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                      </span>
+                      <span><b>Kaynak ve zaman:</b> Projeyi nasıl finanse etmeyi planlıyorsunuz (öz kaynak, yatırımcı, kamu desteği)? Ne zaman, kaç kişiyle ve hangi Teknopark'ta başlamayı düşünüyorsunuz?</span>
+                    </li>
+                  
+                </ul>
+                <p class="text-xs text-brand-muted pt-2">Çoğu maddeye uyuyorsanız güçlü bir adaysınız. Emin değilseniz projenizi birlikte değerlendirelim.</p>
+              </div>
+              
+              <div class="lg:col-span-5 bg-brand-bg rounded-2xl border border-brand-border p-6">
+                <span class="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-4">ÖRNEK FAYDALAR</span>
+                <dl class="space-y-2.5 text-sm"><div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70"><dt class="text-brand-muted">Personel gelir vergisi</dt><dd class="font-semibold text-brand-dark text-right">%100 istisna</dd></div><div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70"><dt class="text-brand-muted">Personel damga vergisi</dt><dd class="font-semibold text-brand-dark text-right">%100 istisna</dd></div><div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70"><dt class="text-brand-muted">SGK işveren hissesi</dt><dd class="font-semibold text-brand-dark text-right">%50 Hazine tarafından karşılanır</dd></div><div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70"><dt class="text-brand-muted">Gelir ve kurumlar vergisi (kazanç)</dt><dd class="font-semibold text-brand-dark text-right">%100 istisna (31.12.2028'e kadar)</dd></div><div class="flex justify-between gap-4 pb-2 border-b border-brand-border/70"><dt class="text-brand-muted">KDV</dt><dd class="font-semibold text-brand-dark text-right">Yazılım teslimi ve makine-teçhizat alımlarında istisna</dd></div><div class="flex justify-between gap-4"><dt class="text-brand-muted">Gümrük ve damga vergisi</dt><dd class="font-semibold text-brand-dark text-right">İthal araştırma eşyalarında %100 istisna</dd></div></dl>
+              </div>
+              
+            </div>
+          </section>
+
+          <!-- Programlar Tablosu -->
+          <section id="detay-programlar" class="scroll-mt-24 py-14 bg-brand-bg border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <h2 class="text-2xl font-bold text-brand-dark">Programlar</h2>
+              
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card">
+                  <div class="px-6 py-3.5 bg-brand-slate text-white text-xs font-bold uppercase tracking-wider">
+                    Teknopark Vergi ve Sigorta Avantajları
+                  </div>
+                  <div class="divide-y divide-brand-border">
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Gelir V.</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Personel gelir vergisi</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Bölgede çalışan Ar-Ge, yazılım, tasarım ve destek personelinin ücretleri gelir vergisinden istisnadır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%100 istisna</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Damga V.</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Personel damga vergisi</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Bölgede çalışan personelin ücretleri damga vergisinden istisnadır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%100 istisna</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">SGK</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">SGK işveren hissesi</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Sigorta primi işveren hissesinin yarısı Hazine ve Maliye Bakanlığı tarafından karşılanır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%50 Hazine tarafından karşılanır</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Kazanç</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Gelir ve kurumlar vergisi (kazanç)</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Bölgedeki Ar-Ge, yazılım ve tasarım faaliyetlerinden elde edilen kazançlar vergiden istisnadır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%100 istisna (31.12.2028'e kadar)</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">KDV</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">KDV</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Bölgede üretilen yazılımların teslimi ve makine-teçhizat alımları KDV'den istisnadır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Yazılım teslimi ve makine-teçhizat alımlarında istisna</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Gümrük</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Gümrük ve damga vergisi</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">İthal edilen araştırma eşyaları gümrük ve damga vergisinden istisnadır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">%100 istisna</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                  </div>
+                </div>
+              
+                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card">
+                  <div class="px-6 py-3.5 bg-brand-slate text-white text-xs font-bold uppercase tracking-wider">
+                    Rakamlarla Teknoparklar
+                  </div>
+                  <div class="divide-y divide-brand-border">
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Bölge</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Teknoloji Geliştirme Bölgesi sayısı</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Türkiye'de 110'dan fazla Teknoloji Geliştirme Bölgesi (Teknopark) kurulmuştur.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">110+ bölge</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Durum</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Faal ve yapım aşamasındaki bölgeler</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Bölgelerin büyük çoğunluğu faaldir; bir kısmında altyapı çalışmaları sürmektedir.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Çoğu faal</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Firma</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Teknoparklardaki firmalar</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Teknoparklarda on binin üzerinde firma faaliyet göstermektedir.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">10 bin+ firma</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Dağılım</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">İllere göre dağılım</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">İstanbul ve Ankara en çok bölgeye sahip illerdir; Kocaeli ve İzmir de öne çıkar.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Marmara ve Ankara yoğun</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                      <div class="p-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-bg/60 transition-colors">
+                        <div class="flex items-start gap-4">
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-blue text-xs font-extrabold shrink-0 min-w-[64px] text-center">Not</span>
+                          <div>
+                            <h3 class="text-sm sm:text-base font-bold text-brand-dark">Verilerin güncelliği</h3>
+                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Rakamlar genel ifadelerle verilmiştir; bölge ve firma sayıları her ay değişmektedir. Güncel veriler Sanayi ve Teknoloji Bakanlığı tarafından yayımlanır.</p>
+                            
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pl-20 md:pl-0">
+                          <span class="px-3 py-1 rounded-full bg-slate-100 text-brand-slate text-xs font-semibold">Aylık güncellenir</span>
+                          <button type="button" onclick="navigateTo('iletisim')" class="text-xs font-semibold text-brand-blue hover:underline whitespace-nowrap">
+                            Uygunluğu sorgula →
+                          </button>
+                        </div>
+                      </div>
+                    
+                  </div>
+                </div>
+              
+            </div>
+          </section>
+
+          
+
+          
+          <section id="detay-hizmetlerimiz" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">İNOMAX HİZMETLERİMİZ</span>
+              <h2 class="text-2xl font-bold text-brand-dark mt-2 mb-8">Bu destek alanında yaptıklarımız</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                  <div class="p-6 rounded-2xl bg-brand-bg border border-brand-border">
+                    <h3 class="text-base font-bold text-brand-dark">Teknokent (4691)</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span><span>Teknopark uyumluluk analizi: teknik ve mali uygunluk, faaliyetlerin Ar-Ge projesi olarak yapılandırılması</span></li><li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span><span>Giriş süreci ve proje yazımı: ön değerlendirme, başvuru dosyası, tutarlılık kontrolleri ve komisyon sunum hazırlığı</span></li><li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span><span>Ön fizibilite raporu: gereksinimler, ticarileştirme stratejisi, Ar-Ge girdileri ve finansman projeksiyonları</span></li><li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0"></span><span>Teknik ve mali sürdürme: aylık dönem raporları, portal güncellemeleri, bölge dışı çalışma süresi takibi, vergi muafiyeti ve SGK teşviklerinin bordro/muhasebe uyumu</span></li>
+                    </ul>
+                  </div>
+                
+              </div>
+            </div>
+          </section>
+
+          
+
+          <!-- 5 Adımlı Süreç -->
+          <section id="detay-surec" class="scroll-mt-24 py-14 bg-white border-b border-brand-border/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 class="text-2xl font-bold text-brand-dark mb-8">Nasıl çalışıyoruz</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">01</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Ön Değerlendirme</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Proje fikri ve firma uygunluk analizi.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">02</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Kurgulama</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">İş paketleri, Ar-Ge niteliği ve bütçe planı.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">03</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Başvuru</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Resmi portal girişi ve teknik dosya teslimi.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">04</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">Hakem Süreci</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Değerlendirme toplantısı hazırlığı ve revizyon.</p>
+                  </div>
+                
+                  <div class="p-5 rounded-xl bg-brand-bg border border-brand-border">
+                    <span class="text-lg font-extrabold text-brand-blue font-display">05</span>
+                    <h3 class="text-sm font-bold text-brand-dark mt-2">İzleme &amp; Raporlama</h3>
+                    <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Dönemsel teknik/mali rapor ve hibe tahsilatı.</p>
+                  </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <!-- SSS -->
+          <section id="detay-sss" class="scroll-mt-24 py-14 bg-brand-bg">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 class="text-2xl font-bold text-brand-dark mb-6">Sık sorulan sorular</h2>
+              <div class="space-y-3">
+                
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Ön analiz gerçekten ücretsiz mi, neleri kapsıyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Evet, tamamen ücretsizdir. 30 dakikalık görüşmede firmanızın faaliyet alanını, yatırım veya Ar-Ge planını analiz ediyor; başvurabileceğiniz en uygun hibe/teşvik programlarını ve tahmini destek oranlarını içeren özet bir yol haritası paylaşıyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Ücretlendirme nasıl yapılıyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Ücretlendirme; seçilen programın kapsamına, teknik yoğunluğuna ve danışmanlık modeline (sadece başvuru hazırlığı veya uçtan uca proje takibi) göre şeffaf bir teklif ile belirlenir. Ön analiz sonrasında net maliyet tablosunu sunuyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Başvurudan sonuca süreç ne kadar sürüyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Çağrı takvimine göre program yapılmaktadır. TÜBİTAK, KOSGEB, TEKMER ve Teknoparklar için süreç ortalama 1–1,5 ay içerisinde tamamlanmaktadır. Ar-Ge / Tasarım Merkezi kurgulama sürecinde ise 3–6 ay içerisinde süreç planlanmaktadır.</div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="accordion-item bg-white rounded-xl border border-brand-border overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-brand-dark hover:bg-brand-bg/50 transition-colors">
+            <span>Başvuru reddedilirse ne oluyor?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-4 text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">Hakem veya kurul geri bildirimlerini detaylı şekilde analiz ediyoruz. Projenin eksiklerini gidererek revizyon ve yeniden başvuru sürecini veya alternatif uygun programlara yönlendirme adımlarını birlikte planlıyoruz.</div>
+            </div>
+          </div>
+        </div>
+      
+              </div>
+            </div>
+          </section>
+
+          
+        <section class="bg-brand-slate text-white py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Teknopark Destekleri projeniz için ücretsiz ön analiz</h2>
+              <p class="text-slate-300 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Yatırımınızı, Ar-Ge fikrinizi veya yeşil dönüşüm planınızı değerlendirelim; size en uygun hibe ve teşvik yol haritasını ücretsiz çıkaralım.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('iletisim')" class="shrink-0 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold shadow-md transition-all">
+              Ücretsiz Ön Analiz →
+            </button>
+          </div>
+        </section>
+      
+        </div></main>
 
   <!-- =========================================================
        KURUMSAL FOOTER (KOYU SLATE #1E293B)
@@ -3527,6 +3970,12 @@
         else if (currentRoute === 'aktiviteler') root.innerHTML = renderActivitiesPage(); else if (currentRoute === 'blog') root.innerHTML = renderBlogPage(); else if (currentRoute === 'videolar') root.innerHTML = renderVideosPage(); else if (currentRoute === 'blog-yazi') root.innerHTML = renderBlogPostPage(window.currentBlogSlug);
         else if (currentRoute === 'iletisim') root.innerHTML = renderContactPage();
         else root.innerHTML = renderHomePage();
+      }
+
+      // First load of a pre-rendered page: the same content is already on screen, so skip the fade-in.
+      if (root.hasAttribute('data-prerendered')) {
+        root.removeAttribute('data-prerendered');
+        root.querySelectorAll('.page-animate').forEach(el => el.classList.remove('page-animate'));
       }
 
       updateDocumentTitle();

@@ -25,6 +25,8 @@ Opening `index.html` straight from disk also works; addresses then use `#hakkimi
 
 The site is a single-page app. `scripts/build-pages.js` writes a copy of the template for
 every page (`hakkimizda/`, `hizmet/tubitak/`, ...) with its own title, description and
-canonical URL, so each address is a real file that GitHub Pages can serve.
+canonical URL, so each address is a real file that GitHub Pages can serve. `scripts/prerender.js` then runs
+the page script in jsdom and writes each page's content into `<main id="app-root">`, so the
+HTML already holds the content; the script in the browser redraws it and adds the behaviour.
 
 `SITE_URL` in `scripts/build-pages.js` is https://goodsanarge.com/.

@@ -23,7 +23,11 @@ Reply in the language Sara writes in (usually Turkish). Keep explanations short 
 - Page titles and descriptions for each address are in `scripts/build-pages.js`.
 - Styling is Tailwind CSS. Theme colors are in `tailwind.config.js`; source CSS is `src/input.css`.
 - Images live in `assets/` (people photos in `assets/people/`).
-- Build everything with `npm install` (first time only) and `npm run build`.
+- Build everything with `npm install` (first time only, and again if the build says jsdom is
+  missing) and `npm run build`. The build also pre-renders every page (`scripts/prerender.js`):
+  it runs the page's script once and writes the content into the HTML, so pages load fast and
+  search engines see the content. If it prints "left as is" for a page, that page's script
+  failed during the build: fix the cause before publishing.
 
 ## Safety rules (always follow)
 
