@@ -36,6 +36,16 @@ function renderPage(html, url) {
   // Load the page without running its scripts; they are run below, in order, with browser stubs.
   const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole });
   const w = dom.window;
+  // PRERENDER_DATE=YYYY-MM-DD draws date-based text (days left, past events) as of that day,
+  // so a later rebuild of the same commit gives the same files. The browser recomputes it anyway.
+  if (process.env.PRERENDER_DATE) {
+    const fixed = new Date(`${process.env.PRERENDER_DATE}T12:00:00+03:00`).getTime();
+    const RealDate = w.Date;
+    w.Date = class extends RealDate {
+      constructor(...a) { super(...(a.length ? a : [fixed])); }
+      static now() { return fixed; }
+    };
+  }
   w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
   w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
