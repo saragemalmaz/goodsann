@@ -5,6 +5,8 @@ set -u
 cd "$(dirname "$0")/.."
 mkdir -p tests/results
 log=$(mktemp)
+# Pre-rendered pages show day counts, so build as of the day of the last commit (Turkey time).
+export PRERENDER_DATE=$(TZ=Europe/Istanbul git log -1 --format=%cd --date=format-local:%Y-%m-%d)
 if npm ci --no-audit --no-fund >"$log" 2>&1 && npm run build >>"$log" 2>&1; then
   # sitemap.xml carries the build date, so it always differs; leave it out.
   changed=$(git status --porcelain -- . ':!sitemap.xml' ':!tests' | awk '{print $2}' | tr '\n' ' ')
