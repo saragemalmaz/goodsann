@@ -2,6 +2,39 @@
    body satırları: "## " başlık, "- " madde işareti, "> " vurgulu not kutusu, **kalın**, diğerleri paragraf. */
 window.BLOG_POSTS = [
   {
+    slug: "teknogirisim-rozeti-her-zaman-ise-yarayan-bir-belge",
+    date: "2026-12-18",
+    title: "Teknogirişim Rozeti: Her Zaman İşe Yarayan Bir Belge",
+    summary: "Teknogirişim Rozeti ne işe yarıyor, kimler alabilir? KOSGEB desteklerine etkisi, başvuru süreci ve girişimler için üç adım.",
+    tags: ["Teknogirişim Rozeti", "KOSGEB", "TEKMER", "Teknopark"],
+    sourceDate: "18 Aralık 2026",
+    sourceUrl: "https://sanayigazetesi.com.tr/kose-yazilari/teknogirisim-rozeti-her-zaman-ise-yarayan-bir-belge-273611",
+    body: [
+      "Ar-Ge merkezlerini, teknoparkları ve TEKMER'leri konuştuğumuz bu yazı dizisinde sıra, ekosistemin en genç halkasına, girişimlere geldi. Bu hafta konumuz Teknogirişim Rozeti. Hedefimiz net: Rozet almaya hak kazanan her girişimin bu rozeti alması. Çünkü rozet, kamu desteklerine erişimde hem bir avantaj hem de başvuru şartlarından biri olarak karşımıza çıkıyor.",
+      "## Rozet Ne İşe Yarıyor?",
+      "Kısaca: Bazı desteklere erişimin ön koşulu, bazılarında ise şartları hafifleten bir belge.",
+      "KOSGEB Yapay Zekâ Kredisi için kritik şart: Rozeti alırsanız bu krediye başvurabiliyorsunuz. Kredi, bir \"yapay zekâ projesi\" için verilmiyor; Amazon, Microsoft ve Google gibi sağlayıcıların hizmetlerinden yararlanan her rozet sahibi girişim için faizsiz bir finansman imkânı sunuyor.",
+      "KOSGEB İş Geliştirme Desteği'nde yaş sınırını kaldırıyor: Genel kuralda yalnızca 0-3 yaş arasındaki işletmeler başvurabiliyor. Rozet sahiplerinde kuruluş yılı şartı aranmıyor.",
+      "KOSGEB Kapasite Geliştirme Programı'nda \"hızlı büyüyen işletme\" şartını kaldırıyor.",
+      "%3 yatırım yükümlülüğünde girişimi yatırımcı fonlar için görünür kılıyor: Bakanlığın duyurduğu GSYF kriterlerinden biri, portföyünün en az yarısını teknoloji ve yenilik odaklı şirketlere yatırmış fonları kabul ediyor ve bu şirketler arasında rozet sahipleri de sayılıyor.",
+      "## Rozet Nedir, Kimler Alabilir?",
+      "Rozet, bir işletmenin teknoloji ve yenilik tabanlı, ölçeklenebilir bir iş modeline sahip olduğunu gösteren belge. Dayanağı, 3 Temmuz 2025 tarihli Resmî Gazete'de yayımlanan yönetmelik. Başlıca şartlar şöyle: Türkiye'de kurulmuş şahıs veya sermaye şirketi olmak, KOBİ vasfı taşımak ve bağımsız işletme statüsünde olmak, kuruluşundan itibaren en fazla 15 yıl geçmiş olmak ve yenilikçi, ölçeklenebilir bir iş modeline sahip olmak.",
+      "Değerlendirmeyi Bakanlığın Millî Teknoloji Genel Müdürlüğü yapıyor. Ar-Ge geçmişi, teknopark veya TEKMER kabul belgeleri ve TÜBİTAK destekleri gibi ölçütler kullanılıyor. Bu ölçütleri karşılamayanlar komite veya değerlendirici kuruluşlarca inceleniyor. Bu yüzden TEKMER'de ya da teknoparkta yer alan girişimler rozete giden yolda avantajlı başlıyor.",
+      "## Süreç ve Dikkat Edilecekler",
+      "Başvurular Bakanlığın özel portalı üzerinden yapılıyor. Eksik belge için 90 gün tanınıyor, olumsuz sonuçta bir defa itiraz edilebiliyor, yeniden başvuru için 6 ay beklemek gerekiyor. Rozet 3 yıl geçerli. Ortaklık yapısında yüzde 10'u aşan değişiklikler veya iş modelinde ciddi değişiklikler 90 gün içinde bildirilmezse rozet iptal edilebiliyor.",
+      "## Ekosistemde Rozetin Potansiyeli",
+      "Geçen haftaki istatistiklere göre teknoparklarda 14.105 firma var ve bunların 4.071'i kuluçka aşamasında. KOSGEB'in güncel listesine göre 52 TEKMER de girişimlere ev sahipliği yapıyor. Bakanlığın 2026 performans programında 5 bin girişimin rozet sahibi olması hedefleniyor. Bu, açıklanmış bir hedef; kaç rozet verildiğine dair güncel bir veriye ulaşamadık. Yine de teknopark ve TEKMER'deki girişimlerin adaylık potansiyeli yüksek, çünkü rozet ölçütlerinin bir bölümü zaten bu yapılardaki kabul belgelerine ve TÜBİTAK desteklerine dayanıyor.",
+      "## Girişimler İçin Üç Adım",
+      "- Rozetiniz yoksa şartlarınızı (kuruluş yaşı, ortaklık yapısı, Ar-Ge geçmişi) şimdiden kontrol edin ve belgeleri hazır tutun. Rozet değerlendirmesinin ne kadar süreceğini bilmediğimiz için geç kalmamak önemli.",
+      "- Rozetiniz varsa, KOSGEB desteklerinin güncel çağrılarını ve başvuru şartlarını düzenli takip edin.",
+      "- Rozeti aldıktan sonra ortaklık ve iş modeli değişikliklerini 90 gün kuralına göre takip edin.",
+      "## Sonuç: Belgeyi Alın, Elinizde Bulunsun",
+      "KOSGEB destek programlarında rozet hem bir avantaj hem de başvuru şartlarından biri olarak karşımıza çıkıyor. Bugün başvurmayı düşünmediğiniz bir destek, yarın şirketinizin büyüme planının merkezinde olabilir. Çağrılar açıldığında rozeti almak için beklemeyin.",
+      "Bu yüzden önerim şu: Rozete hak kazanan her girişim, bir desteğe ihtiyaç duymadan önce rozeti alsın ve elinde tutsun. Rozet 3 yıl geçerli; şartları taşıyan bir girişim için bu, düşük maliyetli ama her zaman işe yarayan bir hazırlık.",
+      "Kısacası, rozet bir süs değil, bir erişim anahtarı. Anahtarı kapı açılmadan önce almak gerekir."
+    ]
+  },
+  {
     slug: "rakamlarla-arge-tasarim-merkezleri-teknopark-tekmer-2026",
     date: "2026-12-09",
     title: "Rakamlarla Türkiye'nin Ar-Ge Haritası: Ar-Ge / Tasarım Merkezleri, Teknoparklar ve TEKMER'ler",
